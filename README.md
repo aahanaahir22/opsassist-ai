@@ -1,5 +1,9 @@
 # OpsAssist AI
 
+[Engineering evidence, reproducible benchmarks and three-minute walkthrough](https://opsassist-ai-fawn.vercel.app/engineering)
+
+See the [staged release decision and reproduction commands](docs/release/RELEASE.md), [raw results](docs/release/evidence), and [walkthrough](docs/release/WALKTHROUGH.md). The replay is recorded. The fresh sandbox ranks observed log evidence and can abstain. Durable approval and recovery have been verified on local PostgreSQL.
+
 OpsAssist AI is an evidence-backed incident-investigation portfolio system. Its public interface visualizes a synthetic service universe, while a modular Python service performs numerical anomaly detection, event correlation, cited retrieval, typed agent orchestration, transparent root-cause scoring, counterfactual simulation, policy-gated execution, telemetry verification, and postmortem generation.
 
 **Public demo:** https://aahanaahir22.github.io/opsassist-ai/

@@ -1,0 +1,57 @@
+{
+  "split": "validation",
+  "n": 3,
+  "answerable": 2,
+  "answered": 2,
+  "top1_hits": 2,
+  "top3_hits": 2,
+  "correct_among_answered": 2,
+  "cases": [
+    {
+      "id": "validation-1",
+      "expected": [
+        "identity",
+        "expired certificate"
+      ],
+      "prediction": [
+        "identity",
+        "expired certificate"
+      ],
+      "correct_decision": true,
+      "top3_hit": true,
+      "answered": true,
+      "baseline_service": "identity-consumer",
+      "baseline_service_hit": false,
+      "top_service_hit": true
+    },
+    {
+      "id": "validation-2",
+      "expected": [
+        "billing",
+        "provider throttling"
+      ],
+      "prediction": [
+        "billing",
+        "provider throttling"
+      ],
+      "correct_decision": true,
+      "top3_hit": true,
+      "answered": true,
+      "baseline_service": "billing-consumer",
+      "baseline_service_hit": false,
+      "top_service_hit": true
+    },
+    {
+      "id": "validation-3",
+      "expected": null,
+      "prediction": null,
+      "correct_decision": true,
+      "top3_hit": false,
+      "answered": false,
+      "baseline_service": "catalog-consumer",
+      "baseline_service_hit": false,
+      "top_service_hit": false
+    }
+  ],
+  "engine_sha256": "ebec88aad9392930f2457f4c1088a345f5c4e78f31fb33e5746da300d119b064"
+}

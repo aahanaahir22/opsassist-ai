@@ -1,0 +1,24 @@
+{
+  "rolling": {
+    "events": 36,
+    "events_detected": 31,
+    "observed_positive_points": 486,
+    "detected_points": 47,
+    "point_recall": 0.09670781893004116,
+    "false_alert_starts": 9,
+    "healthy_observed_minutes": 1796,
+    "false_starts_per_healthy_hour": 0.30066815144766146,
+    "mean_minutes_to_detection_among_hits": 2.225806451612903
+  },
+  "freeze_during_alert": {
+    "events": 36,
+    "events_detected": 31,
+    "observed_positive_points": 486,
+    "detected_points": 267,
+    "point_recall": 0.5493827160493827,
+    "false_alert_starts": 14,
+    "healthy_observed_minutes": 1796,
+    "false_starts_per_healthy_hour": 0.46770601336302897,
+    "mean_minutes_to_detection_among_hits": 1.967741935483871
+  }
+}

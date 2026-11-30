@@ -6,6 +6,7 @@ from pathlib import Path
 from uuid import uuid4
 
 from sqlalchemy import select
+from sqlalchemy.exc import IntegrityError
 from sqlalchemy.orm import Session
 
 from app.core.config import Settings
@@ -35,6 +36,8 @@ from app.schemas.models import (
     SimulationResult,
     VerificationResult,
 )
+from app.services.fresh import fresh_observations, sample_after_action
+from app.services.diagnosis import diagnose, instant
 from app.services.anomaly import AnomalyService
 from app.services.orchestration import AgentOrchestrator
 from app.services.policy import PolicyEngine
@@ -66,7 +69,7 @@ class WorkflowService:
         self.session.add(AuditEvent(tenant_id=self.tenant_id, incident_id=incident_id, event_type=event_type, actor=actor, detail=detail))
 
     def create_incident(self, scenario_id: str, seed: int) -> IncidentDetail:
-        scenario = self.scenarios.load(scenario_id)
+        scenario = fresh_observations(seed) if scenario_id == "fresh" else self.scenarios.observations(scenario_id)
         incident = Incident(
             id=f"inc_{uuid4().hex[:12]}",
             tenant_id=self.tenant_id,
@@ -100,34 +103,29 @@ class WorkflowService:
             hypotheses=state.get("hypotheses", []),
             agent_findings=state.get("agents", []),
             timeline=state.get("timeline", []),
+            diagnosis=state.get("diagnosis"),
         )
 
-    async def investigate(self, incident_id: str, publish) -> IncidentDetail:
+    async def investigate(self, incident_id: str, publish, cutoff: str | None = None) -> IncidentDetail:
         incident = self._incident(incident_id)
         state = self._record(incident)
         scenario = state["scenario"]
-        metrics = scenario["metrics"]
-        metric_name = next((key for key in metrics[0] if key not in {"timestamp", "label"}), "value")
+        cutoff = cutoff or max((r["timestamp"] for r in scenario["logs"] + scenario["metrics"]), key=instant)
+        metrics = [row for row in scenario["metrics"] if instant(row["timestamp"]) <= instant(cutoff)]
+        metric_name = next((key for row in metrics for key in row if key not in {"timestamp", "label"}), "value")
         values = [float(row[metric_name]) for row in metrics]
-        anomalies = self.anomaly.detect(values, scenario["manifest"].get("primary_service", "checkout"), metric_name)
-        evidence = [Evidence.model_validate(item) for item in scenario["expected_evidence"]]
+        anomalies = self.anomaly.detect(values, metric_name.split(".")[0], metric_name) if len(values) >= 4 else []
+        report = diagnose(incident_id, scenario["logs"], cutoff)
+        evidence = [Evidence(id=row["id"], kind="log", label=row["service"], source_id=row["service"],
+                             timestamp=row["time"], reliability=1, stance="neutral", excerpt=row["message"],
+                             explanation="Recorded synthetic service log") for row in report["evidence"]]
+        ranked = [RankedHypothesis(hypothesis_id=f"{item['service']}/{item['mechanism']}",
+                    label=f"{item['service']}: {item['mechanism']}", score=item["rank_points"], rank=i,
+                    supporting_evidence_ids=item["support"], contradicting_evidence_ids=item["counter"])
+                  for i, item in enumerate(report["candidates"], 1)]
         await publish("anomaly.detected", {"results": [item.model_dump(mode="json") for item in anomalies]})
-        components = RankingComponents(**scenario["ground_truth"]["ranking_components"])
-        leading = self.ranker.score(
-            scenario["ground_truth"]["root_cause_id"],
-            scenario["ground_truth"]["expected_root_cause"],
-            components,
-            scenario["ground_truth"]["relevant_evidence"],
-            scenario["ground_truth"]["contradicting_evidence"],
-        )
-        alternative = self.ranker.score(
-            "hyp_external_dependency",
-            "External dependency degradation",
-            components.model_copy(update={"deployment_proximity": 0.12, "agent_agreement": 0.28, "contradiction_penalty": 0.52}),
-            [evidence[-1].id] if evidence else [],
-            scenario["ground_truth"]["relevant_evidence"][:2],
-        )
-        ranked: list[RankedHypothesis] = self.ranker.rank([leading, alternative])
+        report["samples"] = [{"time": row["timestamp"], "latency": float(row["checkout.p95_latency_ms"])} for row in metrics if "checkout.p95_latency_ms" in row]
+        state["diagnosis"] = report
         agents = await self.orchestrator.run(incident_id, evidence, publish)
         state.update({
             "anomalies": [item.model_dump(mode="json") for item in anomalies],
@@ -142,16 +140,16 @@ class WorkflowService:
         })
         incident.state = state
         incident.status = "INVESTIGATED"
-        self._audit(incident_id, "investigation.completed", "agent_council", {"leading_score": ranked[0].score})
+        self._audit(incident_id, "investigation.completed", "agent_council", {"uncertain": report["uncertain"]})
         self.session.commit()
-        await publish("hypothesis.updated", ranked[0].model_dump(mode="json"))
+        await publish("hypothesis.updated", report)
         return self.detail(incident_id)
 
     def simulate_action(self, incident_id: str, action: ActionRequest) -> SimulationResult:
         incident = self._incident(incident_id)
         self.policy.enforce_simulation(action)
         state = self._record(incident)
-        if not state.get("hypotheses"):
+        if not state.get("hypotheses") or state.get("diagnosis", {}).get("uncertain", True):
             raise PolicyError("INVESTIGATION_REQUIRED", "Investigate the incident before simulation.", 409)
         edges = [tuple(edge) for edge in state["scenario"]["topology"]["edges"]]
         severity = max((item["score"] for item in state.get("anomalies", [])), default=0.0)
@@ -172,19 +170,24 @@ class WorkflowService:
         return result
 
     def approve(self, incident_id: str, record: ApprovalRecord) -> ApprovalRecord:
+        self._incident(incident_id)
         simulation = self.session.get(SimulationRun, record.simulation_id)
         if not simulation or simulation.incident_id != incident_id:
             raise NotFoundError("Simulation", record.simulation_id)
+        if not self.policy.verify_approval(record):
+            raise PolicyError("INVALID_APPROVAL", "Approval is invalid or expired.", 403)
         self.session.add(Approval(**record.model_dump()))
         self._audit(incident_id, "approval.recorded", record.actor_id, {"approval_id": record.id, "signature": record.signature})
         self.session.commit()
         return record
 
     def execute(self, incident_id: str, simulation_id: str, approval_id: str | None, idempotency_key: str) -> ExecutionResult:
-        self._incident(incident_id)
+        incident = self._incident(incident_id)
         scoped_key = hashlib.sha256(f"{self.tenant_id}:{idempotency_key}".encode()).hexdigest()
         existing = self.session.scalar(select(Execution).where(Execution.idempotency_key == scoped_key, Execution.incident_id == incident_id))
         if existing:
+            if existing.simulation_id != simulation_id:
+                raise PolicyError("IDEMPOTENCY_CONFLICT", "Key already used for another simulation.", 409)
             return ExecutionResult(**existing.result)
         simulation = self.session.get(SimulationRun, simulation_id)
         if not simulation or simulation.incident_id != incident_id:
@@ -198,20 +201,9 @@ class WorkflowService:
             if not self.policy.verify_approval(approval_record):
                 raise PolicyError("POLICY_INVALID_SIGNATURE", "The approval signature is invalid.", 403)
         now = datetime.now(UTC)
-        probability = float(simulation.result["estimated_recovery_probability"])
-        recovered_estimate = probability >= 0.7
-        telemetry = [
-            {
-                "latency_p95_ms": value if recovered_estimate else value * 4,
-                "error_rate_pct": error if recovered_estimate else error * 8,
-                "pool_occupancy_pct": pool if recovered_estimate else min(100, pool + 30),
-                "auth_failure_rate_pct": error if recovered_estimate else 22.0,
-                "heap_used_mb": 520 + index * 9 if recovered_estimate else 930 + index * 20,
-                "cache_miss_rate_pct": 10 + index if recovered_estimate else 75 + index * 4,
-                "provider_429_rate_pct": error if recovered_estimate else 41.0,
-            }
-            for index, (value, error, pool) in enumerate([(242.0, 0.9, 68.0), (221.0, 0.7, 64.0), (204.0, 0.6, 61.0)])
-        ]
+        checkout_model = any("checkout.p95_latency_ms" in row for row in incident.state["scenario"]["metrics"])
+        restored = action_type in {"rollback_deployment", "increase_connection_pool"} and simulation.result["action"]["target_service"] == "checkout"
+        telemetry = sample_after_action(incident.seed, restored) if checkout_model else []
         result = ExecutionResult(
             id=f"exe_{uuid4().hex[:12]}", incident_id=incident_id, state=ExecutionState.EXECUTED,
             action_type=action_type, started_at=now, completed_at=now,
@@ -223,7 +215,14 @@ class WorkflowService:
             idempotency_key=scoped_key, state=result.state, result=result.model_dump(mode="json"),
         ))
         self._audit(incident_id, "execution.completed", "simulator", result.model_dump(mode="json"))
-        self.session.commit()
+        try:
+            self.session.commit()
+        except IntegrityError:
+            self.session.rollback()
+            winner = self.session.scalar(select(Execution).where(Execution.simulation_id == simulation_id, Execution.incident_id == incident_id))
+            if winner and winner.idempotency_key == scoped_key:
+                return ExecutionResult(**winner.result)
+            raise PolicyError("EXECUTION_CONFLICT", "The simulation or idempotency key has already been used.", 409)
         return result
 
     def verify(self, incident_id: str, execution_id: str) -> VerificationResult:
@@ -232,8 +231,22 @@ class WorkflowService:
         if not execution or execution.incident_id != incident_id:
             raise NotFoundError("Execution", execution_id)
         state = self._record(self._incident(incident_id))
-        criteria = state["scenario"]["ground_truth"]["verification_criteria"]
-        windows = execution.result.get("post_action_telemetry", [])
+        criteria = ["latency_p95_below_250_ms", "error_rate_below_1_percent"]
+        metric = next((k for row in state["scenario"]["metrics"] for k in row if k not in {"timestamp", "label"}), "")
+        service_check = {"checkout.p95_latency_ms": "pool_occupancy_below_70_percent", "auth.failure_rate_pct": "auth_failure_rate_below_1_percent",
+                         "inventory.heap_used_mb": "heap_below_600_mb", "redis.miss_rate_pct": "miss_rate_below_15_percent",
+                         "payment.provider_429_rate_pct": "provider_429_rate_below_1_percent"}.get(metric)
+        if service_check:
+            criteria.append(service_check)
+        start = instant(execution.result["started_at"]).timestamp()
+        now = datetime.now(UTC).timestamp()
+        windows = []
+        seen_ticks = set()
+        for row in execution.result.get("post_action_telemetry", []):
+            tick = row.get("simulator_tick")
+            if tick is not None and tick not in seen_ticks and start < row.get("observed_at", 0) <= now:
+                windows.append(row)
+                seen_ticks.add(tick)
         checks = {
             "latency_p95_below_250_ms": lambda row: row["latency_p95_ms"] < 250,
             "error_rate_below_1_percent": lambda row: row["error_rate_pct"] < 1,
@@ -251,6 +264,9 @@ class WorkflowService:
             windows_observed=len(windows), windows_required=self.settings.verification_windows,
             conditions=conditions, observed_windows=windows, verified_at=datetime.now(UTC) if verified else None,
         )
+        verification_row = self.session.scalar(select(Verification).where(Verification.execution_id == execution_id))
+        if verification_row:
+            return result
         self.session.add(Verification(
             incident_id=incident_id, execution_id=execution_id,
             windows_observed=result.windows_observed, criteria=conditions, verified=verified,
@@ -273,9 +289,9 @@ class WorkflowService:
         document = PostmortemDocument(
             incident_id=incident_id,
             summary=f"Synthetic incident {incident.title} reached verified recovery.",
-            impact=state["scenario"]["ground_truth"]["impact"],
+            impact="Synthetic workload only. External customer impact was not measured.",
             root_cause=f"{hypothesis['label']} (computed score {hypothesis['score']:.3f}).",
-            resolution=state["scenario"]["ground_truth"]["correct_remediation"],
+            resolution="Simulator action recorded in the incident audit trail.",
             citations=hypothesis["supporting_evidence_ids"],
             updated_at=datetime.now(UTC),
         )

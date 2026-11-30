@@ -207,6 +207,7 @@ class Approval(Base):
 
 class Execution(Base, IncidentChildMixin):
     __tablename__ = "executions"
+    __table_args__ = (Index("uq_execution_simulation", "simulation_id", unique=True),)
     id: Mapped[str] = mapped_column(String(64), primary_key=True, default=lambda: new_id("exe"))
     simulation_id: Mapped[str] = mapped_column(ForeignKey("simulation_runs.id"))
     idempotency_key: Mapped[str] = mapped_column(String(120), unique=True, index=True)

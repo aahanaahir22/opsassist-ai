@@ -1,0 +1,1 @@
+{"framework":"nextjs","buildCommand":"npx next build","functions":{"api/sandbox.py":{"includeFiles":"apps/api/app/services/{diagnosis,fresh}.py","excludeFiles":"{node_modules,.next,.sites-runtime,.vercel/cache,public,components,app,lib,hooks,vendor,data,docs}/**"}}}

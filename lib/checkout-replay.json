@@ -1,0 +1,66 @@
+{
+  "samples": [
+    {
+      "time": "2026-08-29T09:38:00Z",
+      "latency": 182.0
+    },
+    {
+      "time": "2026-08-29T09:39:00Z",
+      "latency": 185.0
+    },
+    {
+      "time": "2026-08-29T09:40:00Z",
+      "latency": 186.0
+    },
+    {
+      "time": "2026-08-29T09:41:00Z",
+      "latency": 190.0
+    },
+    {
+      "time": "2026-08-29T09:42:00Z",
+      "latency": 318.0
+    },
+    {
+      "time": "2026-08-29T09:43:00Z",
+      "latency": 892.0
+    },
+    {
+      "time": "2026-08-29T09:44:00Z",
+      "latency": 1240.0
+    }
+  ],
+  "logs": [
+    {
+      "id": "log_checkout_1",
+      "service_id": "checkout",
+      "timestamp": "2026-08-29T09:42:14Z",
+      "trace_id": "trace_8baf1",
+      "level": "WARN",
+      "message": "pool occupancy warning active=79 idle=21 max=100"
+    },
+    {
+      "id": "log_checkout_2",
+      "service_id": "checkout",
+      "timestamp": "2026-08-29T09:43:12Z",
+      "trace_id": "trace_8baf1",
+      "level": "ERROR",
+      "message": "sqlalchemy.exc.TimeoutError: QueuePool limit reached active=98 idle=0 max=100"
+    },
+    {
+      "id": "log_payment_1",
+      "service_id": "payment",
+      "timestamp": "2026-08-29T09:43:15Z",
+      "trace_id": "trace_8baf1",
+      "level": "ERROR",
+      "message": "checkout dependency timeout after 1000ms"
+    },
+    {
+      "id": "log_provider_1",
+      "service_id": "provider",
+      "timestamp": "2026-08-29T09:43:18Z",
+      "trace_id": "trace_external_ok",
+      "level": "INFO",
+      "message": "provider response status=200 latency_ms=84"
+    }
+  ]
+}

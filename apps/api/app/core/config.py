@@ -56,6 +56,8 @@ class Settings(BaseSettings):
             raise RuntimeError("OPSASSIST_OPENAI_API_KEY is required when AI mode is openai")
         if self.auth_required and (not self.auth0_domain or not self.auth0_audience):
             raise RuntimeError("Auth0 domain and audience are required when authentication is enabled")
+        if self.environment == "production" and (not self.auth_required or self.approval_signing_key == "local-demo-change-me"):
+            raise RuntimeError("Production requires authenticated principals and an explicit signing key")
         if self.environment == "production" and self.auto_create_schema:
             raise RuntimeError("Production must use Alembic; set OPSASSIST_AUTO_CREATE_SCHEMA=false")
 

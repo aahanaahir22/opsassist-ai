@@ -1,0 +1,53 @@
+{
+  "development-1": [
+    "checkout",
+    "connection pool exhaustion"
+  ],
+  "development-2": [
+    "inventory",
+    "memory exhaustion"
+  ],
+  "validation-1": [
+    "identity",
+    "expired certificate"
+  ],
+  "validation-2": [
+    "billing",
+    "provider throttling"
+  ],
+  "validation-3": null,
+  "test-1": [
+    "allocator",
+    "memory exhaustion"
+  ],
+  "test-2": [
+    "signer",
+    "expired certificate"
+  ],
+  "test-3": [
+    "writer",
+    "connection pool exhaustion"
+  ],
+  "test-4": [
+    "proxy",
+    "provider throttling"
+  ],
+  "test-5": [
+    "catalogue",
+    "cache miss burst"
+  ],
+  "test-6": [
+    "renderer",
+    "memory exhaustion"
+  ],
+  "test-7": [
+    "issuer",
+    "expired certificate"
+  ],
+  "test-8": null,
+  "test-9": null,
+  "test-10": [
+    "notifier",
+    "provider throttling"
+  ]
+}

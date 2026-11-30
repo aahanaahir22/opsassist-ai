@@ -1,0 +1,1 @@
+Earlier direct hosted Chromium navigation returned ERR_EMPTY_RESPONSE. Authenticated HTTP diagnosis output recorded separately.

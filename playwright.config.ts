@@ -9,7 +9,7 @@ export default defineConfig({
   webServer: [
     {
       command:
-        "PYTHONPATH=apps/api OPSASSIST_DATA_DIR=$PWD/data uvicorn app.main:app --host 127.0.0.1 --port 8000",
+        "OPSASSIST_CORS_ORIGINS=http://127.0.0.1:5173 PYTHONPATH=apps/api OPSASSIST_DATA_DIR=$PWD/data uvicorn app.main:app --host 127.0.0.1 --port 8000",
       url: "http://127.0.0.1:8000/api/v1/health",
       reuseExistingServer: !process.env.CI,
       timeout: 120_000,

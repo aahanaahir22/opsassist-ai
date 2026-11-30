@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 import json
+from pydantic import AwareDatetime
 from pathlib import Path
 from typing import Annotated, Any
 from uuid import UUID
@@ -136,11 +137,11 @@ def get_incident(incident_id: str, service: Annotated[WorkflowService, Depends(w
 
 
 @router.post("/incidents/{incident_id}/investigate", response_model=InvestigateResponse, tags=["incidents"], dependencies=[Depends(require_permissions("incidents:write"))])
-async def investigate(incident_id: str, service: Annotated[WorkflowService, Depends(workflow)]) -> InvestigateResponse:
+async def investigate(incident_id: str, service: Annotated[WorkflowService, Depends(workflow)], cutoff: AwareDatetime | None = None) -> InvestigateResponse:
     async def publish(event_type: str, data: dict) -> None:
         await events.publish(event_type, incident_id, data)
 
-    incident = await service.investigate(incident_id, publish)
+    incident = await service.investigate(incident_id, publish, cutoff.isoformat() if cutoff else None)
     return InvestigateResponse(incident=incident, stream_url=f"/api/v1/events?incident_id={incident_id}")
 
 
@@ -190,7 +191,7 @@ async def execute_action(
 @router.post("/incidents/{incident_id}/verify", response_model=VerificationResult, tags=["actions"], dependencies=[Depends(require_permissions("actions:verify"))])
 async def verify_action(incident_id: str, execution_id: str, service: Annotated[WorkflowService, Depends(workflow)]) -> VerificationResult:
     result = service.verify(incident_id, execution_id)
-    await events.publish("incident.recovered", incident_id, result.model_dump(mode="json"))
+    await events.publish("incident.recovered" if result.state == "VERIFIED" else "verification.failed", incident_id, result.model_dump(mode="json"))
     return result
 
 

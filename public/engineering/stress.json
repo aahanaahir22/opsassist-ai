@@ -1,0 +1,44 @@
+[
+  {
+    "case": "Missing trace IDs",
+    "observed": "connection pool exhaustion",
+    "evidence": 2,
+    "explanation": "The explicit pool error is sufficient for this rule.",
+    "outcome": "correct"
+  },
+  {
+    "case": "Duplicate delivery",
+    "observed": "connection pool exhaustion",
+    "evidence": 2,
+    "explanation": "Identical observations count once.",
+    "outcome": "correct"
+  },
+  {
+    "case": "Missing source log",
+    "observed": "Abstained",
+    "evidence": 1,
+    "explanation": "The downstream timeout alone gives no specific mechanism.",
+    "outcome": "abstained"
+  },
+  {
+    "case": "Clock skew across cutoff",
+    "observed": "Abstained",
+    "evidence": 1,
+    "explanation": "The source event falls outside the observation window.",
+    "outcome": "abstained"
+  },
+  {
+    "case": "Conflicting history",
+    "observed": "Abstained",
+    "evidence": 3,
+    "explanation": "Two mechanisms have equal support.",
+    "outcome": "abstained"
+  },
+  {
+    "case": "Retried historical message",
+    "observed": "memory exhaustion",
+    "evidence": 4,
+    "explanation": "A new timestamp makes the retried historical message count twice.",
+    "outcome": "incorrect"
+  }
+]

@@ -1,0 +1,70 @@
+{
+  "database": "disposable PostgreSQL 16.2",
+  "concurrency": 4,
+  "duration_s": 2.9853282000000263,
+  "completed_incidents": [
+    "inc_8727793909c4",
+    "inc_f0ccbc16efd0",
+    "inc_34c57b3bd5f4",
+    "inc_073e7b487720",
+    "inc_b7556eed2225",
+    "inc_ce7bd795a1c3",
+    "inc_81e79f136155",
+    "inc_37e0da744db8",
+    "inc_a562f9008577",
+    "inc_c09c815e2f96",
+    "inc_8dbd25ac7ec2",
+    "inc_8a061b50c9ae"
+  ],
+  "errors": [],
+  "operations": {
+    "ingest": {
+      "n": 12,
+      "p50_ms": 27.3,
+      "p95_ms": 76.91,
+      "p99_ms": 76.91
+    },
+    "read": {
+      "n": 12,
+      "p50_ms": 22.44,
+      "p95_ms": 146.28,
+      "p99_ms": 146.28
+    },
+    "diagnose": {
+      "n": 12,
+      "p50_ms": 313.12,
+      "p95_ms": 582.57,
+      "p99_ms": 582.57
+    },
+    "simulate": {
+      "n": 12,
+      "p50_ms": 176.52,
+      "p95_ms": 442.92,
+      "p99_ms": 442.92
+    },
+    "approve": {
+      "n": 12,
+      "p50_ms": 33.12,
+      "p95_ms": 422.51,
+      "p99_ms": 422.51
+    },
+    "execute_or_retry": {
+      "n": 24,
+      "p50_ms": 65.46,
+      "p95_ms": 556.02,
+      "p99_ms": 557.5
+    },
+    "verify": {
+      "n": 12,
+      "p50_ms": 43.14,
+      "p95_ms": 72.26,
+      "p99_ms": 72.26
+    },
+    "audit": {
+      "n": 12,
+      "p50_ms": 24.16,
+      "p95_ms": 59.57,
+      "p99_ms": 59.57
+    }
+  }
+}

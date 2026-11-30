@@ -1,0 +1,161 @@
+{
+  "split": "test",
+  "n": 10,
+  "answerable": 8,
+  "answered": 5,
+  "top1_hits": 5,
+  "top3_hits": 7,
+  "correct_among_answered": 5,
+  "cases": [
+    {
+      "id": "test-1",
+      "expected": [
+        "allocator",
+        "memory exhaustion"
+      ],
+      "prediction": [
+        "allocator",
+        "memory exhaustion"
+      ],
+      "correct_decision": true,
+      "top3_hit": true,
+      "answered": true,
+      "baseline_service": "allocator-consumer",
+      "baseline_service_hit": false,
+      "top_service_hit": true
+    },
+    {
+      "id": "test-2",
+      "expected": [
+        "signer",
+        "expired certificate"
+      ],
+      "prediction": [
+        "signer",
+        "expired certificate"
+      ],
+      "correct_decision": true,
+      "top3_hit": true,
+      "answered": true,
+      "baseline_service": "signer-consumer",
+      "baseline_service_hit": false,
+      "top_service_hit": true
+    },
+    {
+      "id": "test-3",
+      "expected": [
+        "writer",
+        "connection pool exhaustion"
+      ],
+      "prediction": [
+        "writer",
+        "connection pool exhaustion"
+      ],
+      "correct_decision": true,
+      "top3_hit": true,
+      "answered": true,
+      "baseline_service": "writer-consumer",
+      "baseline_service_hit": false,
+      "top_service_hit": true
+    },
+    {
+      "id": "test-4",
+      "expected": [
+        "proxy",
+        "provider throttling"
+      ],
+      "prediction": [
+        "proxy",
+        "provider throttling"
+      ],
+      "correct_decision": true,
+      "top3_hit": true,
+      "answered": true,
+      "baseline_service": "proxy-consumer",
+      "baseline_service_hit": false,
+      "top_service_hit": true
+    },
+    {
+      "id": "test-5",
+      "expected": [
+        "catalogue",
+        "cache miss burst"
+      ],
+      "prediction": [
+        "catalogue",
+        "cache miss burst"
+      ],
+      "correct_decision": true,
+      "top3_hit": true,
+      "answered": true,
+      "baseline_service": "catalogue-consumer",
+      "baseline_service_hit": false,
+      "top_service_hit": true
+    },
+    {
+      "id": "test-6",
+      "expected": [
+        "renderer",
+        "memory exhaustion"
+      ],
+      "prediction": null,
+      "correct_decision": false,
+      "top3_hit": true,
+      "answered": false,
+      "baseline_service": "renderer-consumer",
+      "baseline_service_hit": false,
+      "top_service_hit": false
+    },
+    {
+      "id": "test-7",
+      "expected": [
+        "issuer",
+        "expired certificate"
+      ],
+      "prediction": null,
+      "correct_decision": false,
+      "top3_hit": false,
+      "answered": false,
+      "baseline_service": "issuer-consumer",
+      "baseline_service_hit": false,
+      "top_service_hit": false
+    },
+    {
+      "id": "test-8",
+      "expected": null,
+      "prediction": null,
+      "correct_decision": true,
+      "top3_hit": false,
+      "answered": false,
+      "baseline_service": "search-consumer",
+      "baseline_service_hit": false,
+      "top_service_hit": false
+    },
+    {
+      "id": "test-9",
+      "expected": null,
+      "prediction": null,
+      "correct_decision": true,
+      "top3_hit": false,
+      "answered": false,
+      "baseline_service": "edge-consumer",
+      "baseline_service_hit": false,
+      "top_service_hit": false
+    },
+    {
+      "id": "test-10",
+      "expected": [
+        "notifier",
+        "provider throttling"
+      ],
+      "prediction": null,
+      "correct_decision": false,
+      "top3_hit": true,
+      "answered": false,
+      "baseline_service": "notifier-consumer",
+      "baseline_service_hit": false,
+      "top_service_hit": false
+    }
+  ],
+  "engine_sha256": "ebec88aad9392930f2457f4c1088a345f5c4e78f31fb33e5746da300d119b064"
+}

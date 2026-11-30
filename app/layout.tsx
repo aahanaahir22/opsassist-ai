@@ -2,16 +2,17 @@ import type { Metadata } from "next";
 import "./globals.css";
 import { OpsAssistAuthProvider } from "./auth-provider";
 
+const base = process.env.GITHUB_PAGES === "true" ? "/opsassist-ai" : "";
 export const metadata: Metadata = {
   title: "OpsAssist AI — Evidence-Backed Incident Intelligence",
   description: "Investigate synthetic incidents, inspect cited evidence, simulate remediations, approve safe actions and verify recovery.",
   icons: {
-    icon: "/opsassist-ai/favicon.svg",
-    shortcut: "/opsassist-ai/favicon.svg",
+    icon: base + "/favicon.svg",
+    shortcut: base + "/favicon.svg",
   },
   other: { "codex-preview": "development" },
 };
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
-  return <html lang="en"><body><OpsAssistAuthProvider>{children}</OpsAssistAuthProvider></body></html>;
+  return <html lang="en"><body style={{"--evidence-art": `url('${base}/art/evidence-prism.webp')`} as React.CSSProperties}><OpsAssistAuthProvider>{children}</OpsAssistAuthProvider></body></html>;
 }

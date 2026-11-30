@@ -91,10 +91,10 @@ class RankedHypothesis(Model):
     label: str
     score: float
     rank: int = 0
-    components: RankingComponents
+    components: RankingComponents | None = None
     supporting_evidence_ids: list[str]
     contradicting_evidence_ids: list[str]
-    uncertainty: float
+    uncertainty: float | None = None
 
 
 class AgentFinding(Model):
@@ -123,6 +123,7 @@ class IncidentSummary(Model):
 
 
 class IncidentDetail(IncidentSummary):
+    diagnosis: dict[str, Any] | None = None
     anomalies: list[AnomalyResult] = []
     evidence: list[Evidence] = []
     hypotheses: list[RankedHypothesis] = []
@@ -132,7 +133,7 @@ class IncidentDetail(IncidentSummary):
 
 class ScenarioRequest(Model):
     scenario_id: str = "checkout_pool_exhaustion"
-    seed: int | None = None
+    seed: int | None = Field(default=None, ge=0, le=2147483647)
 
 
 class InvestigateResponse(Model):

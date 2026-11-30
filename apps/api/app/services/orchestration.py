@@ -72,7 +72,7 @@ class AgentOrchestrator:
         finding = AgentFinding(
             agent_name=name, task=task, input_references=[incident_id, *evidence_ids[:3]], evidence_ids=evidence_ids[:4],
             finding=f"{task} completed from {len(evidence_ids)} persisted evidence objects in reproducible offline mode.",
-            proposed_hypothesis="database_pool_exhaustion" if name == "Root-Cause Investigator" else None,
+            proposed_hypothesis=None,
             confidence=round(confidence, 4), uncertainty=round(1 - confidence, 4),
             contradictions=[item.id for item in evidence if item.stance == "contradicts"],
             duration_ms=max(1, int((perf_counter() - started) * 1000)), status="completed",

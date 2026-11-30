@@ -1,0 +1,10 @@
+✔ browser workflow calls the versioned Python API (1.258722ms)
+✔ websocket client reconnects with a bounded delay (0.196861ms)
+ℹ tests 2
+ℹ suites 0
+ℹ pass 2
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 159.7071

@@ -353,37 +353,8 @@ body {
     radial-gradient(circle at 88% 14%, rgba(216,255,79,.45), transparent 18%),
     linear-gradient(120deg, #fff9fb 0%, #eadcff 54%, #ffc9dd 100%);
 }
-.entry-screen::after {
-  content: "";
-  position: absolute;
-  z-index: 3;
-  top: 5%;
-  right: -2%;
-  width: min(63vw, 940px);
-  height: 88vh;
-  pointer-events: none;
-  background: url('/opsassist-ai/art/incident-reactor.png') center / contain no-repeat;
-  filter: drop-shadow(0 42px 46px rgba(81, 20, 97, .24));
-  transform-origin: 54% 58%;
-  animation: reactor-pop 1.35s cubic-bezier(.16,1.35,.25,1) both, reactor-float 6s 1.35s ease-in-out infinite;
-}
-.entry-screen::before {
-  content: "OBSERVE  /  EXPLAIN  /  SIMULATE  /  VERIFY  /";
-  position: absolute;
-  z-index: 5;
-  right: 7vw;
-  bottom: 7vh;
-  width: 260px;
-  height: 260px;
-  display: grid;
-  place-items: center;
-  border: 1px dashed rgba(62,20,86,.36);
-  border-radius: 50%;
-  color: #5b206f;
-  font: 800 11px/1 "Arial Narrow", sans-serif;
-  letter-spacing: .24em;
-  animation: orbit-copy 13s linear infinite;
-}
+
+
 @keyframes reactor-pop { 0%{opacity:0;transform:scale(.12) rotate(-42deg) translateY(30%)} 65%{opacity:1;transform:scale(1.08) rotate(4deg)} 100%{opacity:1;transform:scale(1) rotate(0)} }
 @keyframes reactor-float { 0%,100%{transform:translate3d(0,0,0) rotate(-1deg)} 50%{transform:translate3d(-18px,-22px,0) rotate(2deg)} }
 @keyframes orbit-copy { to{transform:rotate(360deg)} }
@@ -460,19 +431,7 @@ body {
 
 /* The mission view is an editorial composition, not a grid of dark cards. */
 .universe-panel { border:3px solid #2a103e; border-radius:32px 12px 32px 12px; background:#25103f; box-shadow:12px 14px 0 #ff8ab0; }
-.universe-panel::before {
-  content:"";
-  position:absolute;
-  z-index:5;
-  top:44px;
-  right:-42px;
-  width:230px;
-  height:230px;
-  pointer-events:none;
-  background:url('/opsassist-ai/art/incident-reactor.png') center/contain no-repeat;
-  filter:drop-shadow(0 25px 22px rgba(24,6,40,.35));
-  animation:mission-pop 1s .25s cubic-bezier(.14,1.5,.3,1) both, reactor-float 6s 1.2s ease-in-out infinite;
-}
+
 @keyframes mission-pop { from{opacity:0;transform:translate(40px,-80px) scale(.1) rotate(45deg)} to{opacity:1;transform:none} }
 .universe-panel .panel-title { position:absolute;z-index:7;left:24px;right:24px;color:#fff; }
 .universe-panel .panel-title h2 { color:#fff; font-family:"Iowan Old Style",Didot,serif; font-size:28px; }
@@ -516,7 +475,7 @@ body {
 
 /* Generated evidence sculpture physically erupts behind the causal graph. */
 .constellation { overflow:hidden; min-height:680px; border:3px solid #2a103e; background:radial-gradient(circle at 50% 52%,#fff 0 10%,#e9dbff 36%,#ffcfe0 72%,#fff3b5 100%);box-shadow:12px 14px 0 #7b31ee }
-.constellation::after { content:"";position:absolute;z-index:1;inset:5% 27%;pointer-events:none;background:url('/opsassist-ai/art/evidence-prism.png') center/contain no-repeat;filter:drop-shadow(0 30px 30px rgba(63,20,84,.25));opacity:.56;animation:prism-pop 1s .2s cubic-bezier(.12,1.5,.25,1) both,prism-orbit 14s 1.2s ease-in-out infinite }
+.constellation::after { content:"";position:absolute;z-index:1;inset:5% 27%;pointer-events:none;background:var(--evidence-art) center/contain no-repeat;filter:drop-shadow(0 30px 30px rgba(63,20,84,.25));opacity:.56;animation:prism-pop 1s .2s cubic-bezier(.12,1.5,.25,1) both,prism-orbit 14s 1.2s ease-in-out infinite }
 @keyframes prism-pop{from{opacity:0;transform:scale(.1) rotate(-90deg)}to{opacity:.56;transform:scale(1) rotate(0)}}
 @keyframes prism-orbit{0%,100%{transform:rotate(-3deg) scale(1)}50%{transform:rotate(4deg) scale(1.07)}}
 .constellation-lines{z-index:2}.hypothesis-core{z-index:4;border:3px solid #2a103e;background:#d8ff4f;box-shadow:8px 9px 0 #ff3d72}.hypothesis-core>span{color:#5f276e}.hypothesis-core>svg,.hypothesis-core b{color:#7b31ee}.evidence-node{z-index:5;color:#2a103e;border:2px solid #2a103e;background:rgba(255,255,255,.9);box-shadow:5px 6px 0 #2a103e}.evidence-node:hover{border-color:#2a103e;box-shadow:9px 11px 0 #ff3d72;transform:translateY(-8px) rotate(-1deg)}.evidence-node.contradict{border-color:#2a103e;background:#ffc5d6}.evidence-node>span,.evidence-node>i{color:#693d76}.constellation-note{z-index:6;color:#573169}
@@ -537,8 +496,29 @@ body {
 .glass-panel:hover:not(.universe-panel):not(.incident-rail):not(.constellation) { translate:0 -2px; }
 
 @media (max-width:860px){
-  .entry-screen::after{top:0;right:-18%;width:88vw;height:60vh;opacity:.84}.entry-screen::before{display:none}.entry-copy::before,.entry-copy::after{display:none}.entry-vignette{background:linear-gradient(0deg,#fff9fb 0 47%,rgba(244,228,255,.82) 72%,rgba(255,214,230,.2))}.universe-panel::before{width:170px;height:170px;right:-22px}.incident-rail{transform:none}.constellation::after{inset:12% 7%;opacity:.38}
+  .entry-copy::before,.entry-copy::after{display:none}.entry-vignette{background:linear-gradient(0deg,#fff9fb 0 47%,rgba(244,228,255,.82) 72%,rgba(255,214,230,.2))}.incident-rail{transform:none}.constellation::after{inset:12% 7%;opacity:.38}
 }
 @media (max-width:620px){
-  .entry-copy h1{font-size:54px;line-height:.84}.entry-canvas{inset:0 0 42% 20%;opacity:.2}.entry-screen::after{right:-24%;width:112vw;height:54vh}.entry-copy{padding-bottom:74px}.metric-strip article{transform:none!important}.workspace-nav button[data-state="active"]{transform:none}.universe-panel{box-shadow:6px 7px 0 #ff8ab0}.incident-rail{box-shadow:6px 7px 0 #7b31ee}.constellation{box-shadow:6px 7px 0 #7b31ee}
+  .entry-copy h1{font-size:54px;line-height:.84}.entry-canvas{inset:0 0 42% 20%;opacity:.2}.entry-copy{padding-bottom:74px}.metric-strip article{transform:none!important}.workspace-nav button[data-state="active"]{transform:none}.universe-panel{box-shadow:6px 7px 0 #ff8ab0}.incident-rail{box-shadow:6px 7px 0 #7b31ee}.constellation{box-shadow:6px 7px 0 #7b31ee}
 }
+
+.entry-screen { display:grid; grid-template-columns:1fr 1fr; align-items:center; gap:2rem; padding:clamp(1.2rem,5vw,5rem); overflow:auto; }
+.entry-copy { grid-area:1 / 1; min-height:0; width:auto; padding:0; }
+.entry-copy::before,.entry-copy::after { content:none; }
+.entry-copy > .synthetic-badge { margin-top:2rem; }
+.incident-replay { grid-area:1 / 2; background:#21132e; color:#fff6fe; border-radius:1rem; padding:clamp(1.25rem,3vw,3rem); max-height:80svh; overflow:auto; }
+.incident-replay header { display:flex; justify-content:space-between; color:#e7c6ef; }
+.incident-replay h2 { font-size:clamp(1.6rem,3vw,3rem); margin:1rem 0; }
+.incident-replay strong { color:#ddff87; font-size:1.75rem; }
+.sample-bars { display:flex; gap:.45rem; align-items:end; height:7rem; margin:1rem 0; border-bottom:1px solid #aa94b5; }
+.sample-bars i { flex:1; background:#d1a6ed; transition:height .24s ease; }
+.incident-replay input { display:block; width:100%; accent-color:#daff82; margin:.65rem 0; }
+.incident-replay button { background:#dcff84; color:#22152d; border-radius:.4rem; padding:.5rem 1rem; margin:.5rem 0; }
+.incident-replay summary { cursor:pointer; padding:.5rem 0; }
+.incident-replay details p { margin:.5rem 0; overflow-wrap:anywhere; }
+.reduce-ops-motion .sample-bars i { transition:none; }
+@media(prefers-reduced-motion:reduce){ .sample-bars i { transition:none; } }
+@media(max-width:800px){ .entry-screen { display:flex; flex-direction:column; align-items:stretch; justify-content:flex-start; } .entry-copy { order:-1; } .incident-replay { flex:none; max-height:none; } .entry-system-line { display:none; } }
+
+.sandbox-work {max-width:54rem;margin:2rem auto;padding:clamp(1.2rem,4vw,3rem);background:#faf7ff;color:#291638;border-radius:1rem;overflow-wrap:anywhere}
+.sandbox-work h1{font-size:clamp(2rem,5vw,3.4rem);line-height:1.15}.sandbox-work h2{font-size:1.5rem;margin:1.8rem 0 .6rem}.sandbox-work p,.sandbox-work li{margin:.75rem 0}.sandbox-work a{text-decoration:underline}.sandbox-work button,.sandbox-link{display:inline-block;padding:.7rem 1rem;border-radius:.5rem;background:#341c49;color:white;margin:.25rem}.sandbox-work button:disabled{opacity:.55}.sandbox-work li:target{outline:2px solid #70528e}

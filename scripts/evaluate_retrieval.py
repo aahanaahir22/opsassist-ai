@@ -19,7 +19,7 @@ def evaluate(k: int = 3) -> dict:
         retrieved = list(dict.fromkeys(item.document_id for item in results))
         relevant = set(query["relevant"])
         hits = [item for item in retrieved if item in relevant]
-        precision = len(hits) / max(1, len(retrieved))
+        precision = len(hits) / k
         recall = len(hits) / len(relevant)
         rank = next((index + 1 for index, item in enumerate(retrieved) if item in relevant), 0)
         precisions.append(precision)

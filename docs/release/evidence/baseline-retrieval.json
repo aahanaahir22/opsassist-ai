@@ -1,0 +1,54 @@
+{
+  "k": 3,
+  "precision_at_k": 0.3333333333333333,
+  "recall_at_k": 1.0,
+  "mean_reciprocal_rank": 1.0,
+  "queries": [
+    {
+      "query": "checkout database pool acquire timeout after deployment",
+      "retrieved": [
+        "RB-DB-017",
+        "RB-CACHE-009"
+      ],
+      "precision_at_k": 0.3333333333333333,
+      "recall_at_k": 1.0,
+      "reciprocal_rank": 1.0
+    },
+    {
+      "query": "rotate expired authentication certificate",
+      "retrieved": [
+        "RB-AUTH-004"
+      ],
+      "precision_at_k": 0.3333333333333333,
+      "recall_at_k": 1.0,
+      "reciprocal_rank": 1.0
+    },
+    {
+      "query": "cache miss burst overloads database",
+      "retrieved": [
+        "RB-CACHE-009"
+      ],
+      "precision_at_k": 0.3333333333333333,
+      "recall_at_k": 1.0,
+      "reciprocal_rank": 1.0
+    },
+    {
+      "query": "provider 429 Retry-After cascade",
+      "retrieved": [
+        "RB-PAY-012"
+      ],
+      "precision_at_k": 0.3333333333333333,
+      "recall_at_k": 1.0,
+      "reciprocal_rank": 1.0
+    },
+    {
+      "query": "inventory heap increases after garbage collection",
+      "retrieved": [
+        "RB-MEM-006"
+      ],
+      "precision_at_k": 0.3333333333333333,
+      "recall_at_k": 1.0,
+      "reciprocal_rank": 1.0
+    }
+  ]
+}

@@ -28,6 +28,7 @@ export type Incident = {
   status: string;
   synthetic: boolean;
   hypotheses: Hypothesis[];
+  diagnosis?: unknown;
 };
 
 export type Simulation = {
@@ -64,6 +65,7 @@ export class OpsAssistApi {
     if (!this.enabled) throw new Error("Python API URL is not configured");
     const token = await this.tokenProvider();
     const response = await fetch(`${this.baseUrl}${path}`, {
+      signal: AbortSignal.timeout(20000),
       ...init,
       headers: { "content-type": "application/json", ...(token ? { Authorization: `Bearer ${token}` } : {}), ...(init?.headers ?? {}) },
     });
@@ -75,6 +77,11 @@ export class OpsAssistApi {
   }
 
   health() { return this.request<{ status: string }>("/health"); }
+
+  launchFresh() {
+    const seed = (crypto.getRandomValues(new Uint32Array(1))[0] & 0x7fffffff) || 1;
+    return this.request<Incident>("/incidents/simulate", {method:"POST", body:JSON.stringify({scenario_id:"fresh",seed})});
+  }
 
   launchScenario() {
     return this.request<Incident>("/incidents/simulate", {
@@ -126,6 +133,8 @@ export class OpsAssistApi {
     });
   }
 
+  audit(incidentId: string) { return this.request<{event_type:string}[]>(`/incidents/${incidentId}/audit`); }
+
   evaluations() { return this.request<EvaluationReport>("/evaluations"); }
   postmortem(incidentId: string) { return this.request<Postmortem>(`/incidents/${incidentId}/postmortem`); }
 
@@ -137,6 +146,7 @@ export class OpsAssistApi {
     let timer: number | undefined;
     const open = async () => {
       const token = await this.tokenProvider();
+      if (stopped) return;
       socket = new WebSocket(`${this.wsUrl}?incident_id=${encodeURIComponent(incidentId)}`, token ? ["opsassist", `bearer.${token}`] : ["opsassist"]);
       socket.onopen = () => { retry = 0; socket?.send("ready"); };
       socket.onmessage = (message) => onEvent(JSON.parse(message.data));

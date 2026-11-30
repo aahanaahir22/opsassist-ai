@@ -1,0 +1,82 @@
+{
+  "incident_id": "cfe8cf27-fb70-4b7b-ab4e-29186bc40082",
+  "cutoff": "2026-11-29T10:25:03.718597+00:00",
+  "candidates": [
+    {
+      "service": "checkout",
+      "mechanism": "connection pool exhaustion",
+      "support": [
+        "ef1277c66b3cc51664f7",
+        "ae3cd43e3e3b8046c1d6",
+        "96b78ef9d29b8cfbf683",
+        "52903779abab93dbd2ef"
+      ],
+      "counter": [],
+      "rank_points": 4
+    }
+  ],
+  "uncertain": false,
+  "evidence": [
+    {
+      "id": "61bb3a6608bdc8b89855",
+      "service": "checkout",
+      "time": "2026-11-29T10:24:55.718597+00:00",
+      "message": "request completed latency_ms=69"
+    },
+    {
+      "id": "d0b9449a834a1e35d9b3",
+      "service": "checkout",
+      "time": "2026-11-29T10:24:56.718597+00:00",
+      "message": "request completed latency_ms=68"
+    },
+    {
+      "id": "a85dcb38549ff6533cdd",
+      "service": "checkout",
+      "time": "2026-11-29T10:24:57.718597+00:00",
+      "message": "request completed latency_ms=67"
+    },
+    {
+      "id": "a62e54715182c11f4c61",
+      "service": "checkout",
+      "time": "2026-11-29T10:24:58.718597+00:00",
+      "message": "request completed latency_ms=70"
+    },
+    {
+      "id": "e6bfb114a484194576a8",
+      "service": "checkout",
+      "time": "2026-11-29T10:24:59.718597+00:00",
+      "message": "request completed latency_ms=66"
+    },
+    {
+      "id": "ef1277c66b3cc51664f7",
+      "service": "checkout",
+      "time": "2026-11-29T10:25:00.718597+00:00",
+      "message": "pool acquire timed out waiting=5 slots=9"
+    },
+    {
+      "id": "ae3cd43e3e3b8046c1d6",
+      "service": "checkout",
+      "time": "2026-11-29T10:25:01.718597+00:00",
+      "message": "pool acquire timed out waiting=6 slots=9"
+    },
+    {
+      "id": "96b78ef9d29b8cfbf683",
+      "service": "checkout",
+      "time": "2026-11-29T10:25:02.718597+00:00",
+      "message": "pool acquire timed out waiting=2 slots=9"
+    },
+    {
+      "id": "52903779abab93dbd2ef",
+      "service": "checkout",
+      "time": "2026-11-29T10:25:03.718597+00:00",
+      "message": "pool acquire timed out waiting=4 slots=9"
+    },
+    {
+      "id": "eb80375ad09f880edb97",
+      "service": "provider",
+      "time": "2026-11-29T10:25:03.718597+00:00",
+      "message": "status=200 health check passed"
+    }
+  ],
+  "next_observation": "Compare the implicated instance with a healthy peer over the same time window."
+}

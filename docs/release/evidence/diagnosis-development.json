@@ -1,0 +1,46 @@
+{
+  "split": "development",
+  "n": 2,
+  "answerable": 2,
+  "answered": 2,
+  "top1_hits": 2,
+  "top3_hits": 2,
+  "correct_among_answered": 2,
+  "cases": [
+    {
+      "id": "development-1",
+      "expected": [
+        "checkout",
+        "connection pool exhaustion"
+      ],
+      "prediction": [
+        "checkout",
+        "connection pool exhaustion"
+      ],
+      "correct_decision": true,
+      "top3_hit": true,
+      "answered": true,
+      "baseline_service": "checkout-consumer",
+      "baseline_service_hit": false,
+      "top_service_hit": true
+    },
+    {
+      "id": "development-2",
+      "expected": [
+        "inventory",
+        "memory exhaustion"
+      ],
+      "prediction": [
+        "inventory",
+        "memory exhaustion"
+      ],
+      "correct_decision": true,
+      "top3_hit": true,
+      "answered": true,
+      "baseline_service": "inventory-consumer",
+      "baseline_service_hit": false,
+      "top_service_hit": true
+    }
+  ],
+  "engine_sha256": "ebec88aad9392930f2457f4c1088a345f5c4e78f31fb33e5746da300d119b064"
+}

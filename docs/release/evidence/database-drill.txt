@@ -1,0 +1,5 @@
+waiting for server to start.... done
+server started
+createdb: error: database creation failed: ERROR:  database "stage" already exists
+13|13|78
+13|13|78

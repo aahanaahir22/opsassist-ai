@@ -1,0 +1,377 @@
+[
+  {
+    "id": "development-1",
+    "split": "development",
+    "cutoff": "2026-10-01T10:01:00Z",
+    "topology": [
+      [
+        "checkout-consumer",
+        "checkout"
+      ]
+    ],
+    "logs": [
+      {
+        "timestamp": "2026-10-01T10:00:03Z",
+        "service_id": "checkout-consumer",
+        "message": "gateway timed out",
+        "level": "WARN"
+      },
+      {
+        "timestamp": "2026-10-01T10:00:05Z",
+        "service_id": "checkout",
+        "message": "QueuePool limit reached",
+        "level": "ERROR"
+      }
+    ]
+  },
+  {
+    "id": "development-2",
+    "split": "development",
+    "cutoff": "2026-10-01T10:01:00Z",
+    "topology": [
+      [
+        "inventory-consumer",
+        "inventory"
+      ]
+    ],
+    "logs": [
+      {
+        "timestamp": "2026-10-01T10:00:03Z",
+        "service_id": "inventory-consumer",
+        "message": "reservation failed",
+        "level": "WARN"
+      },
+      {
+        "timestamp": "2026-10-01T10:00:05Z",
+        "service_id": "inventory",
+        "message": "container OOMKilled",
+        "level": "ERROR"
+      }
+    ]
+  },
+  {
+    "id": "validation-1",
+    "split": "validation",
+    "cutoff": "2026-10-01T10:01:00Z",
+    "topology": [
+      [
+        "identity-consumer",
+        "identity"
+      ]
+    ],
+    "logs": [
+      {
+        "timestamp": "2026-10-01T10:00:03Z",
+        "service_id": "identity-consumer",
+        "message": "token request failed",
+        "level": "WARN"
+      },
+      {
+        "timestamp": "2026-10-01T10:00:05Z",
+        "service_id": "identity",
+        "message": "TLS certificate expired during handshake",
+        "level": "ERROR"
+      }
+    ]
+  },
+  {
+    "id": "validation-2",
+    "split": "validation",
+    "cutoff": "2026-10-01T10:01:00Z",
+    "topology": [
+      [
+        "billing-consumer",
+        "billing"
+      ]
+    ],
+    "logs": [
+      {
+        "timestamp": "2026-10-01T10:00:03Z",
+        "service_id": "billing-consumer",
+        "message": "retry deadline reached",
+        "level": "WARN"
+      },
+      {
+        "timestamp": "2026-10-01T10:00:05Z",
+        "service_id": "billing",
+        "message": "provider status=429",
+        "level": "ERROR"
+      }
+    ]
+  },
+  {
+    "id": "validation-3",
+    "split": "validation",
+    "cutoff": "2026-10-01T10:01:00Z",
+    "topology": [
+      [
+        "catalog-consumer",
+        "catalog"
+      ]
+    ],
+    "logs": [
+      {
+        "timestamp": "2026-10-01T10:00:03Z",
+        "service_id": "catalog-consumer",
+        "message": "upstream closed stream",
+        "level": "WARN"
+      },
+      {
+        "timestamp": "2026-10-01T10:00:05Z",
+        "service_id": "catalog",
+        "message": "lookup timed out",
+        "level": "INFO"
+      }
+    ]
+  },
+  {
+    "id": "test-1",
+    "split": "test",
+    "cutoff": "2026-10-01T10:01:00Z",
+    "topology": [
+      [
+        "allocator-consumer",
+        "allocator"
+      ]
+    ],
+    "logs": [
+      {
+        "timestamp": "2026-10-01T10:00:03Z",
+        "service_id": "allocator-consumer",
+        "message": "worker unavailable",
+        "level": "WARN"
+      },
+      {
+        "timestamp": "2026-10-01T10:00:05Z",
+        "service_id": "allocator",
+        "message": "allocation failed during worker restart",
+        "level": "ERROR"
+      }
+    ]
+  },
+  {
+    "id": "test-2",
+    "split": "test",
+    "cutoff": "2026-10-01T10:01:00Z",
+    "topology": [
+      [
+        "signer-consumer",
+        "signer"
+      ]
+    ],
+    "logs": [
+      {
+        "timestamp": "2026-10-01T10:00:03Z",
+        "service_id": "signer-consumer",
+        "message": "session request rejected",
+        "level": "WARN"
+      },
+      {
+        "timestamp": "2026-10-01T10:00:05Z",
+        "service_id": "signer",
+        "message": "handshake stopped: CERT_HAS_EXPIRED",
+        "level": "ERROR"
+      }
+    ]
+  },
+  {
+    "id": "test-3",
+    "split": "test",
+    "cutoff": "2026-10-01T10:01:00Z",
+    "topology": [
+      [
+        "writer-consumer",
+        "writer"
+      ]
+    ],
+    "logs": [
+      {
+        "timestamp": "2026-10-01T10:00:03Z",
+        "service_id": "writer-consumer",
+        "message": "write dependency unavailable",
+        "level": "WARN"
+      },
+      {
+        "timestamp": "2026-10-01T10:00:05Z",
+        "service_id": "writer",
+        "message": "wait aborted: no idle connections",
+        "level": "ERROR"
+      }
+    ]
+  },
+  {
+    "id": "test-4",
+    "split": "test",
+    "cutoff": "2026-10-01T10:01:00Z",
+    "topology": [
+      [
+        "proxy-consumer",
+        "proxy"
+      ]
+    ],
+    "logs": [
+      {
+        "timestamp": "2026-10-01T10:00:03Z",
+        "service_id": "proxy-consumer",
+        "message": "upstream slow",
+        "level": "WARN"
+      },
+      {
+        "timestamp": "2026-10-01T10:00:05Z",
+        "service_id": "proxy",
+        "message": "remote endpoint: Too Many Requests",
+        "level": "ERROR"
+      }
+    ]
+  },
+  {
+    "id": "test-5",
+    "split": "test",
+    "cutoff": "2026-10-01T10:01:00Z",
+    "topology": [
+      [
+        "catalogue-consumer",
+        "catalogue"
+      ]
+    ],
+    "logs": [
+      {
+        "timestamp": "2026-10-01T10:00:03Z",
+        "service_id": "catalogue-consumer",
+        "message": "database read delayed",
+        "level": "WARN"
+      },
+      {
+        "timestamp": "2026-10-01T10:00:05Z",
+        "service_id": "catalogue",
+        "message": "cache misses surging on catalog keys",
+        "level": "ERROR"
+      }
+    ]
+  },
+  {
+    "id": "test-6",
+    "split": "test",
+    "cutoff": "2026-10-01T10:01:00Z",
+    "topology": [
+      [
+        "renderer-consumer",
+        "renderer"
+      ]
+    ],
+    "logs": [
+      {
+        "timestamp": "2026-10-01T10:00:03Z",
+        "service_id": "renderer-consumer",
+        "message": "response delayed",
+        "level": "WARN"
+      },
+      {
+        "timestamp": "2026-10-01T10:00:05Z",
+        "service_id": "renderer",
+        "message": "previous pod OOMKilled; current pod certificate expired",
+        "level": "ERROR"
+      }
+    ]
+  },
+  {
+    "id": "test-7",
+    "split": "test",
+    "cutoff": "2026-10-01T10:01:00Z",
+    "topology": [
+      [
+        "issuer-consumer",
+        "issuer"
+      ]
+    ],
+    "logs": [
+      {
+        "timestamp": "2026-10-01T10:00:03Z",
+        "service_id": "issuer-consumer",
+        "message": "handshake error",
+        "level": "WARN"
+      },
+      {
+        "timestamp": "2026-10-01T10:00:05Z",
+        "service_id": "issuer",
+        "message": "peer validity ended yesterday",
+        "level": "ERROR"
+      }
+    ]
+  },
+  {
+    "id": "test-8",
+    "split": "test",
+    "cutoff": "2026-10-01T10:01:00Z",
+    "topology": [
+      [
+        "search-consumer",
+        "search"
+      ]
+    ],
+    "logs": [
+      {
+        "timestamp": "2026-10-01T10:00:03Z",
+        "service_id": "search-consumer",
+        "message": "response slow",
+        "level": "WARN"
+      },
+      {
+        "timestamp": "2026-10-01T10:00:05Z",
+        "service_id": "search",
+        "message": "operation cancelled by caller",
+        "level": "INFO"
+      }
+    ]
+  },
+  {
+    "id": "test-9",
+    "split": "test",
+    "cutoff": "2026-10-01T10:01:00Z",
+    "topology": [
+      [
+        "edge-consumer",
+        "edge"
+      ]
+    ],
+    "logs": [
+      {
+        "timestamp": "2026-10-01T10:00:03Z",
+        "service_id": "edge-consumer",
+        "message": "health check passed",
+        "level": "WARN"
+      },
+      {
+        "timestamp": "2026-10-01T10:00:05Z",
+        "service_id": "edge",
+        "message": "status=200 latency=12",
+        "level": "INFO"
+      }
+    ]
+  },
+  {
+    "id": "test-10",
+    "split": "test",
+    "cutoff": "2026-10-01T10:01:00Z",
+    "topology": [
+      [
+        "notifier-consumer",
+        "notifier"
+      ]
+    ],
+    "logs": [
+      {
+        "timestamp": "2026-10-01T10:00:03Z",
+        "service_id": "notifier-consumer",
+        "message": "incident logger: OOMKilled",
+        "level": "WARN"
+      },
+      {
+        "timestamp": "2026-10-01T10:00:05Z",
+        "service_id": "notifier",
+        "message": "gateway reports HTTP 429",
+        "level": "ERROR"
+      }
+    ]
+  }
+]

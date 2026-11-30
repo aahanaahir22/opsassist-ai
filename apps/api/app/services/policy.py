@@ -59,7 +59,9 @@ class PolicyEngine:
     def verify_approval(self, record: ApprovalRecord) -> bool:
         payload = self._approval_payload(record.simulation_id, record.actor_id, record.actor_role, record.approved_at)
         expected = hmac.new(self.signing_key, payload.encode(), hashlib.sha256).hexdigest()
-        return hmac.compare_digest(expected, record.signature)
+        issued = record.approved_at.replace(tzinfo=UTC) if record.approved_at.tzinfo is None else record.approved_at
+        age = (datetime.now(UTC) - issued).total_seconds()
+        return 0 <= age <= 900 and hmac.compare_digest(expected, record.signature)
 
     @staticmethod
     def _approval_payload(simulation_id: str, actor_id: str, actor_role: str, approved_at: datetime) -> str:

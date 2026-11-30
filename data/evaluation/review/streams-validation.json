@@ -1,0 +1,27 @@
+{
+  "split": "validation",
+  "seed": 331,
+  "scenarios": 40,
+  "methods": {
+    "rolling_z": {
+      "tn": 1202,
+      "fp": 8,
+      "tp": 34,
+      "fn": 264,
+      "precision": 0.8095238095238095,
+      "recall": 0.11409395973154363,
+      "f1": 0.2,
+      "false_positive_rate": 0.006611570247933884
+    },
+    "rolling_mad": {
+      "tn": 1193,
+      "fp": 17,
+      "tp": 64,
+      "fn": 234,
+      "precision": 0.7901234567901234,
+      "recall": 0.21476510067114093,
+      "f1": 0.33773087071240104,
+      "false_positive_rate": 0.014049586776859505
+    }
+  }
+}

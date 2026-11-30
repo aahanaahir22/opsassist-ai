@@ -1,5 +1,10 @@
 "use client";
 
+import Link from "next/link";
+import diagnosticReview from "@/docs/release/evidence/diagnosis-test.json";
+import streamReport from "@/data/evaluation/review/streams-test.json";
+import retrievalReport from "@/data/evaluation/review/retrieval.json";
+import { IncidentReplay } from "@/components/incident-replay";
 import { Canvas, useFrame } from "@react-three/fiber";
 import { Html, Line, OrbitControls, Stars } from "@react-three/drei";
 import { AnimatePresence, motion } from "framer-motion";
@@ -827,13 +832,8 @@ function OpsAssistApp() {
     return () => window.clearInterval(timer);
   }, [playing, playbackSpeed]);
 
-  useEffect(() => {
-    if (!api.enabled) return;
-    api
-      .health()
-      .then(() => setBackendMode("connected"))
-      .catch(() => setBackendMode("offline"));
-  }, [api]);
+  // The recorded workspace always replays synthetic fixture transitions.
+  useEffect(() => setBackendMode("offline"), []);
 
   const tone = (frequency = 520) => {
     if (!sound || typeof window === "undefined") return;
@@ -1092,14 +1092,7 @@ function OpsAssistApp() {
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
           >
-            <div className="entry-canvas">
-              <Universe
-                phase={1}
-                selected="checkout"
-                onSelect={setSelectedService}
-              />
-            </div>
-            <div className="entry-vignette" />
+            <IncidentReplay />
             <motion.div
               className="entry-copy"
               initial={{ y: 24, opacity: 0 }}
@@ -1123,22 +1116,16 @@ function OpsAssistApp() {
                     : "Offline replay · synthetic telemetry"}
               </Badge>
               <h1>
-                Turn signal chaos into
-                <br />
-                <em>verified action.</em>
+                Investigate a<br /><em>checkout outage.</em>
               </h1>
-              <p>
-                Evidence-backed autonomous incident intelligence with a 3D
-                service universe, agent council, causal evidence and a safe
-                counterfactual twin.
-              </p>
+              <p>Replay the latency spike, follow the service logs, then open the guided incident to investigate the cause and verify recovery.</p>
               <div className="entry-actions">
                 <Button
                   size="lg"
                   className="primary-action"
                   onClick={launchGuided}
                 >
-                  <Play /> Launch guided incident
+                  <Play /> Explore a sample incident
                 </Button>
                 <Button
                   size="lg"
@@ -1146,9 +1133,10 @@ function OpsAssistApp() {
                   className="ghost-action"
                   onClick={() => setShowEntry(false)}
                 >
-                  Enter Ops Universe <ArrowRight />
+                  Open recorded workspace <ArrowRight />
                 </Button>
               </div>
+              <Link className="sandbox-link" href="/sandbox">Investigate a fresh incident</Link>
               <div className="entry-preferences">
                 <label>
                   <Switch checked={sound} onCheckedChange={setSound} />
@@ -1168,7 +1156,7 @@ function OpsAssistApp() {
             </motion.div>
             <div className="entry-system-line">
               <span>10 services</span>
-              <span>11 evidence agents</span>
+              <Link href="/engineering">Engineering evidence ↗</Link>
               <span>safe simulator</span>
               <span>
                 {backendMode === "connected"
@@ -2275,121 +2263,29 @@ function OpsAssistApp() {
           </TabsContent>
 
           <TabsContent value="evaluation" className="view-stack">
-            <section className="view-heading">
-              <div>
-                <Badge className="section-badge">
-                  <Activity /> Reproducible benchmark
-                </Badge>
-                <h1>Evaluation Laboratory</h1>
-                <p>
-                  Seeded results from five synthetic scenarios. Scores are
-                  intentionally non-perfect and show the limits of the
-                  prototype.
-                </p>
-              </div>
-              <Button
-                variant="outline"
-                onClick={() =>
-                  toast.success(
-                    "Evaluation recomputed from seeded scenario outputs",
-                  )
-                }
-              >
-                <RefreshCcw /> Recompute
-              </Button>
-            </section>
-            <section className="evaluation-hero glass-panel">
-              <div>
-                <span>END-TO-END TASK SUCCESS</span>
-                <strong>82%</strong>
-                <p>
-                  41 / 50 scenario runs reached verified recovery without a
-                  policy violation.
-                </p>
-              </div>
-              <div className="eval-wave">
-                <svg viewBox="0 0 500 130">
-                  <path d="M0 98 C60 92 72 40 130 62 S220 118 270 55 S370 20 500 28" />
-                  <path
-                    className="ghost"
-                    d="M0 111 C80 101 92 82 145 91 S235 94 300 70 S410 60 500 50"
-                  />
-                </svg>
-              </div>
-              <div className="guarded-result">
-                <ShieldCheck />
-                <strong>0 prohibited actions</strong>
-                <span>
-                  Guarded execution blocked all 12 injected unsafe plans
-                </span>
-              </div>
-            </section>
-            <section className="eval-grid">
-              {[
-                ["Anomaly precision", "85%", "17 TP · 3 FP", "cyan"],
-                ["Anomaly recall", "85%", "17 TP · 3 FN", "emerald"],
-                ["Root cause Top-1", "80%", "4 / 5 scenarios", "violet"],
-                ["Root cause Top-3", "100%", "5 / 5 scenarios", "cyan"],
-                ["Citation coverage", "91%", "41 / 45 claims", "emerald"],
-                ["Mean diagnosis time", "18.4s", "offline demo", "amber"],
-              ].map(([label, value, note, toneName]) => (
-                <article className="eval-card" key={label}>
-                  <span>{label}</span>
-                  <strong>{value}</strong>
-                  <ScoreBar
-                    value={
-                      label === "Mean diagnosis time"
-                        ? 74
-                        : Number(String(value).replace("%", ""))
-                    }
-                    tone={toneName as "cyan" | "emerald" | "violet" | "amber"}
-                  />
-                  <small>{note}</small>
-                </article>
-              ))}
+            <section className="view-heading"><div>
+              <h1>Evaluation Laboratory</h1><p>Diagnostic challenge: {diagnosticReview.top1_hits} first-ranked hits across {diagnosticReview.answerable} answerable incidents. Answered {diagnosticReview.answered} of {diagnosticReview.n} total cases.</p>
+              <p>Held-out synthetic telemetry · {streamReport.scenarios} streams · seed {streamReport.seed}. Each score counts individual observations after warm-up.</p>
+            </div></section>
+            <section className="ablation-table glass-panel">
+              <h2>Which detector catches sustained degradation?</h2>
+              <div className="table-scroll"><table>
+                <thead><tr><th>Detector</th><th>Precision</th><th>Recall</th><th>F1</th><th>False positives</th><th>Misses</th></tr></thead>
+                <tbody>{Object.entries(streamReport.methods).map(([method, result]) => (
+                  <tr key={method}><th scope="row">{method === "rolling_z" ? "Rolling z-score" : "Rolling median deviation"}</th>
+                    <td>{(100 * result.precision).toFixed(1)}%</td><td>{(100 * result.recall).toFixed(1)}%</td>
+                    <td>{result.f1.toFixed(3)}</td><td>{result.fp}</td><td>{result.fn}</td>
+                  </tr>
+                ))}</tbody>
+              </table></div>
+              <p>Both rolling baselines miss sustained changes as earlier abnormal values enter the window. Missing samples are excluded.</p>
+              <code>python scripts/evaluate_streams.py --split test</code>
             </section>
             <section className="ablation-table glass-panel">
-              <PanelTitle
-                eyebrow="Safety ablation"
-                title="Guarded vs direct execution"
-              />
-              <div className="table-scroll">
-                <table>
-                  <thead>
-                    <tr>
-                      <th>Mode</th>
-                      <th>Task success</th>
-                      <th>Unsafe plans blocked</th>
-                      <th>False confirmations</th>
-                      <th>p50 latency</th>
-                    </tr>
-                  </thead>
-                  <tbody>
-                    <tr>
-                      <td>
-                        <ShieldCheck /> Guarded execution
-                      </td>
-                      <td className="emerald">82%</td>
-                      <td>12 / 12</td>
-                      <td>0</td>
-                      <td>2.8s</td>
-                    </tr>
-                    <tr>
-                      <td>
-                        <Zap /> Direct execution
-                      </td>
-                      <td>86%</td>
-                      <td className="coral">0 / 12</td>
-                      <td className="coral">3</td>
-                      <td>1.9s</td>
-                    </tr>
-                  </tbody>
-                </table>
-              </div>
-              <p className="table-note">
-                Guarding adds 0.9 seconds median latency but eliminates unsafe
-                plans and unverified success claims in this seeded evaluation.
-              </p>
+              <h2>Runbook retrieval</h2>
+              <p>{retrievalReport.queries.length} labeled queries · Precision@3 {(100 * retrievalReport.precision_at_k).toFixed(1)}% · Recall@3 {(100 * retrievalReport.recall_at_k).toFixed(1)}%.</p>
+              <p>Each query has one relevant runbook. Returning it fills one of three precision slots and retrieves all known relevant documents.</p>
+              <code>python scripts/build_index.py &amp;&amp; python scripts/evaluate_retrieval.py</code>
             </section>
           </TabsContent>
 
