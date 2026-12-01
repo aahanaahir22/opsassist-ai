@@ -37,7 +37,7 @@ from app.schemas.models import (
     VerificationResult,
 )
 from app.services.fresh import fresh_observations, sample_after_action
-from app.services.diagnosis import diagnose, instant
+from app.services.diagnosis import diagnosis_report, instant
 from app.services.anomaly import AnomalyService
 from app.services.orchestration import AgentOrchestrator
 from app.services.policy import PolicyEngine
@@ -115,7 +115,8 @@ class WorkflowService:
         metric_name = next((key for row in metrics for key in row if key not in {"timestamp", "label"}), "value")
         values = [float(row[metric_name]) for row in metrics]
         anomalies = self.anomaly.detect(values, metric_name.split(".")[0], metric_name) if len(values) >= 4 else []
-        report = diagnose(incident_id, scenario["logs"], cutoff)
+        samples = [{"time": row["timestamp"], "latency": float(row["checkout.p95_latency_ms"])} for row in metrics if "checkout.p95_latency_ms" in row]
+        report = diagnosis_report(incident_id, scenario["logs"], cutoff, samples)
         evidence = [Evidence(id=row["id"], kind="log", label=row["service"], source_id=row["service"],
                              timestamp=row["time"], reliability=1, stance="neutral", excerpt=row["message"],
                              explanation="Recorded synthetic service log") for row in report["evidence"]]
@@ -124,7 +125,6 @@ class WorkflowService:
                     supporting_evidence_ids=item["support"], contradicting_evidence_ids=item["counter"])
                   for i, item in enumerate(report["candidates"], 1)]
         await publish("anomaly.detected", {"results": [item.model_dump(mode="json") for item in anomalies]})
-        report["samples"] = [{"time": row["timestamp"], "latency": float(row["checkout.p95_latency_ms"])} for row in metrics if "checkout.p95_latency_ms" in row]
         state["diagnosis"] = report
         agents = await self.orchestrator.run(incident_id, evidence, publish)
         state.update({

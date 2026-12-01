@@ -1,5 +1,7 @@
 export type SandboxReport = {
   samples?: {time: string; latency: number}[];
+  windows?: ScoreWindow[];
+  decision?: DecisionCode;
   incident_id: string;
   cutoff: string;
   uncertain: boolean;
@@ -7,6 +9,15 @@ export type SandboxReport = {
   candidates: {service: string; mechanism: string; rank_points: number; support: string[]; counter: string[]}[];
   evidence: {id: string; service: string; time: string; message: string}[];
 };
+
+export type DecisionCode = "no_matches" | "nonpositive" | "tie" | "ranked";
+type ScoreWindow = Pick<SandboxReport,"cutoff"|"uncertain"|"candidates"|"next_observation"> & {decision:DecisionCode};
+
+export function observationWindow(report: SandboxReport, index: number) {
+  const window = report.windows?.[index] ?? report;
+  const evidence = report.evidence.filter(row => Date.parse(row.time) <= Date.parse(window.cutoff));
+  return {...window, evidence};
+}
 
 export const INVESTIGATION_TIMEOUT_MS = 12000;
 
@@ -35,16 +46,36 @@ export function readSandboxReport(value: unknown): SandboxReport {
     }
     evidence.add(row.id);
   }
-  const references = (ids: unknown) => Array.isArray(ids) && ids.every(id => evidence.has(id));
-  if ((!value.uncertain && !value.candidates.length) || value.candidates.some(item =>
-    !record(item) || typeof item.service !== "string" || typeof item.mechanism !== "string"
-    || !Number.isInteger(item.rank_points) || !references(item.support) || !references(item.counter))) {
-    throw new Error("The Python API returned invalid ranked explanations.");
+  function validateCandidates(items:unknown[], uncertain:boolean, boundary:number) {
+    const allowed = new Set((value as SandboxReport).evidence.filter(row => Date.parse(row.time) <= boundary).map(row => row.id));
+    const references = (ids: unknown) => Array.isArray(ids) && ids.every(id => allowed.has(id));
+    if ((!uncertain && !items.length) || items.some(item =>
+      !record(item) || typeof item.service !== "string" || typeof item.mechanism !== "string"
+      || !references(item.support) || !references(item.counter)
+      || item.rank_points !== (item.support as unknown[]).length - (item.counter as unknown[]).length)) {
+      throw new Error("The Python API returned invalid ranked explanations.");
+    }
   }
+  validateCandidates(value.candidates,value.uncertain,cutoff);
   if (value.samples !== undefined && (!Array.isArray(value.samples) || value.samples.some(sample =>
     !record(sample) || !timestamp(sample.time) || Date.parse(sample.time as string) > cutoff
     || typeof sample.latency !== "number" || !Number.isFinite(sample.latency) || sample.latency < 0))) {
     throw new Error("The Python API returned invalid telemetry.");
+  }
+  if (value.windows !== undefined) {
+    if (!Array.isArray(value.windows) || !Array.isArray(value.samples) || value.windows.length !== value.samples.length) {
+      throw new Error("The Python API returned mismatched observation windows.");
+    }
+    const samples = value.samples;
+    value.windows.forEach((window, index) => {
+      if (!record(window) || window.cutoff !== samples[index].time || !Array.isArray(window.candidates)
+          || typeof window.uncertain !== "boolean" || typeof window.next_observation !== "string"
+          || !["no_matches","nonpositive","tie","ranked"].includes(String(window.decision))
+          || window.uncertain !== (window.decision !== "ranked")) {
+        throw new Error("The Python API returned invalid observation windows.");
+      }
+      validateCandidates(window.candidates,window.uncertain,Date.parse(samples[index].time));
+    });
   }
   return value as SandboxReport;
 }

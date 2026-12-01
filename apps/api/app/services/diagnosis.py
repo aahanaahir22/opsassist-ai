@@ -45,9 +45,29 @@ def diagnose(incident_id, observations, cutoff):
         for (service, cause), ids in supports.items()
     ]
     candidates.sort(key=lambda x: (-x["rank_points"], x["service"], x["mechanism"]))
-    uncertain = (not candidates or candidates[0]["rank_points"] <= 0 or
-                 len(candidates) > 1 and candidates[0]["rank_points"] == candidates[1]["rank_points"])
+    if not candidates:
+        decision = "no_matches"
+    elif candidates[0]["rank_points"] <= 0:
+        decision = "nonpositive"
+    elif len(candidates) > 1 and candidates[0]["rank_points"] == candidates[1]["rank_points"]:
+        decision = "tie"
+    else:
+        decision = "ranked"
+    uncertain = decision != "ranked"
     return {"incident_id": incident_id, "cutoff": cutoff, "candidates": candidates,
-            "uncertain": uncertain, "evidence": evidence,
+            "uncertain": uncertain, "decision": decision, "evidence": evidence,
             "next_observation": "Inspect per-instance traces and resource counters at the first failing call." if uncertain
             else "Compare the implicated instance with a healthy peer over the same time window."}
+
+
+
+def diagnosis_report(incident_id, observations, cutoff, samples):
+    """Server-scored prefixes at the timestamps available in the latency chart."""
+    report = diagnose(incident_id, observations, cutoff)
+    windows = []
+    for sample in samples:
+        snapshot = diagnose(incident_id, observations, sample["time"])
+        windows.append({key: snapshot[key] for key in (
+            "cutoff", "candidates", "uncertain", "decision", "next_observation"
+        )})
+    return {**report, "samples": samples, "windows": windows}

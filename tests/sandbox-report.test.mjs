@@ -23,3 +23,19 @@ test("the report boundary rejects missing evidence, future events and invalid te
   assert.throws(() => readSandboxReport(invalid), /invalid telemetry/);
   assert.throws(() => readSandboxReport({}), /incomplete investigation/);
 });
+
+test("moving the cutoff hides future logs and rewinds the scored diagnosis", async () => {
+  const {observationWindow} = await import("../lib/sandbox-report.ts");
+  const report = readSandboxReport(sample);
+  const start = observationWindow(report,0);
+  assert.equal(start.cutoff,report.samples[0].time);
+  assert.equal(start.evidence.length,0);
+  assert.equal(start.decision,"no_matches");
+  const last = observationWindow(report,report.samples.length-1);
+  assert.equal(last.cutoff,report.samples.at(-1).time);
+  assert.equal(last.evidence.at(-1).time,"2026-08-29T09:43:18Z");
+  assert.equal(last.decision,"ranked");
+  const tampered = structuredClone(sample);
+  tampered.windows[0].candidates = tampered.candidates;
+  assert.throws(()=>readSandboxReport(tampered),/invalid ranked explanations/);
+});

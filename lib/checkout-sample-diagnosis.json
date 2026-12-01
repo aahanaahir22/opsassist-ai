@@ -13,6 +13,7 @@
     }
   ],
   "uncertain": false,
+  "decision": "ranked",
   "evidence": [
     {
       "id": "948611cceeb6aaf9b204",
@@ -68,6 +69,67 @@
     {
       "time": "2026-08-29T09:44:00Z",
       "latency": 1240.0
+    }
+  ],
+  "windows": [
+    {
+      "cutoff": "2026-08-29T09:38:00Z",
+      "candidates": [],
+      "uncertain": true,
+      "decision": "no_matches",
+      "next_observation": "Inspect per-instance traces and resource counters at the first failing call."
+    },
+    {
+      "cutoff": "2026-08-29T09:39:00Z",
+      "candidates": [],
+      "uncertain": true,
+      "decision": "no_matches",
+      "next_observation": "Inspect per-instance traces and resource counters at the first failing call."
+    },
+    {
+      "cutoff": "2026-08-29T09:40:00Z",
+      "candidates": [],
+      "uncertain": true,
+      "decision": "no_matches",
+      "next_observation": "Inspect per-instance traces and resource counters at the first failing call."
+    },
+    {
+      "cutoff": "2026-08-29T09:41:00Z",
+      "candidates": [],
+      "uncertain": true,
+      "decision": "no_matches",
+      "next_observation": "Inspect per-instance traces and resource counters at the first failing call."
+    },
+    {
+      "cutoff": "2026-08-29T09:42:00Z",
+      "candidates": [],
+      "uncertain": true,
+      "decision": "no_matches",
+      "next_observation": "Inspect per-instance traces and resource counters at the first failing call."
+    },
+    {
+      "cutoff": "2026-08-29T09:43:00Z",
+      "candidates": [],
+      "uncertain": true,
+      "decision": "no_matches",
+      "next_observation": "Inspect per-instance traces and resource counters at the first failing call."
+    },
+    {
+      "cutoff": "2026-08-29T09:44:00Z",
+      "candidates": [
+        {
+          "service": "checkout",
+          "mechanism": "connection pool exhaustion",
+          "support": [
+            "2ab29440c6cef6236a88"
+          ],
+          "counter": [],
+          "rank_points": 1
+        }
+      ],
+      "uncertain": false,
+      "decision": "ranked",
+      "next_observation": "Compare the implicated instance with a healthy peer over the same time window."
     }
   ]
 }

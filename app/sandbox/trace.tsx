@@ -1,9 +1,7 @@
 "use client";
-import {useState} from "react";
 export type Sample = {time:string; latency:number};
 const clock = (t:string) => new Date(t).toISOString().slice(11,19);
-export function Trace({samples, recorded}:{samples:Sample[]; recorded:boolean}) {
-  const [index, setIndex] = useState(samples.length-1);
+export function Trace({samples, recorded, index, setIndex}:{samples:Sample[]; recorded:boolean; index:number; setIndex:(index:number)=>void}) {
   const current = samples[index];
   const ceiling = Math.max(100, Math.ceil(Math.max(...samples.map(s=>s.latency))/100)*100);
   const x=(i:number)=>12+356*i/Math.max(1,samples.length-1);
@@ -12,7 +10,7 @@ export function Trace({samples, recorded}:{samples:Sample[]; recorded:boolean}) 
   return <section className="trace-panel" aria-label="Checkout latency chart">
     <div className="trace-top"><span><i/>Checkout trace</span><small>{recorded?"RECORDED SAMPLE":"THIS RUN"}</small></div>
     <div className="trace-reading"><strong>{current.latency.toLocaleString("en-US")}</strong><span>ms</span></div>
-    <div className="trace-sub">p95 latency <time>{clock(current.time)} UTC</time></div>
+    <div className="trace-sub">p95 latency <time dateTime={current.time}>{clock(current.time)} UTC</time></div>
     <svg className="trace-plot" viewBox="0 0 380 150" role="img" aria-label={'Checkout latency up to '+ceiling+' milliseconds'}>
       <defs><linearGradient id="trace-fill" x1="0" x2="0" y1="0" y2="1"><stop stopColor="#fe815e" stopOpacity=".5"/><stop offset="1" stopColor="#fe815e" stopOpacity="0"/></linearGradient></defs>
       {[14,52,91,130].map(h=><path key={h} d={`M0 ${h} H380`} stroke="#584c59" strokeDasharray="2 5"/>)}

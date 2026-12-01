@@ -3,7 +3,7 @@ import Link from "next/link";
 import {Activity, ArrowUpRight, Play, Radio, ScanLine} from "lucide-react";
 import {Trace} from "./trace";
 import recorded from "@/lib/checkout-sample-diagnosis.json";
-import {readSandboxReport, INVESTIGATION_TIMEOUT_MS, type SandboxReport} from "@/lib/sandbox-report";
+import {readSandboxReport, observationWindow, INVESTIGATION_TIMEOUT_MS, type SandboxReport} from "@/lib/sandbox-report";
 import "./workspace.css";
 import { useRef, useState } from "react";
 import { OpsAssistApi } from "@/lib/opsassist-api";
@@ -14,7 +14,18 @@ export default function Sandbox() {
   const api = new OpsAssistApi(auth.getAccessToken);
   const durable = Boolean(process.env.NEXT_PUBLIC_API_BASE_URL);
   const [liveReport, setReport] = useState<SandboxReport>();
-  const report = liveReport ?? recorded;
+  const report: SandboxReport = liveReport ?? recorded as SandboxReport;
+  const [selectedIndex, setSelectedIndex] = useState<number | null>(null);
+  const selected = selectedIndex ?? Math.max(0, (report.samples?.length ?? 1) - 1);
+  const inspection = observationWindow(report, selected);
+  const newestLog = inspection.evidence.at(-1);
+  const utc = (time: string) => new Date(time).toISOString().slice(11, 19) + " UTC";
+  const explanation = {
+    no_matches: "Abstained because no log matched a diagnostic rule.",
+    nonpositive: "Abstained because the leading candidate has zero or negative points.",
+    tie: "Abstained because multiple candidates share the highest score.",
+    ranked: "Ranked because one candidate has a positive score and leads outright.",
+  };
   const [investigating, setInvestigating] = useState(false);
   const [investigationError, setInvestigationError] = useState("");
   const investigation = useRef<AbortController | null>(null);
@@ -40,7 +51,7 @@ export default function Sandbox() {
     setInvestigating(true);
     setInvestigationError("");
     setError("");
-    setRunbooks([]); setAudit([]); setReport(undefined); setSimulation(""); setApproval(""); setExecution(""); setVerification("");
+    setRunbooks([]); setAudit([]); setReport(undefined); setSelectedIndex(null); setSimulation(""); setApproval(""); setExecution(""); setVerification("");
     try {
       let payload: unknown;
       if (durable) {
@@ -54,6 +65,7 @@ export default function Sandbox() {
       }
       signal.throwIfAborted();
       setReport(readSandboxReport(payload));
+      setSelectedIndex(null);
     } catch (e) {
       if (request.signal.aborted) return;
       setInvestigationError(deadline.aborted
@@ -73,34 +85,38 @@ export default function Sandbox() {
       <p>Run a synthetic checkout workload. Follow the latency spike to the service logs and inspect the evidence behind each diagnosis.</p>
       <button className="desk-run" disabled={busy || investigating} onClick={investigate}><Play size={16} fill="currentColor"/>{investigating ? "Running investigation…" : "Run investigation"}</button>
       {investigating && <button className="desk-secondary" type="button" onClick={()=>investigation.current?.abort()}>Cancel live run</button>}
-      {liveReport && <button className="desk-secondary" disabled={busy} onClick={()=>setReport(undefined)}>Back to recorded sample</button>}
+      {liveReport && <button className="desk-secondary" disabled={busy} onClick={()=>{setReport(undefined);setSelectedIndex(null)}}>Back to recorded sample</button>}
       <small role="status">{liveReport ? "Live Python API · synthetic workload"
         : investigating ? "Waiting for the Python API · recorded sample remains available"
         : "Recorded sample · synthetic checkout incident"}</small>
     </div>
     {report.samples?.length ?
-      <Trace key={report.incident_id} samples={report.samples} recorded={!liveReport}/> :
+      <Trace key={report.incident_id} samples={report.samples} recorded={!liveReport} index={selected} setIndex={setSelectedIndex}/> :
       <section className="trace-panel">This run returned no checkout latency samples.</section>}
     </header>
     <Link className="desk-proof" href="/engineering">Engineering evidence &amp; failure cases ↗</Link>
     {investigationError && <div className="desk-alert" role="alert"><p>{investigationError} You’re viewing the recorded sample.</p><a href="#investigation-results">Inspect recorded evidence</a></div>}
     {error && <p className="desk-alert" role="alert">{error} You can still explore the recorded sample.</p>}
     <section className="desk-results" id="investigation-results"><div className="desk-eyebrow"><ScanLine size={17}/>{liveReport ? "Live diagnosis" : "Recorded diagnosis"}</div>
-      <h2>{report.uncertain ? "Evidence is inconclusive" : "Ranked explanations"}</h2>
-      <p className="desk-id">Incident {report.incident_id} · observations through <time dateTime={report.cutoff}>{report.cutoff}</time></p>
-      <p className="desk-scoring">Rank points = matching observations − healthy observations from the same service. Evidence ties or insufficient support can produce an abstention. Points are rule weights, without a calibrated probability.</p>
-      {report.candidates.length > 0 && <ol>{report.candidates.map((candidate,index)=><li key={candidate.service+candidate.mechanism}>
+      <h2>{inspection.uncertain ? "Evidence is inconclusive" : "Ranked explanations"}</h2>
+      <p className="desk-id">Incident {report.incident_id} · cutoff <time dateTime={inspection.cutoff}>{utc(inspection.cutoff)}</time></p>
+      <p className="desk-scoring">Each unique rule-matching log adds +1. Each healthy signal from the same service subtracts 1. A winner must score above zero and lead outright. These rule weights have no probability interpretation.</p>
+      {!report.windows && <p>The API provided a single diagnosis at the final cutoff. Scrubbing changes the chart only.</p>}
+      <p className="desk-id">{inspection.evidence.length} logs at this cutoff · {newestLog ? "latest log "+utc(newestLog.time) : "no logs yet"}</p>
+      {inspection.decision && <p>{explanation[inspection.decision]}</p>}
+      {inspection.candidates.length > 0 && <ol>{inspection.candidates.map((candidate,index)=><li key={candidate.service+candidate.mechanism}>
       <strong>{index + 1}. {candidate.service} · {candidate.mechanism}</strong>
-      <p>{candidate.rank_points} {candidate.rank_points === 1 ? "point" : "points"} · {candidate.support.length} supporting − {candidate.counter.length} counter</p>
+      <p>{candidate.support.length} × (+1) + {candidate.counter.length} × (−1) = {candidate.rank_points} {candidate.rank_points === 1 ? "point" : "points"}</p>
       <p>Supporting logs {candidate.support.map(id=><a key={id} href={'#log-'+id}>{id.slice(0,8)} </a>)}</p>
       <p>Counter-signals {candidate.counter.length ? candidate.counter.map(id=><a key={id} href={'#log-'+id}>{id.slice(0,8)} </a>) : "None observed for this service."}</p>
       </li>)}</ol>}
-      {!liveReport && <aside className="desk-next"><b>Alternative examined: payment provider outage</b>
+      {!liveReport && inspection.evidence.some(row=>row.service === "provider") && <aside className="desk-next"><b>Alternative examined: payment provider outage</b>
         The <a href={'#log-'+recorded.evidence.find(row=>row.service === "payment")?.id}>payment timeout</a> was downstream of checkout. A <a href={'#log-'+recorded.evidence.find(row=>row.service === "provider")?.id}>successful provider probe</a> weakens this alternative. One probe cannot rule out a partial outage.
       </aside>}
-      <aside className="desk-next"><b>Next observation</b>{report.next_observation}</aside><h2>Observed service logs</h2>
-      <ul className="desk-logs">{report.evidence.map(e=><li id={'log-'+e.id} key={e.id}><time title={e.time}>{new Date(e.time).toISOString().slice(11,19)} UTC</time><b>{e.service}</b><code>{e.message}</code></li>)}</ul>
-      {durable && liveReport && !report.uncertain && <section><h2>Simulated remediation</h2><p>Review the pool evidence and rollback preconditions before approval.</p>
+      <aside className="desk-next"><b>Next observation</b>{inspection.next_observation}</aside><h2>Observed service logs</h2>
+      {!inspection.evidence.length && <p>No service logs arrived by this observation.</p>}
+      <ul className="desk-logs">{inspection.evidence.map(e=><li id={'log-'+e.id} key={e.id}><time title={e.time}>{new Date(e.time).toISOString().slice(11,19)} UTC</time><b>{e.service}</b><code>{e.message}</code></li>)}</ul>
+      {durable && liveReport && inspection.cutoff === report.cutoff && !report.uncertain && <section><h2>Simulated remediation</h2><p>Review the pool evidence and rollback preconditions before approval.</p>
       <button disabled={busy} onClick={()=>run(async()=>setRunbooks((await api.searchKnowledge(report.candidates[0].mechanism,["checkout"])).map(row=>row.document_id+" · "+row.section)))}>Retrieve runbooks</button>
       <ul>{runbooks.map((r,i)=><li key={i}>{r}</li>)}</ul>
       <button disabled={busy || !!simulation} onClick={()=>run(async()=>setSimulation((await api.simulate(report.incident_id)).id))}>Simulate rollback</button>

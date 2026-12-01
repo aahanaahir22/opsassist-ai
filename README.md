@@ -208,3 +208,17 @@ npm run test:e2e -- tests/e2e/staged-release.spec.ts
 ```
 
 Use `python scripts/export_sample_diagnosis.py` to regenerate the fixture after changing the inputs or ranker. For a local Docker stack see the Docker setup above. The Vercel public sandbox uses its same-origin Python function. A configured FastAPI deployment uses the same 12-second budget across token acquisition, creation, investigation, and response loading. The sample remains inspectable while requests run and after failures. Cancel stops the browser waiting. A persistent backend may already have created an incident by then.
+
+### Audit the investigation cutoff
+
+The latency slider selects a server-scored observation window. The metric sample and decision cutoff share a timestamp. Logs are events and only appear if they occurred at or before that cutoff. Their latest timestamp may precede a later metric sample. The chart identifies p95 as a synthetic checkout measurement. The diagnosis uses the log prefix.
+
+The backend returns a decision code per scored window: `no_matches`, `nonpositive`, `tie`, or `ranked`. Each distinct matching log contributes +1 and a same-service healthy signal contributes −1. A winner needs a strictly positive score and must outrank every alternative. Authored benchmark results and limitations are presented in the [Engineering Review](https://opsassist-ai-fawn.vercel.app/engineering).
+
+To inspect a real API response locally, start the public Python handler from the repository root:
+
+```bash
+python -c 'from http.server import HTTPServer; from api.sandbox import handler; HTTPServer(("127.0.0.1", 8089), handler).serve_forever()'
+# In a second terminal
+curl -fsS -X POST http://127.0.0.1:8089/api/sandbox | python -m json.tool
+```

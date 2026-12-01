@@ -4,14 +4,13 @@ import json
 from pathlib import Path
 
 from _bootstrap import ROOT
-from app.services.diagnosis import diagnose
+from app.services.diagnosis import diagnosis_report
 
 
 def generate():
     fixture = json.loads((ROOT / "lib" / "checkout-replay.json").read_text())
     samples = fixture["samples"]
-    result = diagnose("recorded-checkout", fixture["logs"], samples[-1]["time"])
-    return {**result, "samples": samples}
+    return diagnosis_report("recorded-checkout", fixture["logs"], samples[-1]["time"], samples)
 
 
 if __name__ == "__main__":
