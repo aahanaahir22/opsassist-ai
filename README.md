@@ -169,3 +169,13 @@ Evaluation scripts compute anomaly precision/recall/F1 and retrieval Precision@K
 - Simulation is deterministic counterfactual estimation, not a production guarantee.
 
 See [docs/safety.md](docs/safety.md), [SECURITY.md](SECURITY.md), and [CONTRIBUTING.md](CONTRIBUTING.md).
+
+## Review the replay and diagnosis locally
+
+The homepage is the offline recorded workspace. Its storyboard is defined in `lib/checkout-snapshot.ts`. At each observation it uses one frame for headline metrics, chart history, checkout health and visible evidence. The error-rate and pool series are authored synthetic replay values. The public sandbox runs fresh synthetic observations through the Python investigator; it displays incoming telemetry separately from log-rule ranking and abstains when the evidence ties or is insufficient. Hardware, external SaaS and real incidents are outside these evaluations.
+
+- **Replay regression** — `node --test tests/checkout-snapshot.test.mjs`.
+- **Independent inference and citation cutoffs** — `PYTHONPATH=apps/api python -m pytest apps/api/tests/test_independent_diagnosis.py`.
+- **Sample checkout trace** — `data/scenarios/checkout_pool_exhaustion/traces.jsonl`, with associated logs and metrics beside it.
+- **Ranking and failure cases** — [Engineering Review](https://opsassist-ai-fawn.vercel.app/engineering). Run `python scripts/evaluate_diagnosis.py test` and `python scripts/evaluate_evidence_quality.py` for the raw output.
+- **Docker** — From the repository root, `docker compose up --build`. Use the endpoints in the setup section above. The locally hosted backend is the persistent simulated workflow.

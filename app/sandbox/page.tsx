@@ -51,7 +51,9 @@ export default function Sandbox() {
       <h1>Trace the<br/><em>incident.</em></h1>
       <p>Run a synthetic checkout workload. Follow the latency spike to the service logs and inspect the evidence behind each diagnosis.</p>
       <button className="desk-run" disabled={busy} onClick={()=>run(investigate)}><Play size={16} fill="currentColor"/>{busy ? "Working…" : "Run investigation"}</button>
-      <small>{durable ? "Persistent sandbox · simulated actions" : "Synthetic workload · diagnosis only"}</small>
+      <small role="status">{report ? "Live Python API · synthetic workload"
+        : busy ? "Running synthetic workload on the Python API…"
+        : "Synthetic sample · run investigation to use the live Python API"}</small>
     </div>
     {report && !report.samples?.length ? <section className="trace-panel">This run returned no checkout latency samples.</section> :
       <Trace key={report?.incident_id || "recorded"} samples={report?.samples || recorded.samples} recorded={!report}/>}

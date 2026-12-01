@@ -1,6 +1,8 @@
 "use client";
 
 import Link from "next/link";
+import { checkoutFrames as timeline, checkoutSnapshot, CHECKOUT_SLO_MS } from "@/lib/checkout-snapshot";
+import checkoutReplay from "@/lib/checkout-replay.json";
 import diagnosticReview from "@/docs/release/evidence/diagnosis-test.json";
 import streamReport from "@/data/evaluation/review/streams-test.json";
 import retrievalReport from "@/data/evaluation/review/retrieval.json";
@@ -53,11 +55,6 @@ import {
 } from "lucide-react";
 import { useEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import { toast } from "sonner";
-import {
-  OpsAssistApi,
-  type Hypothesis as ApiHypothesis,
-  type Simulation as ApiSimulation,
-} from "@/lib/opsassist-api";
 import { useOpsAssistAuth } from "@/app/auth-provider";
 
 import { Badge } from "@/components/ui/badge";
@@ -173,83 +170,6 @@ const edges = [
   ["queue", "notify"],
 ];
 
-const timeline = [
-  {
-    time: "09:42:00",
-    title: "Healthy baseline",
-    detail: "Checkout p95 stable at 186 ms.",
-    phase: 0,
-  },
-  {
-    time: "09:42:14",
-    title: "Change point detected",
-    detail: "Latency crossed the rolling 3σ baseline.",
-    phase: 1,
-  },
-  {
-    time: "09:42:31",
-    title: "Signals correlated",
-    detail: "27 alerts collapsed into INC-2026-0847.",
-    phase: 2,
-  },
-  {
-    time: "09:43:08",
-    title: "Evidence converged",
-    detail: "Checkout pool occupancy reached 98% after deploy dpl_7f2.",
-    phase: 3,
-  },
-  {
-    time: "09:44:02",
-    title: "Action simulated",
-    detail: "Rollback + controlled restart predicted 91% recovery.",
-    phase: 4,
-  },
-  {
-    time: "09:45:19",
-    title: "Action approved",
-    detail: "Sensitive action signed by incident commander.",
-    phase: 5,
-  },
-  {
-    time: "09:46:40",
-    title: "Recovery verified",
-    detail: "p95 latency 204 ms; error rate 0.8% for 3 windows.",
-    phase: 6,
-  },
-];
-
-const metrics = [
-  { t: "09:40", latency: 182, errors: 0.4, pool: 58 },
-  { t: "09:41", latency: 190, errors: 0.7, pool: 63 },
-  { t: "09:42", latency: 318, errors: 2.4, pool: 79 },
-  { t: "09:43", latency: 892, errors: 8.8, pool: 98 },
-  { t: "09:44", latency: 1240, errors: 13.2, pool: 100 },
-  { t: "09:45", latency: 624, errors: 6.1, pool: 74 },
-  { t: "09:46", latency: 204, errors: 0.8, pool: 61 },
-];
-
-const hypotheses = [
-  {
-    name: "Database pool exhaustion",
-    score: 92,
-    state: "leading",
-    evidence: 7,
-  },
-  {
-    name: "External provider outage",
-    score: 38,
-    state: "contradicted",
-    evidence: 3,
-  },
-  {
-    name: "Redis cache failure",
-    score: 21,
-    state: "contradicted",
-    evidence: 2,
-  },
-  { name: "Unexpected traffic spike", score: 17, state: "weak", evidence: 2 },
-];
-
 const evidenceItems = [
   {
     id: "EV-104",
@@ -325,42 +245,36 @@ const agents = [
     name: "Signal Analyst",
     icon: Radar,
     task: "Change point confirmed",
-    confidence: 96,
     ref: "EV-104",
   },
   {
     name: "Log Investigator",
     icon: TerminalSquare,
     task: "Pool timeout signature",
-    confidence: 94,
     ref: "EV-119",
   },
   {
     name: "Trace Investigator",
     icon: GitBranch,
     task: "Wait localized to DB",
-    confidence: 91,
     ref: "EV-113",
   },
   {
     name: "Runbook Researcher",
     icon: BookOpen,
     task: "Procedure RB-DB-017",
-    confidence: 88,
     ref: "EV-131",
   },
   {
     name: "Risk Guardian",
     icon: ShieldCheck,
     task: "Sensitive / reversible",
-    confidence: 93,
     ref: "POL-08",
   },
   {
     name: "Verification Agent",
     icon: BadgeCheck,
     task: "Awaiting execution",
-    confidence: 0,
     ref: "—",
   },
 ];
@@ -459,7 +373,8 @@ function statusFor(
   simulated = false,
 ): ServiceStatus {
   if (simulated || phase === 0 || phase >= 6) return "healthy";
-  if (id === "checkout" || id === "postgres")
+  if (id === "checkout") return checkoutSnapshot(phase, []).health;
+  if (id === "postgres")
     return phase >= 2 ? "critical" : "degraded";
   if (id === "payment" || id === "queue")
     return phase >= 2 ? "degraded" : "healthy";
@@ -626,7 +541,9 @@ function MetricChart({
   dataKey,
   color,
   unit,
+  metrics,
 }: {
+  metrics: ReturnType<typeof checkoutSnapshot>["metrics"];
   dataKey: "latency" | "errors" | "pool";
   color: string;
   unit: string;
@@ -717,13 +634,8 @@ function ScoreBar({
 
 function OpsAssistApp() {
   const auth = useOpsAssistAuth();
-  const api = useMemo(
-    () => new OpsAssistApi(auth.getAccessToken),
-    [auth.getAccessToken],
-  );
   const [showEntry, setShowEntry] = useState(true);
   const [activeView, setActiveView] = useState("mission");
-  const [incidentActive, setIncidentActive] = useState(false);
   const [phase, setPhase] = useState(0);
   const [selectedService, setSelectedService] = useState("checkout");
   const [replayIndex, setReplayIndex] = useState(0);
@@ -748,15 +660,6 @@ function OpsAssistApp() {
   const [architectureSelection, setArchitectureSelection] = useState(
     architecture[1],
   );
-  const [backendMode, setBackendMode] = useState<
-    "checking" | "connected" | "offline"
-  >(api.enabled ? "checking" : "offline");
-  const [incidentId, setIncidentId] = useState<string | null>(null);
-  const [remoteHypotheses, setRemoteHypotheses] = useState<ApiHypothesis[]>([]);
-  const [simulationResult, setSimulationResult] =
-    useState<ApiSimulation | null>(null);
-  const [simulationId, setSimulationId] = useState<string | null>(null);
-  const [approvalId, setApprovalId] = useState<string | null>(null);
   const [postmortem, setPostmortem] = useState({
     summary:
       "Checkout latency and payment timeouts were caused by connection retention introduced in Checkout v2.19.0.",
@@ -768,53 +671,13 @@ function OpsAssistApp() {
       "Rolled Checkout back to v2.18.0 and performed a controlled restart. Recovery was confirmed across three telemetry windows.",
   });
 
-  const visualPhase = incidentActive ? timeline[replayIndex].phase : 0;
-  const selectedServiceData =
-    services.find((service) => service.id === selectedService) ?? services[2];
-  const leadingScore = remoteHypotheses[0]
-    ? Math.round(remoteHypotheses[0].score * 100)
-    : 92;
-  const displayHypotheses = remoteHypotheses.length
-    ? remoteHypotheses.map((item, index) => ({
-        name: item.label,
-        score: Math.round(item.score * 100),
-        state: index === 0 ? "leading" : "contradicted",
-        evidence: item.supporting_evidence_ids.length,
-      }))
-    : hypotheses;
-  const scoreComponents = remoteHypotheses[0]
-    ? [
-        [
-          "Temporal precedence",
-          remoteHypotheses[0].components.temporal_precedence * 100,
-        ],
-        [
-          "Trace relationship",
-          remoteHypotheses[0].components.trace_relationship * 100,
-        ],
-        [
-          "Runbook relevance",
-          remoteHypotheses[0].components.runbook_relevance * 100,
-        ],
-        [
-          "Agent agreement",
-          remoteHypotheses[0].components.agent_agreement * 100,
-        ],
-        [
-          "Contradiction penalty",
-          remoteHypotheses[0].components.contradiction_penalty * 100,
-        ],
-      ]
-    : [
-        ["Temporal precedence", 96],
-        ["Trace relationship", 91],
-        ["Runbook relevance", 88],
-        ["Agent agreement", 94],
-        ["Contradiction penalty", 12],
-      ];
-  const recoveryPercent = simulationResult
-    ? Math.round(simulationResult.estimated_recovery_probability * 100)
-    : 91;
+  const snapshot = checkoutSnapshot(replayIndex, checkoutReplay.logs);
+  const visualPhase = replayIndex;
+  const selectedServiceData = services.find(service => service.id === selectedService) ?? services[2];
+  const visibleEvidence = evidenceItems.filter(item => item.type !== "Runbook" && item.time <= snapshot.time);
+  const hasPoolEvidence = visibleEvidence.some(item => item.id === "EV-119");
+  const providerProbe = visibleEvidence.find(item => item.id === "EV-124");
+  const recoveryPercent = 91;
 
   useEffect(() => {
     if (!playing) return;
@@ -831,9 +694,6 @@ function OpsAssistApp() {
     );
     return () => window.clearInterval(timer);
   }, [playing, playbackSpeed]);
-
-  // The recorded workspace always replays synthetic fixture transitions.
-  useEffect(() => setBackendMode("offline"), []);
 
   const tone = (frequency = 520) => {
     if (!sound || typeof window === "undefined") return;
@@ -855,38 +715,10 @@ function OpsAssistApp() {
   };
 
   const runInvestigation = async () => {
-    setIncidentActive(true);
     setInvestigating(true);
     setPhase(1);
     setReplayIndex(1);
     tone(440);
-    if (backendMode === "connected") {
-      try {
-        const launched = incidentId ? null : await api.launchScenario();
-        const activeId = incidentId ?? launched?.id;
-        if (!activeId) throw new Error("The incident could not be created");
-        setIncidentId(activeId);
-        setPhase(2);
-        setReplayIndex(2);
-        const investigated = await api.investigate(activeId);
-        setRemoteHypotheses(investigated.hypotheses);
-        setPhase(3);
-        setReplayIndex(3);
-        setInvestigating(false);
-        toast.success(
-          "Python agents returned persisted evidence and computed rankings",
-        );
-        tone(660);
-        return;
-      } catch (error) {
-        setBackendMode("offline");
-        toast.error(
-          error instanceof Error
-            ? `${error.message} — switched to offline replay`
-            : "Backend unavailable — switched to offline replay",
-        );
-      }
-    }
     window.setTimeout(() => {
       setPhase(2);
       setReplayIndex(2);
@@ -914,48 +746,19 @@ function OpsAssistApp() {
       toast.error("Run the evidence investigation first");
       return;
     }
-    if (backendMode === "connected" && incidentId) {
-      try {
-        const result = await api.simulate(incidentId);
-        setSimulationResult(result);
-        setSimulationId(result.id);
-      } catch (error) {
-        toast.error(
-          error instanceof Error ? error.message : "Simulation failed",
-        );
-        return;
-      }
-    }
     setSimulated(true);
     setPhase(Math.max(phase, 4));
     setReplayIndex(4);
     tone(580);
-    toast.success(
-      backendMode === "connected"
-        ? "Python digital-twin estimate received"
-        : "Offline scenario estimate loaded",
-    );
+    toast.success("Recorded simulation estimate loaded");
   };
-  const confirmApproval = async () => {
-    if (backendMode === "connected" && incidentId && simulationId) {
-      try {
-        const record = await api.approve(incidentId, simulationId);
-        setApprovalId(record.id);
-      } catch (error) {
-        toast.error(error instanceof Error ? error.message : "Approval failed");
-        return;
-      }
-    }
+  const confirmApproval = () => {
     setApproved(true);
     setApprovalDialog(false);
     setPhase(Math.max(phase, 5));
     setReplayIndex(5);
     tone(720);
-    toast.success(
-      backendMode === "connected"
-        ? "Backend approval signed and persisted"
-        : "Offline approval replayed",
-    );
+    toast.success("Recorded approval replayed");
   };
   const executeAction = async () => {
     if (!simulated) {
@@ -968,37 +771,6 @@ function OpsAssistApp() {
     }
     setExecuting(true);
     tone(380);
-    if (
-      backendMode === "connected" &&
-      incidentId &&
-      simulationId &&
-      approvalId
-    ) {
-      try {
-        const execution = await api.execute(
-          incidentId,
-          simulationId,
-          approvalId,
-        );
-        const verification = await api.verify(incidentId, execution.id);
-        if (verification.state !== "VERIFIED")
-          throw new Error("Recovery criteria did not pass");
-        setExecuting(false);
-        setPhase(6);
-        setReplayIndex(6);
-        tone(820);
-        toast.success(
-          `Recovery verified across ${verification.windows_observed} backend telemetry windows`,
-        );
-        return;
-      } catch (error) {
-        setExecuting(false);
-        toast.error(
-          error instanceof Error ? error.message : "Execution failed",
-        );
-        return;
-      }
-    }
     window.setTimeout(() => {
       setExecuting(false);
       setPhase(6);
@@ -1049,7 +821,7 @@ function OpsAssistApp() {
     {
       view: "incident",
       title: "2 · Specialized agents challenge hypotheses",
-      text: "Structured findings converge on one ranked cause, with confidence decomposed into evidence-backed factors.",
+      text: "Review how observed evidence supports the recorded explanation.",
     },
     {
       view: "evidence",
@@ -1109,11 +881,7 @@ function OpsAssistApp() {
               </div>
               <Badge className="synthetic-badge">
                 <TestTube2 />{" "}
-                {backendMode === "connected"
-                  ? "Live Python backend · synthetic telemetry"
-                  : backendMode === "checking"
-                    ? "Connecting to Python backend"
-                    : "Offline replay · synthetic telemetry"}
+                Synthetic / Offline Mode
               </Badge>
               <h1>
                 Investigate a<br /><em>checkout outage.</em>
@@ -1158,11 +926,7 @@ function OpsAssistApp() {
               <span>10 services</span>
               <Link href="/engineering">Engineering evidence ↗</Link>
               <span>safe simulator</span>
-              <span>
-                {backendMode === "connected"
-                  ? "PostgreSQL connected"
-                  : "offline ready"}
-              </span>
+
             </div>
           </motion.section>
       )}
@@ -1181,23 +945,10 @@ function OpsAssistApp() {
           </span>
         </button>
         <div className="environment-pill">
-          <span
-            className={
-              incidentActive && phase < 6 ? "live-dot critical" : "live-dot"
-            }
-          />{" "}
-          DEMO-EU-1{" "}
-          <b>{incidentActive && phase < 6 ? "INCIDENT" : "HEALTHY"}</b>
+          <b>Synthetic / Offline Mode</b>
         </div>
         <div className="topbar-actions">
-          <Badge className="synthetic-badge desktop-only">
-            <TestTube2 />{" "}
-            {backendMode === "connected"
-              ? "Python API connected"
-              : backendMode === "checking"
-                ? "Checking Python API"
-                : "Offline synthetic replay"}
-          </Badge>
+          <Link className="text-action" href="/sandbox">Live investigation</Link>
           {auth.configured && (
             <Button
               variant="outline"
@@ -1275,7 +1026,7 @@ function OpsAssistApp() {
             <section className="mission-grid">
               <div className="universe-panel glass-panel">
                 <PanelTitle
-                  eyebrow="Live dependency graph"
+                  eyebrow="Recorded dependency graph"
                   title="Ops Universe"
                   action={
                     <div className="topology-mode">
@@ -1300,8 +1051,8 @@ function OpsAssistApp() {
                     <i className={statusFor(selectedService, visualPhase)} />
                     {statusFor(selectedService, visualPhase)} ·{" "}
                     {selectedService === "checkout"
-                      ? "p95 1,240 ms"
-                      : "telemetry linked"}
+                      ? `p95 ${snapshot.latency.toLocaleString("en-US")} ms`
+                      : "simulated service state"}
                   </div>
                 </div>
                 <div className="universe-overlay right">
@@ -1310,57 +1061,15 @@ function OpsAssistApp() {
                 </div>
               </div>
               <aside className="incident-rail glass-panel">
-                <div className="rail-kicker">
-                  <span className="live-dot critical" /> ACTIVE INCIDENT
-                </div>
+                <div className="rail-kicker">{snapshot.state} · {snapshot.time} UTC</div>
                 <h2>Checkout cascade</h2>
-                <p>
-                  Database connection-pool exhaustion propagating into Payment
-                  and Queue consumers.
-                </p>
-                <div className="incident-id">
-                  <code>{incidentId ?? "INC-2026-0847"}</code>
-                  <Badge>SEV-1</Badge>
-                </div>
-                <div className="confidence-orbit">
-                  <svg viewBox="0 0 120 120">
-                    <circle cx="60" cy="60" r="48" />
-                    <circle
-                      className="value"
-                      cx="60"
-                      cy="60"
-                      r="48"
-                      pathLength="100"
-                      strokeDasharray={`${phase >= 3 ? leadingScore : 0} 100`}
-                    />
-                  </svg>
-                  <div>
-                    <b>{phase >= 3 ? leadingScore : 0}%</b>
-                    <span>
-                      computed root-cause
-                      <br />
-                      confidence
-                    </span>
-                  </div>
-                </div>
+                <p>{hasPoolEvidence ? "Checkout logs show a connection pool timeout." : "No diagnosis at this observation."}</p>
+                <div className="incident-id"><code>INC-2026-0847 · Recorded</code>{snapshot.state === "Active incident" && <Badge>SEV-1</Badge>}</div>
                 <div className="rail-evidence">
-                  <span>
-                    <FileSearch />{" "}
-                    {phase >= 3
-                      ? (remoteHypotheses[0]?.supporting_evidence_ids.length ??
-                        7)
-                      : 0}{" "}
-                    supporting
-                  </span>
-                  <span>
-                    <GitBranch />{" "}
-                    {phase >= 3
-                      ? (remoteHypotheses[0]?.contradicting_evidence_ids
-                          .length ?? 2)
-                      : 0}{" "}
-                    contradicting
-                  </span>
+                  <span><FileSearch /> {snapshot.logCount} observed logs</span>
+                  {hasPoolEvidence && <span>{visibleEvidence.filter(item => item.stance === "Supports").length} supporting observations</span>}
                 </div>
+                {providerProbe && <p>Provider probe weakens the provider-outage hypothesis.</p>}
                 <Button
                   className="primary-action full"
                   onClick={() => {
@@ -1375,8 +1084,8 @@ function OpsAssistApp() {
                     <BrainCircuit />
                   )}
                   {investigating
-                    ? "Agents investigating…"
-                    : phase >= 3
+                    ? "Advancing recorded investigation…"
+                    : visualPhase >= 3
                       ? "Re-run investigation"
                       : "Investigate incident"}
                 </Button>
@@ -1392,47 +1101,45 @@ function OpsAssistApp() {
               <article>
                 <span>Checkout p95</span>
                 <strong className="coral">
-                  {visualPhase > 0 && visualPhase < 6 ? "1,240" : "186"} ms
+                  {snapshot.latency.toLocaleString("en-US")} ms
                 </strong>
                 <small>
-                  {visualPhase > 0 && visualPhase < 6
-                    ? "+566% vs baseline"
-                    : "within SLO"}
+                  {snapshot.latency > CHECKOUT_SLO_MS ? "above SLO" : "within SLO"}
                 </small>
                 <div className="mini-chart">
-                  <MetricChart dataKey="latency" color="#ff4567" unit="ms" />
+                  <MetricChart metrics={snapshot.metrics} dataKey="latency" color="#ff4567" unit="ms" />
                 </div>
               </article>
               <article>
                 <span>Error rate</span>
                 <strong className="amber">
-                  {visualPhase > 1 && visualPhase < 6 ? "13.2" : "0.4"}%
+                  {snapshot.errors.toFixed(1)}%
                 </strong>
                 <small>5-minute window</small>
                 <div className="mini-chart">
-                  <MetricChart dataKey="errors" color="#ffb547" unit="%" />
+                  <MetricChart metrics={snapshot.metrics} dataKey="errors" color="#ffb547" unit="%" />
                 </div>
               </article>
               <article>
                 <span>DB pool</span>
                 <strong className="violet">
-                  {visualPhase > 1 && visualPhase < 6 ? "98" : "58"}%
+                  {snapshot.pool}%
                 </strong>
-                <small>98 / 100 active</small>
+                <small>{snapshot.pool} / 100 active</small>
                 <div className="mini-chart">
-                  <MetricChart dataKey="pool" color="#8b5cff" unit="%" />
+                  <MetricChart metrics={snapshot.metrics} dataKey="pool" color="#8b5cff" unit="%" />
                 </div>
               </article>
               <article className="decision-card">
-                <span>AI decision</span>
+                <span>Recorded workflow</span>
                 <div className="decision-icon">
                   <ShieldCheck />
                 </div>
                 <strong>
-                  {phase >= 4 ? "Simulation ready" : "Evidence required"}
+                  {visualPhase >= 4 ? "Simulation available" : "Evidence required"}
                 </strong>
                 <small>
-                  {phase >= 4
+                  {visualPhase >= 4
                     ? "No production action executed"
                     : "Read-only investigation"}
                 </small>
@@ -1636,7 +1343,7 @@ function OpsAssistApp() {
                   </div>
                   <div>
                     <span className="result-value">0.91</span>
-                    <small>cluster confidence</small>
+                    <small>illustrative cluster score</small>
                   </div>
                   <div>
                     <span className="result-value coral">3.8σ</span>
@@ -1663,7 +1370,7 @@ function OpsAssistApp() {
                   <Badge className="critical-badge">SEV-1</Badge>
                   <code>INC-2026-0847</code>
                   <span className="live-dot critical" />{" "}
-                  {phase >= 6 ? "RECOVERED" : "ACTIVE"}
+                  {snapshot.state}
                 </div>
                 <h1>Checkout Cascade</h1>
                 <p>
@@ -1741,7 +1448,7 @@ function OpsAssistApp() {
                     <i />
                     <span>
                       <BrainCircuit />
-                      <b>{phase >= 3 ? "92%" : "—"}</b>
+                      <b>{hasPoolEvidence ? "Evidence linked" : "Pending"}</b>
                     </span>
                   </div>
                   <p>shared incident state</p>
@@ -1749,7 +1456,7 @@ function OpsAssistApp() {
                 <div className="agent-list">
                   {agents.map((agent, index) => {
                     const Icon = agent.icon;
-                    const ready = phase >= 3 && index < 5;
+                    const ready = index < 4 && visibleEvidence.some(item => item.id === agent.ref);
                     return (
                       <article
                         key={agent.name}
@@ -1769,7 +1476,7 @@ function OpsAssistApp() {
                           </strong>
                           <small>
                             {ready
-                              ? `${agent.ref} · ${agent.confidence}% confidence`
+                              ? agent.ref
                               : "queued"}
                           </small>
                         </div>
@@ -1787,7 +1494,7 @@ function OpsAssistApp() {
               </div>
               <div className="hypothesis-panel glass-panel">
                 <PanelTitle
-                  eyebrow="Transparent causal scoring"
+                  eyebrow="Recorded evidence"
                   title="Root-cause hypotheses"
                   action={
                     <button
@@ -1799,57 +1506,9 @@ function OpsAssistApp() {
                   }
                 />
                 <div className="hypothesis-list">
-                  {displayHypotheses.map((hypothesis, index) => (
-                    <article
-                      key={hypothesis.name}
-                      className={index === 0 && phase >= 3 ? "leading" : ""}
-                    >
-                      <div className="rank">0{index + 1}</div>
-                      <div className="hypothesis-copy">
-                        <div>
-                          <strong>{hypothesis.name}</strong>
-                          <Badge>
-                            {phase >= 3 ? hypothesis.state : "pending"}
-                          </Badge>
-                        </div>
-                        <ScoreBar
-                          value={phase >= 3 ? hypothesis.score : 5}
-                          tone={
-                            index === 0
-                              ? "cyan"
-                              : index === 1
-                                ? "amber"
-                                : "violet"
-                          }
-                        />
-                        <small>
-                          {phase >= 3
-                            ? `${hypothesis.evidence} linked evidence objects`
-                            : "Awaiting agent findings"}
-                        </small>
-                      </div>
-                      <b>{phase >= 3 ? hypothesis.score : 0}%</b>
-                    </article>
-                  ))}
-                </div>
-                <div className="score-decomposition">
-                  <h3>Why the leading hypothesis ranks first</h3>
-                  <div>
-                    {scoreComponents.map(([label, value]) => (
-                      <div key={String(label)}>
-                        <span>{label}</span>
-                        <ScoreBar
-                          value={Number(value)}
-                          tone={
-                            label === "Contradiction penalty"
-                              ? "coral"
-                              : "emerald"
-                          }
-                        />
-                        <b>{value}</b>
-                      </div>
-                    ))}
-                  </div>
+                  <p>{hasPoolEvidence ? "Leading explanation: checkout connection pool exhaustion." : "No diagnosis at this observation."}</p>
+                  {hasPoolEvidence && <p>{visibleEvidence.filter(item => item.stance === "Supports").length} supporting observations. Replay results describe a synthetic incident.</p>}
+                  <Link href="/engineering">Read the live ranking method and limitations ↗</Link>
                 </div>
               </div>
             </section>
@@ -1897,7 +1556,7 @@ function OpsAssistApp() {
               </div>
             </section>
             <section className="constellation glass-panel">
-              <svg
+              {visibleEvidence.length > 0 && <svg
                 className="constellation-lines"
                 viewBox="0 0 1000 600"
                 preserveAspectRatio="none"
@@ -1909,7 +1568,7 @@ function OpsAssistApp() {
                   [500, 300, 820, 430],
                   [500, 300, 500, 65],
                   [500, 300, 500, 540],
-                ].map((coords, index) => (
+                ].map((coords, index) => visibleEvidence.includes(evidenceItems[index]) && (
                   <line
                     key={index}
                     x1={coords[0]}
@@ -1919,23 +1578,21 @@ function OpsAssistApp() {
                     className={index === 3 ? "contradict" : "support"}
                   />
                 ))}
-              </svg>
+              </svg>}
               <div className="hypothesis-core">
                 <span>LEADING HYPOTHESIS</span>
                 <BrainCircuit />
                 <strong>
-                  Database pool
-                  <br />
-                  exhaustion
+                  {hasPoolEvidence ? "Connection pool exhaustion" : "Awaiting pool evidence"}
                 </strong>
-                <b>92%</b>
+
               </div>
-              {evidenceItems.map((item, index) => {
+              {visibleEvidence.map((item) => {
                 const positions = ["p1", "p2", "p3", "p4", "p5", "p6"];
                 return (
                   <button
                     key={item.id}
-                    className={`evidence-node ${positions[index]} ${item.stance === "Contradicts" ? "contradict" : "support"}`}
+                    className={`evidence-node ${positions[evidenceItems.indexOf(item)]} ${item.stance === "Contradicts" ? "contradict" : "support"}`}
                     onClick={() => setEvidenceOpen(item)}
                   >
                     <span>{item.type}</span>
@@ -1969,11 +1626,11 @@ function OpsAssistApp() {
               <div className="twin-universe glass-panel">
                 <div className="twin-label">
                   <span>CURRENT OBSERVED STATE</span>
-                  <b className="coral">Degraded</b>
+                  <b className="coral">{snapshot.health}</b>
                 </div>
                 <div className="twin-canvas">
                   <Universe
-                    phase={3}
+                    phase={visualPhase}
                     compact
                     selected={selectedService}
                     onSelect={setSelectedService}
@@ -1981,13 +1638,13 @@ function OpsAssistApp() {
                 </div>
                 <div className="twin-stats">
                   <span>
-                    p95 <b>1,240 ms</b>
+                    p95 <b>{snapshot.latency.toLocaleString("en-US")} ms</b>
                   </span>
                   <span>
-                    errors <b>13.2%</b>
+                    errors <b>{snapshot.errors.toFixed(1)}%</b>
                   </span>
                   <span>
-                    pool <b>98%</b>
+                    pool <b>{snapshot.pool}%</b>
                   </span>
                 </div>
               </div>
@@ -2418,19 +2075,13 @@ function OpsAssistApp() {
                 <h1>Architecture Explorer</h1>
                 <p>
                   Select a system layer to inspect its contract, failure
-                  behavior, security boundary and planned repository location.
+                  behavior, security boundary and repository location.
                 </p>
               </div>
-              <Button
-                variant="outline"
-                onClick={() =>
-                  toast.info(
-                    "Repository handoff is documented in the project source",
-                  )
-                }
-              >
-                <Github /> Repository map
-              </Button>
+              <div className="entry-actions">
+                <Link href="/engineering">Ranking and benchmark evidence ↗</Link>
+                <a href="https://github.com/aahanaahir22/opsassist-ai#review-the-replay-and-diagnosis-locally"><Github size={16} /> Source and setup ↗</a>
+              </div>
             </section>
             <section className="architecture-map glass-panel">
               <div className="architecture-flow">
