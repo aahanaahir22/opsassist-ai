@@ -63,10 +63,17 @@ export class OpsAssistApi {
 
   private async request<T>(path: string, init?: RequestInit): Promise<T> {
     if (!this.enabled) throw new Error("Python API URL is not configured");
-    const token = await this.tokenProvider();
+    const signal = init?.signal ?? AbortSignal.timeout(20000);
+    signal.throwIfAborted();
+    const token = await new Promise<string | null>((resolve, reject) => {
+      const onAbort = () => reject(signal.reason);
+      signal.addEventListener("abort", onAbort, { once: true });
+      Promise.resolve().then(this.tokenProvider).then(resolve, reject)
+        .finally(() => signal.removeEventListener("abort", onAbort));
+    });
     const response = await fetch(`${this.baseUrl}${path}`, {
-      signal: AbortSignal.timeout(20000),
       ...init,
+      signal,
       headers: { "content-type": "application/json", ...(token ? { Authorization: `Bearer ${token}` } : {}), ...(init?.headers ?? {}) },
     });
     if (!response.ok) {
@@ -78,9 +85,9 @@ export class OpsAssistApi {
 
   health() { return this.request<{ status: string }>("/health"); }
 
-  launchFresh() {
+  launchFresh(signal?: AbortSignal) {
     const seed = (crypto.getRandomValues(new Uint32Array(1))[0] & 0x7fffffff) || 1;
-    return this.request<Incident>("/incidents/simulate", {method:"POST", body:JSON.stringify({scenario_id:"fresh",seed})});
+    return this.request<Incident>("/incidents/simulate", {method:"POST", signal, body:JSON.stringify({scenario_id:"fresh",seed})});
   }
 
   launchScenario() {
@@ -90,8 +97,8 @@ export class OpsAssistApi {
     });
   }
 
-  async investigate(incidentId: string) {
-    const result = await this.request<{ incident: Incident }>(`/incidents/${incidentId}/investigate`, { method: "POST" });
+  async investigate(incidentId: string, signal?: AbortSignal) {
+    const result = await this.request<{ incident: Incident }>(`/incidents/${incidentId}/investigate`, { method: "POST", signal });
     return result.incident;
   }
 

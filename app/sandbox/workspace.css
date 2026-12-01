@@ -15,3 +15,4 @@
 @media(prefers-reduced-motion:reduce){.trace-plot{animation:none}.desk-run{transition:none}}
 
 .desk-proof{display:inline-block;margin:0 0 18px;color:#71354e;text-decoration:underline;text-underline-offset:4px;font-weight:650}
+.desk-secondary{color:#783d50;font-weight:650;text-decoration:underline;text-underline-offset:4px;margin:10px 0 0 14px}.desk-alert a{display:inline-block;margin-top:5px;text-decoration:underline}.desk-scoring{margin:12px 0;max-width:65ch;color:#504954}

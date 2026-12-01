@@ -1,0 +1,73 @@
+{
+  "incident_id": "recorded-checkout",
+  "cutoff": "2026-08-29T09:44:00Z",
+  "candidates": [
+    {
+      "service": "checkout",
+      "mechanism": "connection pool exhaustion",
+      "support": [
+        "2ab29440c6cef6236a88"
+      ],
+      "counter": [],
+      "rank_points": 1
+    }
+  ],
+  "uncertain": false,
+  "evidence": [
+    {
+      "id": "948611cceeb6aaf9b204",
+      "service": "checkout",
+      "time": "2026-08-29T09:42:14Z",
+      "message": "pool occupancy warning active=79 idle=21 max=100"
+    },
+    {
+      "id": "2ab29440c6cef6236a88",
+      "service": "checkout",
+      "time": "2026-08-29T09:43:12Z",
+      "message": "sqlalchemy.exc.TimeoutError: QueuePool limit reached active=98 idle=0 max=100"
+    },
+    {
+      "id": "75e631494489c8a24b8c",
+      "service": "payment",
+      "time": "2026-08-29T09:43:15Z",
+      "message": "checkout dependency timeout after 1000ms"
+    },
+    {
+      "id": "986078f115305c30f8ed",
+      "service": "provider",
+      "time": "2026-08-29T09:43:18Z",
+      "message": "provider response status=200 latency_ms=84"
+    }
+  ],
+  "next_observation": "Compare the implicated instance with a healthy peer over the same time window.",
+  "samples": [
+    {
+      "time": "2026-08-29T09:38:00Z",
+      "latency": 182.0
+    },
+    {
+      "time": "2026-08-29T09:39:00Z",
+      "latency": 185.0
+    },
+    {
+      "time": "2026-08-29T09:40:00Z",
+      "latency": 186.0
+    },
+    {
+      "time": "2026-08-29T09:41:00Z",
+      "latency": 190.0
+    },
+    {
+      "time": "2026-08-29T09:42:00Z",
+      "latency": 318.0
+    },
+    {
+      "time": "2026-08-29T09:43:00Z",
+      "latency": 892.0
+    },
+    {
+      "time": "2026-08-29T09:44:00Z",
+      "latency": 1240.0
+    }
+  ]
+}

@@ -179,3 +179,32 @@ The homepage is the offline recorded workspace. Its storyboard is defined in `li
 - **Sample checkout trace** — `data/scenarios/checkout_pool_exhaustion/traces.jsonl`, with associated logs and metrics beside it.
 - **Ranking and failure cases** — [Engineering Review](https://opsassist-ai-fawn.vercel.app/engineering). Run `python scripts/evaluate_diagnosis.py test` and `python scripts/evaluate_evidence_quality.py` for the raw output.
 - **Docker** — From the repository root, `docker compose up --build`. Use the endpoints in the setup section above. The locally hosted backend is the persistent simulated workflow.
+
+### Sandbox request flow and reproducible sample
+
+```mermaid
+flowchart TD
+    A["Sandbox opens"] --> F["Recorded report plus trace"]
+    B["Run investigation"] --> C["Python API generates observations"]
+    C --> D["Cutoff filters logs and ranker scores evidence"]
+    D --> E["Validate and display live report"]
+    C -->|"Failure or 12-second deadline"| F
+    E -->|"Invalid response"| F
+```
+
+The recorded report is computed from `lib/checkout-replay.json` by the same deterministic ranker as the live sandbox. `lib/checkout-sample-diagnosis.json` is both a checked-in fixture and a complete example response. Supporting links reference logs present by the observation cutoff. The provider probe is separately annotated as counter-evidence for an alternative explanation. It does not penalize the checkout candidate or imply that every provider request succeeded. Rank points are rule weights. Reworded errors and retries with changed timestamps remain documented failure cases.
+
+```bash
+# Node 22+, Python 3.12+; from the repository root
+npm ci
+python scripts/export_sample_diagnosis.py --check
+node --test tests/sandbox-report.test.mjs tests/checkout-snapshot.test.mjs
+npm run build:pages
+
+# Run the browser workflow against the locally running FastAPI profile
+python -m pip install -e 'apps/api[dev]'
+npx playwright install chromium
+npm run test:e2e -- tests/e2e/staged-release.spec.ts
+```
+
+Use `python scripts/export_sample_diagnosis.py` to regenerate the fixture after changing the inputs or ranker. For a local Docker stack see the Docker setup above. The Vercel public sandbox uses its same-origin Python function. A configured FastAPI deployment uses the same 12-second budget across token acquisition, creation, investigation, and response loading. The sample remains inspectable while requests run and after failures. Cancel stops the browser waiting. A persistent backend may already have created an incident by then.
