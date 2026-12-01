@@ -2,6 +2,11 @@
   {
     "title": "Pool timeout \u00b7 correct diagnosis",
     "case": {
+      "baseline_prediction": [
+        "checkout",
+        "connection pool exhaustion"
+      ],
+      "baseline_decision": "ranked",
       "id": "pool-1",
       "family": "pool",
       "expected": [
@@ -13,7 +18,7 @@
         "connection pool exhaustion"
       ],
       "decision": "ranked",
-      "cutoff": "2026-12-01T07:04:00.895845+00:00",
+      "cutoff": "2026-12-01T07:25:01.944257+00:00",
       "http_statuses": [
         503,
         503,
@@ -21,26 +26,26 @@
         503
       ],
       "request_ms": [
-        11.246,
-        11.287,
-        11.063,
-        10.142
+        12.897,
+        10.181,
+        9.375,
+        9.405
       ],
-      "ingest_and_rank_ms": 0.369,
+      "ingest_and_rank_ms": 0.37,
       "log_count": 4
     },
     "report": {
       "incident_id": "pool-1",
-      "cutoff": "2026-12-01T07:04:00.895845+00:00",
+      "cutoff": "2026-12-01T07:25:01.944257+00:00",
       "candidates": [
         {
           "service": "checkout",
           "mechanism": "connection pool exhaustion",
           "support": [
-            "e8d35886b15f5de07b69",
-            "28369fa5151317ea7fbf",
-            "f0474c06254e7025a926",
-            "09ea5aa3cf19a0ea47aa"
+            "829c5304a7465253308a",
+            "ac1b174a6938e996def3",
+            "09eb8cf88a93553851b4",
+            "07c2ab23990174d5a878"
           ],
           "counter": [],
           "rank_points": 4
@@ -50,27 +55,27 @@
       "decision": "ranked",
       "evidence": [
         {
-          "id": "e8d35886b15f5de07b69",
+          "id": "829c5304a7465253308a",
           "service": "checkout",
-          "time": "2026-12-01T07:04:00.883177+00:00",
+          "time": "2026-12-01T07:25:01.930459+00:00",
           "message": "pool acquire timed out"
         },
         {
-          "id": "28369fa5151317ea7fbf",
+          "id": "ac1b174a6938e996def3",
           "service": "checkout",
-          "time": "2026-12-01T07:04:00.884681+00:00",
+          "time": "2026-12-01T07:25:01.932485+00:00",
           "message": "pool acquire timed out"
         },
         {
-          "id": "f0474c06254e7025a926",
+          "id": "09eb8cf88a93553851b4",
           "service": "checkout",
-          "time": "2026-12-01T07:04:00.894072+00:00",
+          "time": "2026-12-01T07:25:01.939872+00:00",
           "message": "pool acquire timed out"
         },
         {
-          "id": "09ea5aa3cf19a0ea47aa",
+          "id": "07c2ab23990174d5a878",
           "service": "checkout",
-          "time": "2026-12-01T07:04:00.894296+00:00",
+          "time": "2026-12-01T07:25:01.942179+00:00",
           "message": "pool acquire timed out"
         }
       ],
@@ -80,6 +85,8 @@
   {
     "title": "Generic error \u00b7 abstention",
     "case": {
+      "baseline_prediction": null,
+      "baseline_decision": "no_matches",
       "id": "opaque-1",
       "family": "opaque",
       "expected": [
@@ -88,7 +95,7 @@
       ],
       "prediction": null,
       "decision": "no_matches",
-      "cutoff": "2026-12-01T07:04:01.481437+00:00",
+      "cutoff": "2026-12-01T07:25:02.529891+00:00",
       "http_statuses": [
         503,
         503,
@@ -96,43 +103,43 @@
         503
       ],
       "request_ms": [
-        11.068,
-        11.321,
-        9.455,
-        9.946
+        9.65,
+        10.351,
+        15.268,
+        22.116
       ],
-      "ingest_and_rank_ms": 0.316,
+      "ingest_and_rank_ms": 0.329,
       "log_count": 4
     },
     "report": {
       "incident_id": "opaque-1",
-      "cutoff": "2026-12-01T07:04:01.481437+00:00",
+      "cutoff": "2026-12-01T07:25:02.529891+00:00",
       "candidates": [],
       "uncertain": true,
       "decision": "no_matches",
       "evidence": [
         {
-          "id": "eb27e82f96d28015aa77",
+          "id": "f4cf7688e8d0b0f9022d",
           "service": "checkout",
-          "time": "2026-12-01T07:04:01.467960+00:00",
+          "time": "2026-12-01T07:25:02.504817+00:00",
           "message": "local resource unavailable"
         },
         {
-          "id": "e08ec2b58fbc22309cdc",
+          "id": "4445804b86a3ca986ffb",
           "service": "checkout",
-          "time": "2026-12-01T07:04:01.468230+00:00",
+          "time": "2026-12-01T07:25:02.505514+00:00",
           "message": "local resource unavailable"
         },
         {
-          "id": "4cc0ea89049ba51d64b9",
+          "id": "9c1825dfba9ffcdc060e",
           "service": "checkout",
-          "time": "2026-12-01T07:04:01.479107+00:00",
+          "time": "2026-12-01T07:25:02.514060+00:00",
           "message": "local resource unavailable"
         },
         {
-          "id": "884790ceed91951f5471",
+          "id": "ba97534e8bbc4b3ba1fc",
           "service": "checkout",
-          "time": "2026-12-01T07:04:01.479719+00:00",
+          "time": "2026-12-01T07:25:02.519530+00:00",
           "message": "local resource unavailable"
         }
       ],
@@ -140,17 +147,19 @@
     }
   },
   {
-    "title": "Healthy checkout \u00b7 false alert",
+    "title": "Healthy checkout \u00b7 historical error ignored",
     "case": {
-      "id": "control-1",
-      "family": "control",
-      "expected": null,
-      "prediction": [
+      "baseline_prediction": [
         "worker",
         "memory exhaustion"
       ],
-      "decision": "ranked",
-      "cutoff": "2026-12-01T07:04:00.594854+00:00",
+      "baseline_decision": "ranked",
+      "id": "control-1",
+      "family": "control",
+      "expected": null,
+      "prediction": null,
+      "decision": "no_matches",
+      "cutoff": "2026-12-01T07:25:01.662800+00:00",
       "http_statuses": [
         200,
         200,
@@ -158,84 +167,166 @@
         200
       ],
       "request_ms": [
-        6.579,
-        6.916,
-        5.422,
-        4.764
+        5.595,
+        5.322,
+        4.16,
+        4.343
       ],
-      "ingest_and_rank_ms": 1.061,
+      "ingest_and_rank_ms": 0.863,
       "log_count": 9
     },
     "report": {
       "incident_id": "control-1",
-      "cutoff": "2026-12-01T07:04:00.594854+00:00",
+      "cutoff": "2026-12-01T07:25:01.662800+00:00",
+      "candidates": [],
+      "uncertain": true,
+      "decision": "no_matches",
+      "evidence": [
+        {
+          "id": "504f6d3592d2541db5e5",
+          "service": "provider",
+          "time": "2026-12-01T07:25:01.647465+00:00",
+          "message": "status=200"
+        },
+        {
+          "id": "51ee9d556bb5afc1f264",
+          "service": "provider",
+          "time": "2026-12-01T07:25:01.648239+00:00",
+          "message": "status=200"
+        },
+        {
+          "id": "7b3f511760c1cc89d3ae",
+          "service": "checkout",
+          "time": "2026-12-01T07:25:01.648822+00:00",
+          "message": "status=200"
+        },
+        {
+          "id": "37b739c4fe15fc599521",
+          "service": "checkout",
+          "time": "2026-12-01T07:25:01.648959+00:00",
+          "message": "status=200"
+        },
+        {
+          "id": "70ed486c68379d7e402a",
+          "service": "provider",
+          "time": "2026-12-01T07:25:01.651596+00:00",
+          "message": "status=200"
+        },
+        {
+          "id": "ea80d21f8da0b1c855a5",
+          "service": "provider",
+          "time": "2026-12-01T07:25:01.652424+00:00",
+          "message": "status=200"
+        },
+        {
+          "id": "f0313fde780b19129fd6",
+          "service": "checkout",
+          "time": "2026-12-01T07:25:01.652645+00:00",
+          "message": "status=200"
+        },
+        {
+          "id": "4686f04d74a23d856533",
+          "service": "checkout",
+          "time": "2026-12-01T07:25:01.653628+00:00",
+          "message": "status=200"
+        },
+        {
+          "id": "dcf26b5e995b314c13a2",
+          "service": "worker",
+          "time": "2026-12-01T07:25:01.662772+00:00",
+          "message": "previous pod OOMKilled",
+          "excluded_from_scoring": "historical_oom"
+        }
+      ],
+      "next_observation": "Inspect per-instance traces and resource counters at the first failing call."
+    }
+  },
+  {
+    "title": "Pool outage \u00b7 stale replay excluded",
+    "case": {
+      "baseline_prediction": [
+        "worker",
+        "memory exhaustion"
+      ],
+      "baseline_decision": "ranked",
+      "id": "pool_with_retried_history-2",
+      "family": "pool_with_retried_history",
+      "expected": [
+        "checkout",
+        "connection pool exhaustion"
+      ],
+      "prediction": [
+        "checkout",
+        "connection pool exhaustion"
+      ],
+      "decision": "ranked",
+      "cutoff": "2026-12-01T07:25:02.882488+00:00",
+      "http_statuses": [
+        503,
+        503,
+        503,
+        503
+      ],
+      "request_ms": [
+        9.303,
+        10.519,
+        9.59,
+        8.996
+      ],
+      "ingest_and_rank_ms": 1.697,
+      "log_count": 5
+    },
+    "report": {
+      "incident_id": "pool_with_retried_history-2",
+      "cutoff": "2026-12-01T07:25:02.882488+00:00",
       "candidates": [
         {
-          "service": "worker",
-          "mechanism": "memory exhaustion",
+          "service": "checkout",
+          "mechanism": "connection pool exhaustion",
           "support": [
-            "3e399b684c0c7fc47c6d"
+            "b18cf7b0593187b4efe4",
+            "238929d4e83471472c90",
+            "e1298a041a77cf7daa16",
+            "c32b3977b4a4ca0f50ed"
           ],
           "counter": [],
-          "rank_points": 1
+          "rank_points": 4
         }
       ],
       "uncertain": false,
       "decision": "ranked",
       "evidence": [
         {
-          "id": "887921a42ce2797720dd",
-          "service": "provider",
-          "time": "2026-12-01T07:04:00.577629+00:00",
-          "message": "status=200"
-        },
-        {
-          "id": "d7503d246580d0b3aba3",
-          "service": "provider",
-          "time": "2026-12-01T07:04:00.578956+00:00",
-          "message": "status=200"
-        },
-        {
-          "id": "2d939584317317c6f632",
+          "id": "b18cf7b0593187b4efe4",
           "service": "checkout",
-          "time": "2026-12-01T07:04:00.579113+00:00",
-          "message": "status=200"
+          "time": "2026-12-01T07:25:02.869790+00:00",
+          "message": "pool acquire timed out"
         },
         {
-          "id": "f37d1e8a5f60a31da3ca",
+          "id": "238929d4e83471472c90",
           "service": "checkout",
-          "time": "2026-12-01T07:04:00.579966+00:00",
-          "message": "status=200"
+          "time": "2026-12-01T07:25:02.870455+00:00",
+          "message": "pool acquire timed out"
         },
         {
-          "id": "712a376fc722ea81ae5b",
-          "service": "provider",
-          "time": "2026-12-01T07:04:00.582143+00:00",
-          "message": "status=200"
-        },
-        {
-          "id": "7d99ab8667313fa3f86d",
-          "service": "provider",
-          "time": "2026-12-01T07:04:00.584139+00:00",
-          "message": "status=200"
-        },
-        {
-          "id": "92eeb35b3bac4fffa069",
+          "id": "e1298a041a77cf7daa16",
           "service": "checkout",
-          "time": "2026-12-01T07:04:00.584620+00:00",
-          "message": "status=200"
+          "time": "2026-12-01T07:25:02.879322+00:00",
+          "message": "pool acquire timed out"
         },
         {
-          "id": "4c37124ceba27543fcd3",
+          "id": "c32b3977b4a4ca0f50ed",
           "service": "checkout",
-          "time": "2026-12-01T07:04:00.585094+00:00",
-          "message": "status=200"
+          "time": "2026-12-01T07:25:02.880272+00:00",
+          "message": "pool acquire timed out"
         },
         {
-          "id": "3e399b684c0c7fc47c6d",
+          "id": "ac77c10e0ea99d2e6310",
           "service": "worker",
-          "time": "2026-12-01T07:04:00.594818+00:00",
-          "message": "previous pod OOMKilled"
+          "time": "2026-12-01T07:25:02.882386+00:00",
+          "message": "container terminated: OOMKilled",
+          "event_time": "2026-12-01T06:55:02.882337+00:00",
+          "excluded_from_scoring": "stale_source_time"
         }
       ],
       "next_observation": "Compare the implicated instance with a healthy peer over the same time window."

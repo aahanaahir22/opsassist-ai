@@ -1,17 +1,11 @@
-OPSASSIST AI — ENGINEERING EVIDENCE
-60 controlled loopback service drills, 240 HTTP requests, two concurrent clients.
+OPSASSIST AI — PAIRED HISTORICAL REPLAY BENCHMARK
+Fresh controlled loopback drills: 60 runs, 240 HTTP requests, two concurrent clients.
+Correct fault diagnoses: 24 -> 36 / 48
+False alerts on healthy runs: 3 -> 0 / 12
+Abstentions: 21 -> 24 / 60
+Current ingestion + ranking p95: 1.347 ms, local.
+The same logs were evaluated by both implementations. Repeated conditions do not measure generalization.
 
-Correct fault diagnoses: 24 / 48
-Abstentions: 21 / 60
-False alerts on healthy runs: 3 / 12
-File ingestion + ranking p95: 1.975 ms
-Model tokens: 0
-
-The service emitted the logs during real HTTP requests, under locally injected conditions.
-This measures five controlled conditions. It does not measure production telemetry or throughput.
-
-GET /engineering/service-drills.json for every case and observed HTTP timing.
-GET /engineering/drill-logs.zip for exact input logs.
-GET /engineering/opsassist-proof.zip for logs, runnable source, evaluation, and CI configuration.
-
-In the sandbox, select Pool timeout, Generic error, or Healthy checkout to inspect captured evidence.
+GET /engineering/freshness-drills.json for per-run outputs.
+GET /engineering/freshness-logs.zip for exact captured inputs.
+GET /engineering/opsassist-proof.zip for code and reproduction.

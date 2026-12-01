@@ -247,3 +247,9 @@ The [engineering page](https://opsassist-ai-fawn.vercel.app/engineering) links t
 **Why rules?** We can trace every point to an observed log and reproduce the decision without training data. The cost is sensitivity to paraphrases and stale events. Evidence timestamps and ingestion timestamps should be separate in a streaming design. A learned scorer would need representative labels and a blinded comparison against this baseline before replacing it.
 
 The public sandbox can display three captured drill reports alongside the recorded checkout timeline. The [plain-text results](https://opsassist-ai-fawn.vercel.app/engineering/quick-proof.txt) and [standalone reproduction bundle](https://opsassist-ai-fawn.vercel.app/engineering/opsassist-proof.zip) can be opened without JavaScript or a GitHub session. Regenerate the captured examples with `python scripts/export_drill_examples.py`.
+
+### Verify the historical replay fix
+
+The file adapter accepts optional `event_id` and `event_time` fields. `timestamp` is arrival time. The ranker deduplicates IDs within a service and marks source events older than five minutes at the selected cutoff as excluded. Source timestamps later than arrival time are discarded as inconsistent. Without source metadata, explicit previous-pod and previous-container OOM messages stay visible as context with zero points. A generic historical message without trustworthy metadata can still be mistaken for a current event.
+
+Run `python scripts/benchmark_service_drills.py --logs-dir fresh-capture > paired-results.json` to exercise both implementations on the same newly emitted logs. The frozen baseline is copied from `f03c05b`. Each JSON result includes both predictions. The [paired report](https://opsassist-ai-fawn.vercel.app/engineering/freshness-drills.json) is separate from the original archived report.

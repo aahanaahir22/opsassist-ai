@@ -3,7 +3,7 @@ import Link from "next/link";
 import {Activity, ArrowUpRight, Play, Radio, ScanLine} from "lucide-react";
 import {Trace} from "./trace";
 import drills from "@/lib/service-drill-examples.json";
-import stats from "@/public/engineering/service-drills.json";
+import stats from "@/public/engineering/freshness-drills.json";
 import recorded from "@/lib/checkout-sample-diagnosis.json";
 import {readSandboxReport, observationWindow, INVESTIGATION_TIMEOUT_MS, type SandboxReport} from "@/lib/sandbox-report";
 import "./workspace.css";
@@ -87,7 +87,7 @@ export default function Sandbox() {
     <nav className="desk-nav"><Link href="/" className="desk-brand"><Activity aria-hidden="true"/>OpsAssist <b>AI</b></Link><Link href="/">Explore sample replay <ArrowUpRight size={16}/></Link></nav>
     <div className="desk-body">
     <section className="desk-proof-strip" aria-label="Measured engineering results">
-      <div><b>{stats.runs} HTTP drills</b><span>{stats.correct_faults}/{stats.fault_runs} fault diagnoses · {stats.false_positives}/{stats.healthy_runs} false alerts on healthy runs</span></div>
+      <div><b>{stats.runs} HTTP drills</b><span>{stats.correct_faults}/{stats.fault_runs} fault diagnoses · previously {stats.baseline.correct_faults}/{stats.fault_runs} on the same inputs</span></div>
       <div><label htmlFor="drill-example">Inspect captured evidence</label>
       <select id="drill-example" disabled={busy || investigating} value={liveReport ? "live" : exampleId} onChange={e=>{
         setReport(undefined); setExampleId(e.target.value); setSelectedIndex(null); setInvestigationError(""); setError("");
@@ -124,7 +124,7 @@ export default function Sandbox() {
     <section className="desk-results" id="investigation-results"><div className="desk-eyebrow"><ScanLine size={17}/>{liveReport ? "Live diagnosis" : visibleDrill ? "Captured drill diagnosis" : "Recorded diagnosis"}</div>
       <h2>{inspection.uncertain ? "Evidence is inconclusive" : "Ranked explanations"}</h2>
       <p className="desk-id">Incident {report.incident_id} · cutoff <time dateTime={inspection.cutoff}>{utc(inspection.cutoff)}</time></p>
-      <p className="desk-scoring">Each unique rule-matching log adds +1. Each healthy signal from the same service subtracts 1. A winner must score above zero and lead outright. These rule weights have no probability interpretation.</p>
+      <p className="desk-scoring">Each unique rule-matching log adds +1. Each eligible healthy signal from the same service subtracts 1. Historical logs marked below contribute zero. A winner must score above zero and lead outright. These rule weights have no probability interpretation.</p>
       {!report.windows && !visibleDrill && <p>The API provided a single diagnosis at the final cutoff. Scrubbing changes the chart only.</p>}
       <p className="desk-id">{inspection.evidence.length} logs at this cutoff · {newestLog ? "latest log "+utc(newestLog.time) : "no logs yet"}</p>
       {inspection.decision && <p>{explanation[inspection.decision]}</p>}
@@ -139,7 +139,10 @@ export default function Sandbox() {
       </aside>}
       <aside className="desk-next"><b>Next observation</b>{inspection.next_observation}</aside><h2>Observed service logs</h2>
       {!inspection.evidence.length && <p>No service logs arrived by this observation.</p>}
-      <ul className="desk-logs">{inspection.evidence.map(e=><li id={'log-'+e.id} key={e.id}><time title={e.time}>{new Date(e.time).toISOString().slice(11,19)} UTC</time><b>{e.service}</b><code>{e.message}</code></li>)}</ul>
+      <ul className="desk-logs">{inspection.evidence.map(e=><li id={'log-'+e.id} key={e.id}><time title={e.time}>{new Date(e.time).toISOString().slice(11,19)} UTC</time><b>{e.service}</b><code>{e.message}{e.excluded_from_scoring && <small className="desk-excluded">
+        Excluded from scoring · {e.excluded_from_scoring === "stale_source_time" ? "source event older than five minutes" : "message describes a previous pod or container"}
+        {e.event_time && <> · source <time dateTime={e.event_time}>{utc(e.event_time)}</time></>}
+      </small>}</code></li>)}</ul>
       {durable && liveReport && inspection.cutoff === report.cutoff && !report.uncertain && <section><h2>Simulated remediation</h2><p>Review the pool evidence and rollback preconditions before approval.</p>
       <button disabled={busy} onClick={()=>run(async()=>setRunbooks((await api.searchKnowledge(report.candidates[0].mechanism,["checkout"])).map(row=>row.document_id+" · "+row.section)))}>Retrieve runbooks</button>
       <ul>{runbooks.map((r,i)=><li key={i}>{r}</li>)}</ul>

@@ -30,9 +30,16 @@ def read_logs(path: Path):
                 if not isinstance(value, str) or not value.strip() or len(value) > limit:
                     raise ValueError(f"invalid {field}")
             instant(row["timestamp"])
+            if "event_time" in row:
+                if not isinstance(row["event_time"], str) or len(row["event_time"]) > 64:
+                    raise ValueError("invalid event_time")
+                instant(row["event_time"])
+            if "event_id" in row and (not isinstance(row["event_id"], str)
+                                      or not row["event_id"].strip() or len(row["event_id"]) > 128):
+                raise ValueError("invalid event_id")
         except (ValueError, TypeError, RecursionError) as exc:
             raise ValueError(f"Line {line_number}: invalid log record") from exc
-        rows.append({field: row[field] for field in ("service_id", "timestamp", "message")})
+        rows.append({field: row[field] for field in ("service_id", "timestamp", "message", "event_time", "event_id") if field in row})
     return rows
 
 

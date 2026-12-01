@@ -1,4 +1,5 @@
 import Link from "next/link";
+import freshness from "@/public/engineering/freshness-drills.json";
 import drill from "@/public/engineering/service-drills.json";
 import cases from "@/public/engineering/diagnosis.json";
 import stress from "@/public/engineering/stress.json";
@@ -15,12 +16,21 @@ export default function EngineeringReview(){
     <section><h2>How a diagnosis is made</h2><p>A Python function generates a bounded checkout workload, collects its logs and passes them to the ranker with an observation cutoff. Later events are excluded. The latency chart plots metrics from that run; the ranking itself uses log text.</p>
     <p>Each matching observation adds one point after deduplicating identical service, timestamp and message triples. A healthy probe from the same service subtracts one. Tied leaders, a nonpositive leading score, or no matching signal produce an abstention. Each candidate links to its observations. These points describe rule matches; they have no calibrated probability interpretation.</p>
     <p>The rule pipeline makes each decision reproducible with ordinary Python. The public path makes zero model calls and uses zero model tokens. Hosting and compute costs per request are unmeasured. The recorded workspace illustrates a broader agent workflow; no comparison has established a benefit from eleven agents.</p></section>
+    <section><h2>Historical replay fix</h2>
+    <p>The current ranker preserves source event timestamps and service-scoped event IDs when the collector supplies them. A retry only votes once. Events older than five minutes at the selected cutoff stay visible but do not vote. The legacy text rule excludes explicit previous-pod or previous-container OOM messages.</p>
+    <div className="review-grid">
+      <div><b>{freshness.baseline.correct_faults} → {freshness.correct_faults}</b>Correct diagnoses out of {freshness.fault_runs} fault runs</div>
+      <div><b>{freshness.baseline.false_positives} → {freshness.false_positives}</b>False alerts out of {freshness.healthy_runs} healthy runs</div>
+      <div><b>{freshness.baseline.abstentions} → {freshness.abstentions}</b>Abstentions across {freshness.runs} runs</div>
+    </div>
+    <p>Both rankers saw the same fresh HTTP drill logs. The earlier ranker is frozen at revision {freshness.baseline_revision}. These paired results test replay handling. Opaque failures still cause abstentions. Unmarked stale text without source metadata can still mislead the ranker.</p>
+    <div className="review-links"><a href={file("freshness-drills.json")}>Paired results and timings ↗</a> <a href={file("freshness-logs.zip")}>Captured inputs</a></div></section>
     <section><h2>Ten held-out incidents</h2><div className="review-grid"><div><b>{cases.top1_hits}/{cases.answerable}</b>Correct first choice on answerable cases</div><div><b>{cases.answered}/{cases.n}</b>Cases answered</div><div><b>{cases.correct_among_answered}/{cases.answered}</b>Correct among answers given</div></div>
     <p>Two cases were labeled for abstention. The system also abstained on three answerable cases. It missed an expired certificate described as “peer validity ended yesterday.” This small, authored challenge shares vocabulary with the rules and cannot establish accuracy on production incidents.</p><a href={file("diagnosis.json")}>Inspect every prediction and label ↗</a></section>
     <section><h2>When the evidence changes</h2><p>These six controlled variations all have the same underlying checkout pool failure. They are a sensitivity test, separate from the held-out score.</p>
     {stress.map(row=><details key={row.case}><summary>{row.case}<span>{row.outcome}</span></summary><p><strong>{row.observed}.</strong> {row.explanation}</p></details>)}
-    <p>The timestamp-shifted retry produces a wrong memory-exhaustion diagnosis. Two observations can describe one historical event. Event identity and source-clock quality are open engineering problems here.</p><a href={file("stress.json")}>Inspect stress-test output ↗</a></section>
-    <section><h2>60 runs against an instrumented service</h2>
+    <p>In this archived baseline, the timestamp-shifted retry produced a wrong memory-exhaustion diagnosis. Two observations can describe one historical event. Event identity and source-clock quality are open engineering problems here.</p><a href={file("stress.json")}>Inspect stress-test output ↗</a></section>
+    <section><h2>Original service-drill benchmark</h2>
     <p>A local HTTP checkout service emitted these logs and request timings during controlled drills. Two concurrent clients made four checkout requests per run. The runner checked that the actual HTTP responses matched the injected condition before scoring the diagnosis.</p>
     <div className="review-grid">
       <div><b>{drill.correct_faults}/{drill.fault_runs}</b>Faults diagnosed correctly</div>

@@ -1,0 +1,1835 @@
+{
+  "scope": "Loopback HTTP drill; controlled faults, two clients, four checkout requests per run",
+  "environment": {
+    "python": "3.12.14",
+    "system": "Linux",
+    "architecture": "x86_64"
+  },
+  "runs": 60,
+  "fault_runs": 48,
+  "healthy_runs": 12,
+  "correct_faults": 36,
+  "abstentions": 24,
+  "false_positives": 0,
+  "wrong_fault_diagnoses": 0,
+  "ingest_and_rank_p95_ms": 1.347,
+  "model_tokens": 0,
+  "baseline_revision": "f03c05b",
+  "baseline": {
+    "correct_faults": 24,
+    "abstentions": 21,
+    "false_positives": 3,
+    "wrong_fault_diagnoses": 12
+  },
+  "cases": [
+    {
+      "baseline_prediction": [
+        "worker",
+        "memory exhaustion"
+      ],
+      "baseline_decision": "ranked",
+      "id": "control-1",
+      "family": "control",
+      "expected": null,
+      "prediction": null,
+      "decision": "no_matches",
+      "cutoff": "2026-12-01T07:25:01.662800+00:00",
+      "http_statuses": [
+        200,
+        200,
+        200,
+        200
+      ],
+      "request_ms": [
+        5.595,
+        5.322,
+        4.16,
+        4.343
+      ],
+      "ingest_and_rank_ms": 0.863,
+      "log_count": 9
+    },
+    {
+      "baseline_prediction": null,
+      "baseline_decision": "no_matches",
+      "id": "control-2",
+      "family": "control",
+      "expected": null,
+      "prediction": null,
+      "decision": "no_matches",
+      "cutoff": "2026-12-01T07:25:01.689357+00:00",
+      "http_statuses": [
+        200,
+        200,
+        200,
+        200
+      ],
+      "request_ms": [
+        10.706,
+        11.473,
+        4.093,
+        3.621
+      ],
+      "ingest_and_rank_ms": 0.26,
+      "log_count": 8
+    },
+    {
+      "baseline_prediction": null,
+      "baseline_decision": "no_matches",
+      "id": "control-3",
+      "family": "control",
+      "expected": null,
+      "prediction": null,
+      "decision": "no_matches",
+      "cutoff": "2026-12-01T07:25:01.711454+00:00",
+      "http_statuses": [
+        200,
+        200,
+        200,
+        200
+      ],
+      "request_ms": [
+        7.903,
+        7.758,
+        3.998,
+        3.539
+      ],
+      "ingest_and_rank_ms": 0.407,
+      "log_count": 8
+    },
+    {
+      "baseline_prediction": null,
+      "baseline_decision": "no_matches",
+      "id": "control-4",
+      "family": "control",
+      "expected": null,
+      "prediction": null,
+      "decision": "no_matches",
+      "cutoff": "2026-12-01T07:25:01.736355+00:00",
+      "http_statuses": [
+        200,
+        200,
+        200,
+        200
+      ],
+      "request_ms": [
+        8.411,
+        8.302,
+        7.448,
+        7.625
+      ],
+      "ingest_and_rank_ms": 0.382,
+      "log_count": 8
+    },
+    {
+      "baseline_prediction": [
+        "worker",
+        "memory exhaustion"
+      ],
+      "baseline_decision": "ranked",
+      "id": "control-5",
+      "family": "control",
+      "expected": null,
+      "prediction": null,
+      "decision": "no_matches",
+      "cutoff": "2026-12-01T07:25:01.762816+00:00",
+      "http_statuses": [
+        200,
+        200,
+        200,
+        200
+      ],
+      "request_ms": [
+        7.879,
+        7.52,
+        3.322,
+        3.182
+      ],
+      "ingest_and_rank_ms": 0.565,
+      "log_count": 9
+    },
+    {
+      "baseline_prediction": null,
+      "baseline_decision": "no_matches",
+      "id": "control-6",
+      "family": "control",
+      "expected": null,
+      "prediction": null,
+      "decision": "no_matches",
+      "cutoff": "2026-12-01T07:25:01.780460+00:00",
+      "http_statuses": [
+        200,
+        200,
+        200,
+        200
+      ],
+      "request_ms": [
+        4.518,
+        3.874,
+        2.935,
+        5.578
+      ],
+      "ingest_and_rank_ms": 0.352,
+      "log_count": 8
+    },
+    {
+      "baseline_prediction": null,
+      "baseline_decision": "no_matches",
+      "id": "control-7",
+      "family": "control",
+      "expected": null,
+      "prediction": null,
+      "decision": "no_matches",
+      "cutoff": "2026-12-01T07:25:01.800888+00:00",
+      "http_statuses": [
+        200,
+        200,
+        200,
+        200
+      ],
+      "request_ms": [
+        4.459,
+        4.593,
+        6.033,
+        5.934
+      ],
+      "ingest_and_rank_ms": 0.294,
+      "log_count": 8
+    },
+    {
+      "baseline_prediction": null,
+      "baseline_decision": "no_matches",
+      "id": "control-8",
+      "family": "control",
+      "expected": null,
+      "prediction": null,
+      "decision": "no_matches",
+      "cutoff": "2026-12-01T07:25:01.820190+00:00",
+      "http_statuses": [
+        200,
+        200,
+        200,
+        200
+      ],
+      "request_ms": [
+        4.006,
+        3.608,
+        3.855,
+        4.177
+      ],
+      "ingest_and_rank_ms": 1.347,
+      "log_count": 8
+    },
+    {
+      "baseline_prediction": [
+        "worker",
+        "memory exhaustion"
+      ],
+      "baseline_decision": "ranked",
+      "id": "control-9",
+      "family": "control",
+      "expected": null,
+      "prediction": null,
+      "decision": "no_matches",
+      "cutoff": "2026-12-01T07:25:01.850420+00:00",
+      "http_statuses": [
+        200,
+        200,
+        200,
+        200
+      ],
+      "request_ms": [
+        6.245,
+        16.007,
+        13.114,
+        3.342
+      ],
+      "ingest_and_rank_ms": 0.237,
+      "log_count": 9
+    },
+    {
+      "baseline_prediction": null,
+      "baseline_decision": "no_matches",
+      "id": "control-10",
+      "family": "control",
+      "expected": null,
+      "prediction": null,
+      "decision": "no_matches",
+      "cutoff": "2026-12-01T07:25:01.869507+00:00",
+      "http_statuses": [
+        200,
+        200,
+        200,
+        200
+      ],
+      "request_ms": [
+        3.934,
+        4.048,
+        3.21,
+        2.831
+      ],
+      "ingest_and_rank_ms": 0.262,
+      "log_count": 8
+    },
+    {
+      "baseline_prediction": null,
+      "baseline_decision": "no_matches",
+      "id": "control-11",
+      "family": "control",
+      "expected": null,
+      "prediction": null,
+      "decision": "no_matches",
+      "cutoff": "2026-12-01T07:25:01.888429+00:00",
+      "http_statuses": [
+        200,
+        200,
+        200,
+        200
+      ],
+      "request_ms": [
+        3.857,
+        3.62,
+        6.3,
+        5.626
+      ],
+      "ingest_and_rank_ms": 2.347,
+      "log_count": 8
+    },
+    {
+      "baseline_prediction": null,
+      "baseline_decision": "no_matches",
+      "id": "control-12",
+      "family": "control",
+      "expected": null,
+      "prediction": null,
+      "decision": "no_matches",
+      "cutoff": "2026-12-01T07:25:01.919203+00:00",
+      "http_statuses": [
+        200,
+        200,
+        200,
+        200
+      ],
+      "request_ms": [
+        7.315,
+        5.916,
+        2.979,
+        2.64
+      ],
+      "ingest_and_rank_ms": 0.343,
+      "log_count": 8
+    },
+    {
+      "baseline_prediction": [
+        "checkout",
+        "connection pool exhaustion"
+      ],
+      "baseline_decision": "ranked",
+      "id": "pool-1",
+      "family": "pool",
+      "expected": [
+        "checkout",
+        "connection pool exhaustion"
+      ],
+      "prediction": [
+        "checkout",
+        "connection pool exhaustion"
+      ],
+      "decision": "ranked",
+      "cutoff": "2026-12-01T07:25:01.944257+00:00",
+      "http_statuses": [
+        503,
+        503,
+        503,
+        503
+      ],
+      "request_ms": [
+        12.897,
+        10.181,
+        9.375,
+        9.405
+      ],
+      "ingest_and_rank_ms": 0.37,
+      "log_count": 4
+    },
+    {
+      "baseline_prediction": [
+        "checkout",
+        "connection pool exhaustion"
+      ],
+      "baseline_decision": "ranked",
+      "id": "pool-2",
+      "family": "pool",
+      "expected": [
+        "checkout",
+        "connection pool exhaustion"
+      ],
+      "prediction": [
+        "checkout",
+        "connection pool exhaustion"
+      ],
+      "decision": "ranked",
+      "cutoff": "2026-12-01T07:25:01.976810+00:00",
+      "http_statuses": [
+        503,
+        503,
+        503,
+        503
+      ],
+      "request_ms": [
+        9.966,
+        9.493,
+        9.291,
+        10.904
+      ],
+      "ingest_and_rank_ms": 0.334,
+      "log_count": 4
+    },
+    {
+      "baseline_prediction": [
+        "checkout",
+        "connection pool exhaustion"
+      ],
+      "baseline_decision": "ranked",
+      "id": "pool-3",
+      "family": "pool",
+      "expected": [
+        "checkout",
+        "connection pool exhaustion"
+      ],
+      "prediction": [
+        "checkout",
+        "connection pool exhaustion"
+      ],
+      "decision": "ranked",
+      "cutoff": "2026-12-01T07:25:02.009797+00:00",
+      "http_statuses": [
+        503,
+        503,
+        503,
+        503
+      ],
+      "request_ms": [
+        10.875,
+        9.25,
+        9.405,
+        11.018
+      ],
+      "ingest_and_rank_ms": 0.487,
+      "log_count": 4
+    },
+    {
+      "baseline_prediction": [
+        "checkout",
+        "connection pool exhaustion"
+      ],
+      "baseline_decision": "ranked",
+      "id": "pool-4",
+      "family": "pool",
+      "expected": [
+        "checkout",
+        "connection pool exhaustion"
+      ],
+      "prediction": [
+        "checkout",
+        "connection pool exhaustion"
+      ],
+      "decision": "ranked",
+      "cutoff": "2026-12-01T07:25:02.033139+00:00",
+      "http_statuses": [
+        503,
+        503,
+        503,
+        503
+      ],
+      "request_ms": [
+        10.054,
+        11.004,
+        10.305,
+        9.457
+      ],
+      "ingest_and_rank_ms": 0.229,
+      "log_count": 4
+    },
+    {
+      "baseline_prediction": [
+        "checkout",
+        "connection pool exhaustion"
+      ],
+      "baseline_decision": "ranked",
+      "id": "pool-5",
+      "family": "pool",
+      "expected": [
+        "checkout",
+        "connection pool exhaustion"
+      ],
+      "prediction": [
+        "checkout",
+        "connection pool exhaustion"
+      ],
+      "decision": "ranked",
+      "cutoff": "2026-12-01T07:25:02.056137+00:00",
+      "http_statuses": [
+        503,
+        503,
+        503,
+        503
+      ],
+      "request_ms": [
+        9.57,
+        10.617,
+        9.658,
+        9.024
+      ],
+      "ingest_and_rank_ms": 0.751,
+      "log_count": 4
+    },
+    {
+      "baseline_prediction": [
+        "checkout",
+        "connection pool exhaustion"
+      ],
+      "baseline_decision": "ranked",
+      "id": "pool-6",
+      "family": "pool",
+      "expected": [
+        "checkout",
+        "connection pool exhaustion"
+      ],
+      "prediction": [
+        "checkout",
+        "connection pool exhaustion"
+      ],
+      "decision": "ranked",
+      "cutoff": "2026-12-01T07:25:02.079311+00:00",
+      "http_statuses": [
+        503,
+        503,
+        503,
+        503
+      ],
+      "request_ms": [
+        10.473,
+        9.844,
+        10.602,
+        10.386
+      ],
+      "ingest_and_rank_ms": 0.274,
+      "log_count": 4
+    },
+    {
+      "baseline_prediction": [
+        "checkout",
+        "connection pool exhaustion"
+      ],
+      "baseline_decision": "ranked",
+      "id": "pool-7",
+      "family": "pool",
+      "expected": [
+        "checkout",
+        "connection pool exhaustion"
+      ],
+      "prediction": [
+        "checkout",
+        "connection pool exhaustion"
+      ],
+      "decision": "ranked",
+      "cutoff": "2026-12-01T07:25:02.113865+00:00",
+      "http_statuses": [
+        503,
+        503,
+        503,
+        503
+      ],
+      "request_ms": [
+        9.972,
+        11.893,
+        13.717,
+        9.323
+      ],
+      "ingest_and_rank_ms": 0.493,
+      "log_count": 4
+    },
+    {
+      "baseline_prediction": [
+        "checkout",
+        "connection pool exhaustion"
+      ],
+      "baseline_decision": "ranked",
+      "id": "pool-8",
+      "family": "pool",
+      "expected": [
+        "checkout",
+        "connection pool exhaustion"
+      ],
+      "prediction": [
+        "checkout",
+        "connection pool exhaustion"
+      ],
+      "decision": "ranked",
+      "cutoff": "2026-12-01T07:25:02.146784+00:00",
+      "http_statuses": [
+        503,
+        503,
+        503,
+        503
+      ],
+      "request_ms": [
+        14.08,
+        14.664,
+        10.162,
+        11.107
+      ],
+      "ingest_and_rank_ms": 0.297,
+      "log_count": 4
+    },
+    {
+      "baseline_prediction": [
+        "checkout",
+        "connection pool exhaustion"
+      ],
+      "baseline_decision": "ranked",
+      "id": "pool-9",
+      "family": "pool",
+      "expected": [
+        "checkout",
+        "connection pool exhaustion"
+      ],
+      "prediction": [
+        "checkout",
+        "connection pool exhaustion"
+      ],
+      "decision": "ranked",
+      "cutoff": "2026-12-01T07:25:02.169283+00:00",
+      "http_statuses": [
+        503,
+        503,
+        503,
+        503
+      ],
+      "request_ms": [
+        9.965,
+        10.473,
+        9.112,
+        9.043
+      ],
+      "ingest_and_rank_ms": 0.998,
+      "log_count": 4
+    },
+    {
+      "baseline_prediction": [
+        "checkout",
+        "connection pool exhaustion"
+      ],
+      "baseline_decision": "ranked",
+      "id": "pool-10",
+      "family": "pool",
+      "expected": [
+        "checkout",
+        "connection pool exhaustion"
+      ],
+      "prediction": [
+        "checkout",
+        "connection pool exhaustion"
+      ],
+      "decision": "ranked",
+      "cutoff": "2026-12-01T07:25:02.193402+00:00",
+      "http_statuses": [
+        503,
+        503,
+        503,
+        503
+      ],
+      "request_ms": [
+        10.693,
+        10.184,
+        9.442,
+        11.274
+      ],
+      "ingest_and_rank_ms": 0.287,
+      "log_count": 4
+    },
+    {
+      "baseline_prediction": [
+        "checkout",
+        "connection pool exhaustion"
+      ],
+      "baseline_decision": "ranked",
+      "id": "pool-11",
+      "family": "pool",
+      "expected": [
+        "checkout",
+        "connection pool exhaustion"
+      ],
+      "prediction": [
+        "checkout",
+        "connection pool exhaustion"
+      ],
+      "decision": "ranked",
+      "cutoff": "2026-12-01T07:25:02.216271+00:00",
+      "http_statuses": [
+        503,
+        503,
+        503,
+        503
+      ],
+      "request_ms": [
+        10.364,
+        9.741,
+        9.839,
+        9.889
+      ],
+      "ingest_and_rank_ms": 0.387,
+      "log_count": 4
+    },
+    {
+      "baseline_prediction": [
+        "checkout",
+        "connection pool exhaustion"
+      ],
+      "baseline_decision": "ranked",
+      "id": "pool-12",
+      "family": "pool",
+      "expected": [
+        "checkout",
+        "connection pool exhaustion"
+      ],
+      "prediction": [
+        "checkout",
+        "connection pool exhaustion"
+      ],
+      "decision": "ranked",
+      "cutoff": "2026-12-01T07:25:02.249746+00:00",
+      "http_statuses": [
+        503,
+        503,
+        503,
+        503
+      ],
+      "request_ms": [
+        9.767,
+        10.557,
+        12.547,
+        11.196
+      ],
+      "ingest_and_rank_ms": 0.242,
+      "log_count": 4
+    },
+    {
+      "baseline_prediction": [
+        "checkout",
+        "provider throttling"
+      ],
+      "baseline_decision": "ranked",
+      "id": "provider-1",
+      "family": "provider",
+      "expected": [
+        "checkout",
+        "provider throttling"
+      ],
+      "prediction": [
+        "checkout",
+        "provider throttling"
+      ],
+      "decision": "ranked",
+      "cutoff": "2026-12-01T07:25:02.275387+00:00",
+      "http_statuses": [
+        502,
+        502,
+        502,
+        502
+      ],
+      "request_ms": [
+        11.952,
+        3.929,
+        12.077,
+        5.016
+      ],
+      "ingest_and_rank_ms": 0.841,
+      "log_count": 8
+    },
+    {
+      "baseline_prediction": [
+        "checkout",
+        "provider throttling"
+      ],
+      "baseline_decision": "ranked",
+      "id": "provider-2",
+      "family": "provider",
+      "expected": [
+        "checkout",
+        "provider throttling"
+      ],
+      "prediction": [
+        "checkout",
+        "provider throttling"
+      ],
+      "decision": "ranked",
+      "cutoff": "2026-12-01T07:25:02.294046+00:00",
+      "http_statuses": [
+        502,
+        502,
+        502,
+        502
+      ],
+      "request_ms": [
+        4.397,
+        4.805,
+        2.51,
+        2.44
+      ],
+      "ingest_and_rank_ms": 0.346,
+      "log_count": 8
+    },
+    {
+      "baseline_prediction": [
+        "checkout",
+        "provider throttling"
+      ],
+      "baseline_decision": "ranked",
+      "id": "provider-3",
+      "family": "provider",
+      "expected": [
+        "checkout",
+        "provider throttling"
+      ],
+      "prediction": [
+        "checkout",
+        "provider throttling"
+      ],
+      "decision": "ranked",
+      "cutoff": "2026-12-01T07:25:02.316227+00:00",
+      "http_statuses": [
+        502,
+        502,
+        502,
+        502
+      ],
+      "request_ms": [
+        8.915,
+        7.732,
+        2.972,
+        2.818
+      ],
+      "ingest_and_rank_ms": 0.393,
+      "log_count": 8
+    },
+    {
+      "baseline_prediction": [
+        "checkout",
+        "provider throttling"
+      ],
+      "baseline_decision": "ranked",
+      "id": "provider-4",
+      "family": "provider",
+      "expected": [
+        "checkout",
+        "provider throttling"
+      ],
+      "prediction": [
+        "checkout",
+        "provider throttling"
+      ],
+      "decision": "ranked",
+      "cutoff": "2026-12-01T07:25:02.337740+00:00",
+      "http_statuses": [
+        502,
+        502,
+        502,
+        502
+      ],
+      "request_ms": [
+        4.352,
+        6.881,
+        5.511,
+        3.337
+      ],
+      "ingest_and_rank_ms": 0.537,
+      "log_count": 8
+    },
+    {
+      "baseline_prediction": [
+        "checkout",
+        "provider throttling"
+      ],
+      "baseline_decision": "ranked",
+      "id": "provider-5",
+      "family": "provider",
+      "expected": [
+        "checkout",
+        "provider throttling"
+      ],
+      "prediction": [
+        "checkout",
+        "provider throttling"
+      ],
+      "decision": "ranked",
+      "cutoff": "2026-12-01T07:25:02.357587+00:00",
+      "http_statuses": [
+        502,
+        502,
+        502,
+        502
+      ],
+      "request_ms": [
+        4.375,
+        5.058,
+        3.717,
+        3.159
+      ],
+      "ingest_and_rank_ms": 0.288,
+      "log_count": 8
+    },
+    {
+      "baseline_prediction": [
+        "checkout",
+        "provider throttling"
+      ],
+      "baseline_decision": "ranked",
+      "id": "provider-6",
+      "family": "provider",
+      "expected": [
+        "checkout",
+        "provider throttling"
+      ],
+      "prediction": [
+        "checkout",
+        "provider throttling"
+      ],
+      "decision": "ranked",
+      "cutoff": "2026-12-01T07:25:02.375162+00:00",
+      "http_statuses": [
+        502,
+        502,
+        502,
+        502
+      ],
+      "request_ms": [
+        4.112,
+        4.032,
+        2.872,
+        2.926
+      ],
+      "ingest_and_rank_ms": 0.276,
+      "log_count": 8
+    },
+    {
+      "baseline_prediction": [
+        "checkout",
+        "provider throttling"
+      ],
+      "baseline_decision": "ranked",
+      "id": "provider-7",
+      "family": "provider",
+      "expected": [
+        "checkout",
+        "provider throttling"
+      ],
+      "prediction": [
+        "checkout",
+        "provider throttling"
+      ],
+      "decision": "ranked",
+      "cutoff": "2026-12-01T07:25:02.396139+00:00",
+      "http_statuses": [
+        502,
+        502,
+        502,
+        502
+      ],
+      "request_ms": [
+        7.523,
+        5.968,
+        4.47,
+        4.477
+      ],
+      "ingest_and_rank_ms": 0.491,
+      "log_count": 8
+    },
+    {
+      "baseline_prediction": [
+        "checkout",
+        "provider throttling"
+      ],
+      "baseline_decision": "ranked",
+      "id": "provider-8",
+      "family": "provider",
+      "expected": [
+        "checkout",
+        "provider throttling"
+      ],
+      "prediction": [
+        "checkout",
+        "provider throttling"
+      ],
+      "decision": "ranked",
+      "cutoff": "2026-12-01T07:25:02.417526+00:00",
+      "http_statuses": [
+        502,
+        502,
+        502,
+        502
+      ],
+      "request_ms": [
+        3.635,
+        8.562,
+        10.526,
+        5.625
+      ],
+      "ingest_and_rank_ms": 0.412,
+      "log_count": 8
+    },
+    {
+      "baseline_prediction": [
+        "checkout",
+        "provider throttling"
+      ],
+      "baseline_decision": "ranked",
+      "id": "provider-9",
+      "family": "provider",
+      "expected": [
+        "checkout",
+        "provider throttling"
+      ],
+      "prediction": [
+        "checkout",
+        "provider throttling"
+      ],
+      "decision": "ranked",
+      "cutoff": "2026-12-01T07:25:02.435314+00:00",
+      "http_statuses": [
+        502,
+        502,
+        502,
+        502
+      ],
+      "request_ms": [
+        3.987,
+        3.981,
+        3.594,
+        3.18
+      ],
+      "ingest_and_rank_ms": 0.47,
+      "log_count": 8
+    },
+    {
+      "baseline_prediction": [
+        "checkout",
+        "provider throttling"
+      ],
+      "baseline_decision": "ranked",
+      "id": "provider-10",
+      "family": "provider",
+      "expected": [
+        "checkout",
+        "provider throttling"
+      ],
+      "prediction": [
+        "checkout",
+        "provider throttling"
+      ],
+      "decision": "ranked",
+      "cutoff": "2026-12-01T07:25:02.453948+00:00",
+      "http_statuses": [
+        502,
+        502,
+        502,
+        502
+      ],
+      "request_ms": [
+        4.335,
+        5.839,
+        5.164,
+        3.948
+      ],
+      "ingest_and_rank_ms": 0.368,
+      "log_count": 8
+    },
+    {
+      "baseline_prediction": [
+        "checkout",
+        "provider throttling"
+      ],
+      "baseline_decision": "ranked",
+      "id": "provider-11",
+      "family": "provider",
+      "expected": [
+        "checkout",
+        "provider throttling"
+      ],
+      "prediction": [
+        "checkout",
+        "provider throttling"
+      ],
+      "decision": "ranked",
+      "cutoff": "2026-12-01T07:25:02.474384+00:00",
+      "http_statuses": [
+        502,
+        502,
+        502,
+        502
+      ],
+      "request_ms": [
+        6.529,
+        7.479,
+        3.232,
+        2.457
+      ],
+      "ingest_and_rank_ms": 0.604,
+      "log_count": 8
+    },
+    {
+      "baseline_prediction": [
+        "checkout",
+        "provider throttling"
+      ],
+      "baseline_decision": "ranked",
+      "id": "provider-12",
+      "family": "provider",
+      "expected": [
+        "checkout",
+        "provider throttling"
+      ],
+      "prediction": [
+        "checkout",
+        "provider throttling"
+      ],
+      "decision": "ranked",
+      "cutoff": "2026-12-01T07:25:02.494395+00:00",
+      "http_statuses": [
+        502,
+        502,
+        502,
+        502
+      ],
+      "request_ms": [
+        6.507,
+        6.247,
+        3.433,
+        3.383
+      ],
+      "ingest_and_rank_ms": 0.373,
+      "log_count": 8
+    },
+    {
+      "baseline_prediction": null,
+      "baseline_decision": "no_matches",
+      "id": "opaque-1",
+      "family": "opaque",
+      "expected": [
+        "checkout",
+        "connection pool exhaustion"
+      ],
+      "prediction": null,
+      "decision": "no_matches",
+      "cutoff": "2026-12-01T07:25:02.529891+00:00",
+      "http_statuses": [
+        503,
+        503,
+        503,
+        503
+      ],
+      "request_ms": [
+        9.65,
+        10.351,
+        15.268,
+        22.116
+      ],
+      "ingest_and_rank_ms": 0.329,
+      "log_count": 4
+    },
+    {
+      "baseline_prediction": null,
+      "baseline_decision": "no_matches",
+      "id": "opaque-2",
+      "family": "opaque",
+      "expected": [
+        "checkout",
+        "connection pool exhaustion"
+      ],
+      "prediction": null,
+      "decision": "no_matches",
+      "cutoff": "2026-12-01T07:25:02.558398+00:00",
+      "http_statuses": [
+        503,
+        503,
+        503,
+        503
+      ],
+      "request_ms": [
+        16.391,
+        13.796,
+        10.449,
+        9.178
+      ],
+      "ingest_and_rank_ms": 0.254,
+      "log_count": 4
+    },
+    {
+      "baseline_prediction": null,
+      "baseline_decision": "no_matches",
+      "id": "opaque-3",
+      "family": "opaque",
+      "expected": [
+        "checkout",
+        "connection pool exhaustion"
+      ],
+      "prediction": null,
+      "decision": "no_matches",
+      "cutoff": "2026-12-01T07:25:02.594619+00:00",
+      "http_statuses": [
+        503,
+        503,
+        503,
+        503
+      ],
+      "request_ms": [
+        14.136,
+        12.124,
+        10.688,
+        9.513
+      ],
+      "ingest_and_rank_ms": 0.358,
+      "log_count": 4
+    },
+    {
+      "baseline_prediction": null,
+      "baseline_decision": "no_matches",
+      "id": "opaque-4",
+      "family": "opaque",
+      "expected": [
+        "checkout",
+        "connection pool exhaustion"
+      ],
+      "prediction": null,
+      "decision": "no_matches",
+      "cutoff": "2026-12-01T07:25:02.633668+00:00",
+      "http_statuses": [
+        503,
+        503,
+        503,
+        503
+      ],
+      "request_ms": [
+        13.143,
+        11.534,
+        15.423,
+        15.99
+      ],
+      "ingest_and_rank_ms": 0.47,
+      "log_count": 4
+    },
+    {
+      "baseline_prediction": null,
+      "baseline_decision": "no_matches",
+      "id": "opaque-5",
+      "family": "opaque",
+      "expected": [
+        "checkout",
+        "connection pool exhaustion"
+      ],
+      "prediction": null,
+      "decision": "no_matches",
+      "cutoff": "2026-12-01T07:25:02.669071+00:00",
+      "http_statuses": [
+        503,
+        503,
+        503,
+        503
+      ],
+      "request_ms": [
+        23.255,
+        13.361,
+        9.347,
+        9.228
+      ],
+      "ingest_and_rank_ms": 0.312,
+      "log_count": 4
+    },
+    {
+      "baseline_prediction": null,
+      "baseline_decision": "no_matches",
+      "id": "opaque-6",
+      "family": "opaque",
+      "expected": [
+        "checkout",
+        "connection pool exhaustion"
+      ],
+      "prediction": null,
+      "decision": "no_matches",
+      "cutoff": "2026-12-01T07:25:02.691296+00:00",
+      "http_statuses": [
+        503,
+        503,
+        503,
+        503
+      ],
+      "request_ms": [
+        9.502,
+        10.238,
+        9.264,
+        8.829
+      ],
+      "ingest_and_rank_ms": 0.261,
+      "log_count": 4
+    },
+    {
+      "baseline_prediction": null,
+      "baseline_decision": "no_matches",
+      "id": "opaque-7",
+      "family": "opaque",
+      "expected": [
+        "checkout",
+        "connection pool exhaustion"
+      ],
+      "prediction": null,
+      "decision": "no_matches",
+      "cutoff": "2026-12-01T07:25:02.713660+00:00",
+      "http_statuses": [
+        503,
+        503,
+        503,
+        503
+      ],
+      "request_ms": [
+        9.454,
+        10.648,
+        9.346,
+        8.87
+      ],
+      "ingest_and_rank_ms": 0.255,
+      "log_count": 4
+    },
+    {
+      "baseline_prediction": null,
+      "baseline_decision": "no_matches",
+      "id": "opaque-8",
+      "family": "opaque",
+      "expected": [
+        "checkout",
+        "connection pool exhaustion"
+      ],
+      "prediction": null,
+      "decision": "no_matches",
+      "cutoff": "2026-12-01T07:25:02.736160+00:00",
+      "http_statuses": [
+        503,
+        503,
+        503,
+        503
+      ],
+      "request_ms": [
+        10.03,
+        9.398,
+        9.263,
+        9.032
+      ],
+      "ingest_and_rank_ms": 0.235,
+      "log_count": 4
+    },
+    {
+      "baseline_prediction": null,
+      "baseline_decision": "no_matches",
+      "id": "opaque-9",
+      "family": "opaque",
+      "expected": [
+        "checkout",
+        "connection pool exhaustion"
+      ],
+      "prediction": null,
+      "decision": "no_matches",
+      "cutoff": "2026-12-01T07:25:02.760956+00:00",
+      "http_statuses": [
+        503,
+        503,
+        503,
+        503
+      ],
+      "request_ms": [
+        13.436,
+        9.31,
+        8.823,
+        9.109
+      ],
+      "ingest_and_rank_ms": 0.404,
+      "log_count": 4
+    },
+    {
+      "baseline_prediction": null,
+      "baseline_decision": "no_matches",
+      "id": "opaque-10",
+      "family": "opaque",
+      "expected": [
+        "checkout",
+        "connection pool exhaustion"
+      ],
+      "prediction": null,
+      "decision": "no_matches",
+      "cutoff": "2026-12-01T07:25:02.785322+00:00",
+      "http_statuses": [
+        503,
+        503,
+        503,
+        503
+      ],
+      "request_ms": [
+        9.798,
+        10.346,
+        10.409,
+        10.328
+      ],
+      "ingest_and_rank_ms": 0.56,
+      "log_count": 4
+    },
+    {
+      "baseline_prediction": null,
+      "baseline_decision": "no_matches",
+      "id": "opaque-11",
+      "family": "opaque",
+      "expected": [
+        "checkout",
+        "connection pool exhaustion"
+      ],
+      "prediction": null,
+      "decision": "no_matches",
+      "cutoff": "2026-12-01T07:25:02.808450+00:00",
+      "http_statuses": [
+        503,
+        503,
+        503,
+        503
+      ],
+      "request_ms": [
+        9.853,
+        10.416,
+        9.57,
+        9.174
+      ],
+      "ingest_and_rank_ms": 0.349,
+      "log_count": 4
+    },
+    {
+      "baseline_prediction": null,
+      "baseline_decision": "no_matches",
+      "id": "opaque-12",
+      "family": "opaque",
+      "expected": [
+        "checkout",
+        "connection pool exhaustion"
+      ],
+      "prediction": null,
+      "decision": "no_matches",
+      "cutoff": "2026-12-01T07:25:02.835500+00:00",
+      "http_statuses": [
+        503,
+        503,
+        503,
+        503
+      ],
+      "request_ms": [
+        9.82,
+        14.479,
+        10.022,
+        9.781
+      ],
+      "ingest_and_rank_ms": 0.793,
+      "log_count": 4
+    },
+    {
+      "baseline_prediction": [
+        "worker",
+        "memory exhaustion"
+      ],
+      "baseline_decision": "ranked",
+      "id": "pool_with_retried_history-1",
+      "family": "pool_with_retried_history",
+      "expected": [
+        "checkout",
+        "connection pool exhaustion"
+      ],
+      "prediction": [
+        "checkout",
+        "connection pool exhaustion"
+      ],
+      "decision": "ranked",
+      "cutoff": "2026-12-01T07:25:02.859696+00:00",
+      "http_statuses": [
+        503,
+        503,
+        503,
+        503
+      ],
+      "request_ms": [
+        10.521,
+        9.967,
+        9.365,
+        9.47
+      ],
+      "ingest_and_rank_ms": 0.406,
+      "log_count": 9
+    },
+    {
+      "baseline_prediction": [
+        "worker",
+        "memory exhaustion"
+      ],
+      "baseline_decision": "ranked",
+      "id": "pool_with_retried_history-2",
+      "family": "pool_with_retried_history",
+      "expected": [
+        "checkout",
+        "connection pool exhaustion"
+      ],
+      "prediction": [
+        "checkout",
+        "connection pool exhaustion"
+      ],
+      "decision": "ranked",
+      "cutoff": "2026-12-01T07:25:02.882488+00:00",
+      "http_statuses": [
+        503,
+        503,
+        503,
+        503
+      ],
+      "request_ms": [
+        9.303,
+        10.519,
+        9.59,
+        8.996
+      ],
+      "ingest_and_rank_ms": 1.697,
+      "log_count": 5
+    },
+    {
+      "baseline_prediction": [
+        "worker",
+        "memory exhaustion"
+      ],
+      "baseline_decision": "ranked",
+      "id": "pool_with_retried_history-3",
+      "family": "pool_with_retried_history",
+      "expected": [
+        "checkout",
+        "connection pool exhaustion"
+      ],
+      "prediction": [
+        "checkout",
+        "connection pool exhaustion"
+      ],
+      "decision": "ranked",
+      "cutoff": "2026-12-01T07:25:02.919567+00:00",
+      "http_statuses": [
+        503,
+        503,
+        503,
+        503
+      ],
+      "request_ms": [
+        12.221,
+        11.395,
+        11.601,
+        10.825
+      ],
+      "ingest_and_rank_ms": 0.742,
+      "log_count": 9
+    },
+    {
+      "baseline_prediction": [
+        "worker",
+        "memory exhaustion"
+      ],
+      "baseline_decision": "ranked",
+      "id": "pool_with_retried_history-4",
+      "family": "pool_with_retried_history",
+      "expected": [
+        "checkout",
+        "connection pool exhaustion"
+      ],
+      "prediction": [
+        "checkout",
+        "connection pool exhaustion"
+      ],
+      "decision": "ranked",
+      "cutoff": "2026-12-01T07:25:02.944488+00:00",
+      "http_statuses": [
+        503,
+        503,
+        503,
+        503
+      ],
+      "request_ms": [
+        10.574,
+        11.261,
+        9.609,
+        9.363
+      ],
+      "ingest_and_rank_ms": 1.025,
+      "log_count": 5
+    },
+    {
+      "baseline_prediction": [
+        "worker",
+        "memory exhaustion"
+      ],
+      "baseline_decision": "ranked",
+      "id": "pool_with_retried_history-5",
+      "family": "pool_with_retried_history",
+      "expected": [
+        "checkout",
+        "connection pool exhaustion"
+      ],
+      "prediction": [
+        "checkout",
+        "connection pool exhaustion"
+      ],
+      "decision": "ranked",
+      "cutoff": "2026-12-01T07:25:02.969666+00:00",
+      "http_statuses": [
+        503,
+        503,
+        503,
+        503
+      ],
+      "request_ms": [
+        10.426,
+        11.897,
+        10.161,
+        9.29
+      ],
+      "ingest_and_rank_ms": 0.587,
+      "log_count": 9
+    },
+    {
+      "baseline_prediction": [
+        "worker",
+        "memory exhaustion"
+      ],
+      "baseline_decision": "ranked",
+      "id": "pool_with_retried_history-6",
+      "family": "pool_with_retried_history",
+      "expected": [
+        "checkout",
+        "connection pool exhaustion"
+      ],
+      "prediction": [
+        "checkout",
+        "connection pool exhaustion"
+      ],
+      "decision": "ranked",
+      "cutoff": "2026-12-01T07:25:02.994251+00:00",
+      "http_statuses": [
+        503,
+        503,
+        503,
+        503
+      ],
+      "request_ms": [
+        9.537,
+        11.019,
+        9.252,
+        8.984
+      ],
+      "ingest_and_rank_ms": 0.486,
+      "log_count": 5
+    },
+    {
+      "baseline_prediction": [
+        "worker",
+        "memory exhaustion"
+      ],
+      "baseline_decision": "ranked",
+      "id": "pool_with_retried_history-7",
+      "family": "pool_with_retried_history",
+      "expected": [
+        "checkout",
+        "connection pool exhaustion"
+      ],
+      "prediction": [
+        "checkout",
+        "connection pool exhaustion"
+      ],
+      "decision": "ranked",
+      "cutoff": "2026-12-01T07:25:03.041102+00:00",
+      "http_statuses": [
+        503,
+        503,
+        503,
+        503
+      ],
+      "request_ms": [
+        16.571,
+        16.088,
+        18.033,
+        17.468
+      ],
+      "ingest_and_rank_ms": 1.159,
+      "log_count": 9
+    },
+    {
+      "baseline_prediction": [
+        "worker",
+        "memory exhaustion"
+      ],
+      "baseline_decision": "ranked",
+      "id": "pool_with_retried_history-8",
+      "family": "pool_with_retried_history",
+      "expected": [
+        "checkout",
+        "connection pool exhaustion"
+      ],
+      "prediction": [
+        "checkout",
+        "connection pool exhaustion"
+      ],
+      "decision": "ranked",
+      "cutoff": "2026-12-01T07:25:03.083880+00:00",
+      "http_statuses": [
+        503,
+        503,
+        503,
+        503
+      ],
+      "request_ms": [
+        14.11,
+        14.209,
+        15.334,
+        14.252
+      ],
+      "ingest_and_rank_ms": 3.536,
+      "log_count": 5
+    },
+    {
+      "baseline_prediction": [
+        "worker",
+        "memory exhaustion"
+      ],
+      "baseline_decision": "ranked",
+      "id": "pool_with_retried_history-9",
+      "family": "pool_with_retried_history",
+      "expected": [
+        "checkout",
+        "connection pool exhaustion"
+      ],
+      "prediction": [
+        "checkout",
+        "connection pool exhaustion"
+      ],
+      "decision": "ranked",
+      "cutoff": "2026-12-01T07:25:03.124960+00:00",
+      "http_statuses": [
+        503,
+        503,
+        503,
+        503
+      ],
+      "request_ms": [
+        14.078,
+        12.635,
+        9.432,
+        10.864
+      ],
+      "ingest_and_rank_ms": 0.588,
+      "log_count": 9
+    },
+    {
+      "baseline_prediction": [
+        "worker",
+        "memory exhaustion"
+      ],
+      "baseline_decision": "ranked",
+      "id": "pool_with_retried_history-10",
+      "family": "pool_with_retried_history",
+      "expected": [
+        "checkout",
+        "connection pool exhaustion"
+      ],
+      "prediction": [
+        "checkout",
+        "connection pool exhaustion"
+      ],
+      "decision": "ranked",
+      "cutoff": "2026-12-01T07:25:03.148160+00:00",
+      "http_statuses": [
+        503,
+        503,
+        503,
+        503
+      ],
+      "request_ms": [
+        9.613,
+        10.342,
+        9.144,
+        8.885
+      ],
+      "ingest_and_rank_ms": 0.434,
+      "log_count": 5
+    },
+    {
+      "baseline_prediction": [
+        "worker",
+        "memory exhaustion"
+      ],
+      "baseline_decision": "ranked",
+      "id": "pool_with_retried_history-11",
+      "family": "pool_with_retried_history",
+      "expected": [
+        "checkout",
+        "connection pool exhaustion"
+      ],
+      "prediction": [
+        "checkout",
+        "connection pool exhaustion"
+      ],
+      "decision": "ranked",
+      "cutoff": "2026-12-01T07:25:03.171667+00:00",
+      "http_statuses": [
+        503,
+        503,
+        503,
+        503
+      ],
+      "request_ms": [
+        9.743,
+        10.941,
+        9.659,
+        8.93
+      ],
+      "ingest_and_rank_ms": 0.581,
+      "log_count": 9
+    },
+    {
+      "baseline_prediction": [
+        "worker",
+        "memory exhaustion"
+      ],
+      "baseline_decision": "ranked",
+      "id": "pool_with_retried_history-12",
+      "family": "pool_with_retried_history",
+      "expected": [
+        "checkout",
+        "connection pool exhaustion"
+      ],
+      "prediction": [
+        "checkout",
+        "connection pool exhaustion"
+      ],
+      "decision": "ranked",
+      "cutoff": "2026-12-01T07:25:03.195237+00:00",
+      "http_statuses": [
+        503,
+        503,
+        503,
+        503
+      ],
+      "request_ms": [
+        10.803,
+        10.404,
+        9.462,
+        9.95
+      ],
+      "ingest_and_rank_ms": 0.615,
+      "log_count": 5
+    }
+  ]
+}

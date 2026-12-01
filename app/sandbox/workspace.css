@@ -21,3 +21,4 @@
 .desk-proof-strip b,.desk-proof-strip label,.desk-proof-strip span{display:block}.desk-proof-strip b,.desk-proof-strip label{font-weight:750}.desk-proof-strip select{width:100%;padding:7px;border:1px solid #a59ba5;border-radius:5px;background:#fffdf7;color:#412838}.desk-proof-strip a{text-decoration:underline;text-underline-offset:4px;color:#71354e;font-weight:650}
 .drill-title{font:700 29px/1.15 Georgia,serif;margin:18px 0 8px}.drill-requests{margin:12px 0}.drill-requests li{display:grid;grid-template-columns:1fr 1fr 1fr;gap:5px;border-bottom:1px solid #655665;padding:7px 0}.drill-requests li span:last-child{text-align:right}
 @media(max-width:740px){.desk-proof-strip{grid-template-columns:1fr;gap:9px}.desk-proof-strip select{max-width:420px}}
+.desk-excluded{display:block;margin-top:4px;color:#71354e;font:600 12px/1.5 system-ui,sans-serif}

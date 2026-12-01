@@ -77,42 +77,56 @@
       "candidates": [],
       "uncertain": true,
       "decision": "no_matches",
-      "next_observation": "Inspect per-instance traces and resource counters at the first failing call."
+      "next_observation": "Inspect per-instance traces and resource counters at the first failing call.",
+      "visible_evidence_ids": [],
+      "excluded_evidence": {}
     },
     {
       "cutoff": "2026-08-29T09:39:00Z",
       "candidates": [],
       "uncertain": true,
       "decision": "no_matches",
-      "next_observation": "Inspect per-instance traces and resource counters at the first failing call."
+      "next_observation": "Inspect per-instance traces and resource counters at the first failing call.",
+      "visible_evidence_ids": [],
+      "excluded_evidence": {}
     },
     {
       "cutoff": "2026-08-29T09:40:00Z",
       "candidates": [],
       "uncertain": true,
       "decision": "no_matches",
-      "next_observation": "Inspect per-instance traces and resource counters at the first failing call."
+      "next_observation": "Inspect per-instance traces and resource counters at the first failing call.",
+      "visible_evidence_ids": [],
+      "excluded_evidence": {}
     },
     {
       "cutoff": "2026-08-29T09:41:00Z",
       "candidates": [],
       "uncertain": true,
       "decision": "no_matches",
-      "next_observation": "Inspect per-instance traces and resource counters at the first failing call."
+      "next_observation": "Inspect per-instance traces and resource counters at the first failing call.",
+      "visible_evidence_ids": [],
+      "excluded_evidence": {}
     },
     {
       "cutoff": "2026-08-29T09:42:00Z",
       "candidates": [],
       "uncertain": true,
       "decision": "no_matches",
-      "next_observation": "Inspect per-instance traces and resource counters at the first failing call."
+      "next_observation": "Inspect per-instance traces and resource counters at the first failing call.",
+      "visible_evidence_ids": [],
+      "excluded_evidence": {}
     },
     {
       "cutoff": "2026-08-29T09:43:00Z",
       "candidates": [],
       "uncertain": true,
       "decision": "no_matches",
-      "next_observation": "Inspect per-instance traces and resource counters at the first failing call."
+      "next_observation": "Inspect per-instance traces and resource counters at the first failing call.",
+      "visible_evidence_ids": [
+        "948611cceeb6aaf9b204"
+      ],
+      "excluded_evidence": {}
     },
     {
       "cutoff": "2026-08-29T09:44:00Z",
@@ -129,7 +143,14 @@
       ],
       "uncertain": false,
       "decision": "ranked",
-      "next_observation": "Compare the implicated instance with a healthy peer over the same time window."
+      "next_observation": "Compare the implicated instance with a healthy peer over the same time window.",
+      "visible_evidence_ids": [
+        "948611cceeb6aaf9b204",
+        "2ab29440c6cef6236a88",
+        "75e631494489c8a24b8c",
+        "986078f115305c30f8ed"
+      ],
+      "excluded_evidence": {}
     }
   ]
 }

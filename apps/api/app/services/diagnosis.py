@@ -1,6 +1,6 @@
 """Observation-only diagnostic rules. No filesystem, network, or fixture identifiers."""
 from collections import defaultdict
-from datetime import datetime
+from datetime import datetime, timedelta
 from hashlib import sha256
 import re
 
@@ -11,6 +11,10 @@ RULES = {
     "memory exhaustion": r"oomkilled|out of memory|allocation failed",
     "cache miss burst": r"cache miss burst|cache misses surging",
 }
+
+
+MAX_SOURCE_AGE = timedelta(minutes=5)
+HISTORICAL_OOM = re.compile(r"^\s*previous (?:pod|container)\s+(?:was\s+)?(?:oomkilled|out of memory)\b", re.I)
 
 
 def instant(value):
@@ -25,15 +29,35 @@ def diagnose(incident_id, observations, cutoff):
     evidence = []
     supports = defaultdict(list)
     healthy = defaultdict(list)
+    seen = set()
     for row in sorted(observations, key=lambda item: instant(item["timestamp"])):
-        if instant(row["timestamp"]) > boundary:
-            continue
+        observed = instant(row["timestamp"])
+        if observed > boundary:
+            break
         service, message = row["service_id"], row["message"]
-        identity = "\n".join([incident_id, service, row["timestamp"], message])
-        key = sha256(identity.encode()).hexdigest()[:20]
-        if any(item["id"] == key for item in evidence):
+        source = instant(row["event_time"]) if "event_time" in row else None
+        if source is not None and source > observed:
             continue
-        evidence.append({"id": key, "service": service, "time": row["timestamp"], "message": message})
+        event_id = row.get("event_id")
+        parts = [incident_id, service, row["timestamp"], message]
+        if event_id:
+            parts.append(event_id)
+        identity = "\n".join(parts)
+        key = sha256(identity.encode()).hexdigest()[:20]
+        dedup_key = (service, event_id) if event_id else (key,)
+        if dedup_key in seen:
+            continue
+        seen.add(dedup_key)
+        entry = {"id": key, "service": service, "time": row["timestamp"], "message": message}
+        if source is not None:
+            entry["event_time"] = row["event_time"]
+        if source is not None and boundary - source > MAX_SOURCE_AGE:
+            entry["excluded_from_scoring"] = "stale_source_time"
+        elif HISTORICAL_OOM.search(message):
+            entry["excluded_from_scoring"] = "historical_oom"
+        evidence.append(entry)
+        if "excluded_from_scoring" in entry:
+            continue
         if re.search(r"status=200\b|health check passed", message, re.I):
             healthy[service].append(key)
         for cause, pattern in RULES.items():
@@ -67,7 +91,13 @@ def diagnosis_report(incident_id, observations, cutoff, samples):
     windows = []
     for sample in samples:
         snapshot = diagnose(incident_id, observations, sample["time"])
-        windows.append({key: snapshot[key] for key in (
+        window = {key: snapshot[key] for key in (
             "cutoff", "candidates", "uncertain", "decision", "next_observation"
-        )})
+        )}
+        window["visible_evidence_ids"] = [row["id"] for row in snapshot["evidence"]]
+        window["excluded_evidence"] = {
+            row["id"]: row["excluded_from_scoring"]
+            for row in snapshot["evidence"] if "excluded_from_scoring" in row
+        }
+        windows.append(window)
     return {**report, "samples": samples, "windows": windows}

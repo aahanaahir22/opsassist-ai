@@ -12,15 +12,16 @@ PUBLIC = ROOT / "public" / "engineering"
 EXAMPLES = {
     "pool-1": "Pool timeout · correct diagnosis",
     "opaque-1": "Generic error · abstention",
-    "control-1": "Healthy checkout · false alert",
+    "control-1": "Healthy checkout · historical error ignored",
+    "pool_with_retried_history-2": "Pool outage · stale replay excluded",
 }
 
 
 def export():
-    summary = json.loads((PUBLIC / "service-drills.json").read_text())
+    summary = json.loads((PUBLIC / "freshness-drills.json").read_text())
     cases = {row["id"]: row for row in summary["cases"]}
     output = []
-    with ZipFile(PUBLIC / "drill-logs.zip") as logs, TemporaryDirectory() as directory:
+    with ZipFile(PUBLIC / "freshness-logs.zip") as logs, TemporaryDirectory() as directory:
         for key, title in EXAMPLES.items():
             case = cases[key]
             path = Path(directory) / f"{key}.jsonl"

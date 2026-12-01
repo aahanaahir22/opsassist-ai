@@ -3,7 +3,7 @@ import argparse
 from collections import defaultdict
 from concurrent.futures import ThreadPoolExecutor
 from contextlib import contextmanager
-from datetime import UTC, datetime
+from datetime import UTC, datetime, timedelta
 from http.client import HTTPConnection
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 import json
@@ -14,7 +14,8 @@ from tempfile import TemporaryDirectory
 from threading import BoundedSemaphore, Lock, Thread
 from time import perf_counter
 
-from ingest_telemetry import investigate_file
+from ingest_telemetry import diagnose, read_logs
+from diagnosis_baseline import diagnose as baseline_diagnose
 
 FAMILIES = ("control", "pool", "provider", "opaque", "pool_with_retried_history")
 EXPECTED = {
@@ -36,10 +37,10 @@ class CheckoutDrill:
             self.pool.acquire()
             self.pool.acquire()
 
-    def log(self, service, message):
+    def log(self, service, message, **attributes):
         with self.lock, self.log_path.open("a", encoding="utf-8") as stream:
             stream.write(json.dumps({"timestamp": datetime.now(UTC).isoformat(),
-                                     "service_id": service, "message": message}) + "\n")
+                                     "service_id": service, "message": message, **attributes}) + "\n")
 
 
 @contextmanager
@@ -108,18 +109,23 @@ def evaluate(root, repetitions):
             status = {"control": 200, "provider": 502}.get(family, 503)
             if any(code != status for code, _ in responses):
                 raise RuntimeError(f"{run_id}: drill did not produce the expected HTTP status {status}")
-            if family == "pool_with_retried_history":
-                # A collector replay delivers stale messages again with new timestamps.
-                for _ in range(5):
-                    drill.log("worker", "previous pod OOMKilled")
-            if family == "control" and n % 4 == 0:
-                drill.log("worker", "previous pod OOMKilled")
+            if family == "pool_with_retried_history" or (family == "control" and n % 4 == 0):
+                stale = (datetime.now(UTC) - timedelta(minutes=30)).isoformat()
+                # Alternate legacy exports and structured collector backfills.
+                message = "previous pod OOMKilled" if n % 2 == 0 else "container terminated: OOMKilled"
+                attributes = {} if n % 2 == 0 else {"event_id": "old-termination", "event_time": stale}
+                for _ in range(5 if family == "pool_with_retried_history" else 1):
+                    drill.log("worker", message, **attributes)
             cutoff = datetime.now(UTC).isoformat()
             start = perf_counter()
-            result = investigate_file(path, run_id, cutoff)
+            logs = read_logs(path)
+            result = diagnose(run_id, logs, cutoff)
             elapsed = round((perf_counter() - start) * 1000, 3)
             top = result["candidates"][0] if not result["uncertain"] else None
-            results.append({"id": run_id, "family": family, "expected": EXPECTED[family],
+            baseline = baseline_diagnose(run_id, logs, cutoff)
+            old_top = baseline["candidates"][0] if not baseline["uncertain"] else None
+            results.append({"baseline_prediction": [old_top["service"],old_top["mechanism"]] if old_top else None,
+                            "baseline_decision": baseline["decision"], "id": run_id, "family": family, "expected": EXPECTED[family],
                             "prediction": [top["service"], top["mechanism"]] if top else None,
                             "decision": result["decision"], "cutoff": cutoff,
                             "http_statuses": [code for code, _ in responses],
@@ -140,6 +146,13 @@ def evaluate(root, repetitions):
         "wrong_fault_diagnoses": sum(r["expected"] is not None and r["prediction"] is not None and r["expected"] != r["prediction"] for r in results),
         "ingest_and_rank_p95_ms": p95([r["ingest_and_rank_ms"] for r in results]),
         "model_tokens": 0,
+        "baseline_revision": "f03c05b",
+        "baseline": {
+            "correct_faults": sum(r["expected"] is not None and r["expected"] == r["baseline_prediction"] for r in results),
+            "abstentions": sum(r["baseline_prediction"] is None for r in results),
+            "false_positives": sum(r["baseline_prediction"] is not None for r in grouped["control"]),
+            "wrong_fault_diagnoses": sum(r["expected"] is not None and r["baseline_prediction"] is not None and r["expected"] != r["baseline_prediction"] for r in results),
+        },
         "cases": results,
     }
 

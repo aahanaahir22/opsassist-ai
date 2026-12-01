@@ -7,15 +7,18 @@ export type SandboxReport = {
   uncertain: boolean;
   next_observation: string;
   candidates: {service: string; mechanism: string; rank_points: number; support: string[]; counter: string[]}[];
-  evidence: {id: string; service: string; time: string; message: string}[];
+  evidence: {id: string; service: string; time: string; message: string; event_time?: string; excluded_from_scoring?: string}[];
 };
 
 export type DecisionCode = "no_matches" | "nonpositive" | "tie" | "ranked";
-type ScoreWindow = Pick<SandboxReport,"cutoff"|"uncertain"|"candidates"|"next_observation"> & {decision:DecisionCode};
+type ScoreWindow = Pick<SandboxReport,"cutoff"|"uncertain"|"candidates"|"next_observation"> & {decision:DecisionCode; visible_evidence_ids?: string[]; excluded_evidence?: Record<string,string>};
 
 export function observationWindow(report: SandboxReport, index: number) {
   const window = report.windows?.[index] ?? report;
-  const evidence = report.evidence.filter(row => Date.parse(row.time) <= Date.parse(window.cutoff));
+  const snapshot = report.windows?.[index];
+  const visible = snapshot?.visible_evidence_ids ? new Set(snapshot.visible_evidence_ids) : null;
+  const evidence = report.evidence.filter(row => visible ? visible.has(row.id) : Date.parse(row.time) <= Date.parse(window.cutoff))
+    .map(row => snapshot?.excluded_evidence ? {...row, excluded_from_scoring: snapshot.excluded_evidence[row.id]} : row);
   return {...window, evidence};
 }
 

@@ -52,9 +52,12 @@ def test_real_service_drill_emits_records_and_measures_known_failures():
     )
     report = json.loads(process.stdout)
     assert report["runs"] == 5
-    assert report["correct_faults"] == 2
-    assert report["false_positives"] == 1
-    assert report["wrong_fault_diagnoses"] == 1
+    assert report["correct_faults"] == 3
+    assert report["baseline"]["correct_faults"] == 2
+    assert report["false_positives"] == 0
+    assert report["baseline"]["false_positives"] == 1
+    assert report["wrong_fault_diagnoses"] == 0
+    assert report["baseline"]["wrong_fault_diagnoses"] == 1
     assert {tuple(row["http_statuses"]) for row in report["cases"]} == {(200,) * 4, (502,) * 4, (503,) * 4}
 
 
@@ -66,5 +69,5 @@ def test_sandbox_examples_reproduce_from_captured_inputs():
     )
     examples = json.loads(generated.stdout)
     assert examples == json.loads((ROOT / "lib/service-drill-examples.json").read_text())
-    assert [item["report"]["decision"] for item in examples] == ["ranked", "no_matches", "ranked"]
-    assert examples[-1]["case"]["expected"] is None
+    assert [item["report"]["decision"] for item in examples] == ["ranked", "no_matches", "no_matches", "ranked"]
+    assert examples[2]["case"]["expected"] is None
