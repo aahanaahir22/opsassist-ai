@@ -7,8 +7,8 @@ export const metadata: Metadata = {
   title: "OpsAssist AI — Evidence-Backed Incident Intelligence",
   description: "Investigate synthetic incidents, inspect cited evidence, simulate remediations, approve safe actions and verify recovery.",
   icons: {
-    icon: base + "/favicon.svg",
-    shortcut: base + "/favicon.svg",
+    icon: base + "/opsassist-pulse.svg",
+    shortcut: base + "/opsassist-pulse.svg",
   },
   other: { "codex-preview": "development" },
 };

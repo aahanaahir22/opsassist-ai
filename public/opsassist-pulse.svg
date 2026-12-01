@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32">
+  <title>OpsAssist AI</title>
+  <rect width="32" height="32" rx="8" fill="#2c2432"/>
+  <path d="M5 16h6l3-8 4 16 3-8h6" fill="none" stroke="#d7f49a" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>
