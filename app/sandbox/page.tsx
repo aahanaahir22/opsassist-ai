@@ -2,6 +2,8 @@
 import Link from "next/link";
 import {Activity, ArrowUpRight, Play, Radio, ScanLine} from "lucide-react";
 import {Trace} from "./trace";
+import drills from "@/lib/service-drill-examples.json";
+import stats from "@/public/engineering/service-drills.json";
 import recorded from "@/lib/checkout-sample-diagnosis.json";
 import {readSandboxReport, observationWindow, INVESTIGATION_TIMEOUT_MS, type SandboxReport} from "@/lib/sandbox-report";
 import "./workspace.css";
@@ -14,7 +16,10 @@ export default function Sandbox() {
   const api = new OpsAssistApi(auth.getAccessToken);
   const durable = Boolean(process.env.NEXT_PUBLIC_API_BASE_URL);
   const [liveReport, setReport] = useState<SandboxReport>();
-  const report: SandboxReport = liveReport ?? recorded as SandboxReport;
+  const [exampleId, setExampleId] = useState("");
+  const example = drills.find(item => item.case.id === exampleId);
+  const visibleDrill = liveReport ? undefined : example;
+  const report: SandboxReport = liveReport ?? (visibleDrill?.report ?? recorded) as SandboxReport;
   const [selectedIndex, setSelectedIndex] = useState<number | null>(null);
   const selected = selectedIndex ?? Math.max(0, (report.samples?.length ?? 1) - 1);
   const inspection = observationWindow(report, selected);
@@ -51,6 +56,7 @@ export default function Sandbox() {
     setInvestigating(true);
     setInvestigationError("");
     setError("");
+    setExampleId("");
     setRunbooks([]); setAudit([]); setReport(undefined); setSelectedIndex(null); setSimulation(""); setApproval(""); setExecution(""); setVerification("");
     try {
       let payload: unknown;
@@ -79,7 +85,16 @@ export default function Sandbox() {
   }
   return <main className="incident-desk">
     <nav className="desk-nav"><Link href="/" className="desk-brand"><Activity aria-hidden="true"/>OpsAssist <b>AI</b></Link><Link href="/">Explore sample replay <ArrowUpRight size={16}/></Link></nav>
-    <div className="desk-body"><header className="desk-hero"><div className="desk-intro">
+    <div className="desk-body">
+    <section className="desk-proof-strip" aria-label="Measured engineering results">
+      <div><b>{stats.runs} HTTP drills</b><span>{stats.correct_faults}/{stats.fault_runs} fault diagnoses · {stats.false_positives}/{stats.healthy_runs} false alerts on healthy runs</span></div>
+      <div><label htmlFor="drill-example">Inspect captured evidence</label>
+      <select id="drill-example" disabled={busy || investigating} value={liveReport ? "live" : exampleId} onChange={e=>{
+        setReport(undefined); setExampleId(e.target.value); setSelectedIndex(null); setInvestigationError(""); setError("");
+      }}><option value="">Recorded checkout timeline</option>{liveReport && <option value="live" disabled>Current live investigation</option>}{drills.map(item=><option key={item.case.id} value={item.case.id}>{item.title}</option>)}</select></div>
+      <Link href="/engineering/opsassist-proof.zip" prefetch={false} download>Download code + raw evidence</Link>
+    </section>
+    <header className="desk-hero"><div className="desk-intro">
       <div className="desk-eyebrow"><Radio size={17}/> Investigation sandbox</div>
       <h1>Trace the<br/><em>incident.</em></h1>
       <p>Run a synthetic checkout workload. Follow the latency spike to the service logs and inspect the evidence behind each diagnosis.</p>
@@ -88,20 +103,29 @@ export default function Sandbox() {
       {liveReport && <button className="desk-secondary" disabled={busy} onClick={()=>{setReport(undefined);setSelectedIndex(null)}}>Back to recorded sample</button>}
       <small role="status">{liveReport ? "Live Python API · synthetic workload"
         : investigating ? "Waiting for the Python API · recorded sample remains available"
+        : visibleDrill ? "Captured HTTP drill · controlled conditions"
         : "Recorded sample · synthetic checkout incident"}</small>
     </div>
-    {report.samples?.length ?
+    {visibleDrill ? <section className="trace-panel" aria-label="Captured checkout HTTP requests">
+      <div className="trace-top"><span><i/>Checkout HTTP requests</span><small>CAPTURED DRILL</small></div>
+      <h2 className="drill-title">{visibleDrill.title}</h2>
+      <p>Measured loopback responses from the local checkout service.</p>
+      <ul className="drill-requests">{visibleDrill.case.http_statuses.map((status, index)=>
+        <li key={index}><span>Request {index+1}</span><b>HTTP {status}</b><span>{visibleDrill.case.request_ms[index].toFixed(2)} ms</span></li>
+      )}</ul>
+      <p><b>Expected</b> {visibleDrill.case.expected?.join(" · ") ?? "Healthy checkout"}</p>
+    </section> : report.samples?.length ?
       <Trace key={report.incident_id} samples={report.samples} recorded={!liveReport} index={selected} setIndex={setSelectedIndex}/> :
       <section className="trace-panel">This run returned no checkout latency samples.</section>}
     </header>
     <Link className="desk-proof" href="/engineering">Engineering evidence &amp; failure cases ↗</Link>
     {investigationError && <div className="desk-alert" role="alert"><p>{investigationError} You’re viewing the recorded sample.</p><a href="#investigation-results">Inspect recorded evidence</a></div>}
     {error && <p className="desk-alert" role="alert">{error} You can still explore the recorded sample.</p>}
-    <section className="desk-results" id="investigation-results"><div className="desk-eyebrow"><ScanLine size={17}/>{liveReport ? "Live diagnosis" : "Recorded diagnosis"}</div>
+    <section className="desk-results" id="investigation-results"><div className="desk-eyebrow"><ScanLine size={17}/>{liveReport ? "Live diagnosis" : visibleDrill ? "Captured drill diagnosis" : "Recorded diagnosis"}</div>
       <h2>{inspection.uncertain ? "Evidence is inconclusive" : "Ranked explanations"}</h2>
       <p className="desk-id">Incident {report.incident_id} · cutoff <time dateTime={inspection.cutoff}>{utc(inspection.cutoff)}</time></p>
       <p className="desk-scoring">Each unique rule-matching log adds +1. Each healthy signal from the same service subtracts 1. A winner must score above zero and lead outright. These rule weights have no probability interpretation.</p>
-      {!report.windows && <p>The API provided a single diagnosis at the final cutoff. Scrubbing changes the chart only.</p>}
+      {!report.windows && !visibleDrill && <p>The API provided a single diagnosis at the final cutoff. Scrubbing changes the chart only.</p>}
       <p className="desk-id">{inspection.evidence.length} logs at this cutoff · {newestLog ? "latest log "+utc(newestLog.time) : "no logs yet"}</p>
       {inspection.decision && <p>{explanation[inspection.decision]}</p>}
       {inspection.candidates.length > 0 && <ol>{inspection.candidates.map((candidate,index)=><li key={candidate.service+candidate.mechanism}>
@@ -110,7 +134,7 @@ export default function Sandbox() {
       <p>Supporting logs {candidate.support.map(id=><a key={id} href={'#log-'+id}>{id.slice(0,8)} </a>)}</p>
       <p>Counter-signals {candidate.counter.length ? candidate.counter.map(id=><a key={id} href={'#log-'+id}>{id.slice(0,8)} </a>) : "None observed for this service."}</p>
       </li>)}</ol>}
-      {!liveReport && inspection.evidence.some(row=>row.service === "provider") && <aside className="desk-next"><b>Alternative examined: payment provider outage</b>
+      {!liveReport && !visibleDrill && inspection.evidence.some(row=>row.service === "provider") && <aside className="desk-next"><b>Alternative examined: payment provider outage</b>
         The <a href={'#log-'+recorded.evidence.find(row=>row.service === "payment")?.id}>payment timeout</a> was downstream of checkout. A <a href={'#log-'+recorded.evidence.find(row=>row.service === "provider")?.id}>successful provider probe</a> weakens this alternative. One probe cannot rule out a partial outage.
       </aside>}
       <aside className="desk-next"><b>Next observation</b>{inspection.next_observation}</aside><h2>Observed service logs</h2>

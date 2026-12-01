@@ -56,3 +56,15 @@ def test_real_service_drill_emits_records_and_measures_known_failures():
     assert report["false_positives"] == 1
     assert report["wrong_fault_diagnoses"] == 1
     assert {tuple(row["http_statuses"]) for row in report["cases"]} == {(200,) * 4, (502,) * 4, (503,) * 4}
+
+
+def test_sandbox_examples_reproduce_from_captured_inputs():
+    generated = subprocess.run(
+        [sys.executable, "-c",
+         "import json,sys;sys.path.insert(0,'scripts');from export_drill_examples import export;print(json.dumps(export()))"],
+        cwd=ROOT, capture_output=True, text=True, check=True,
+    )
+    examples = json.loads(generated.stdout)
+    assert examples == json.loads((ROOT / "lib/service-drill-examples.json").read_text())
+    assert [item["report"]["decision"] for item in examples] == ["ranked", "no_matches", "ranked"]
+    assert examples[-1]["case"]["expected"] is None
