@@ -1,4 +1,5 @@
 import Link from "next/link";
+import drill from "@/public/engineering/service-drills.json";
 import cases from "@/public/engineering/diagnosis.json";
 import stress from "@/public/engineering/stress.json";
 import load from "@/public/engineering/lifecycle.json";
@@ -19,6 +20,16 @@ export default function EngineeringReview(){
     <section><h2>When the evidence changes</h2><p>These six controlled variations all have the same underlying checkout pool failure. They are a sensitivity test, separate from the held-out score.</p>
     {stress.map(row=><details key={row.case}><summary>{row.case}<span>{row.outcome}</span></summary><p><strong>{row.observed}.</strong> {row.explanation}</p></details>)}
     <p>The timestamp-shifted retry produces a wrong memory-exhaustion diagnosis. Two observations can describe one historical event. Event identity and source-clock quality are open engineering problems here.</p><a href={file("stress.json")}>Inspect stress-test output ↗</a></section>
+    <section><h2>60 runs against an instrumented service</h2>
+    <p>A local HTTP checkout service emitted these logs and request timings during controlled drills. Two concurrent clients made four checkout requests per run. The runner checked that the actual HTTP responses matched the injected condition before scoring the diagnosis.</p>
+    <div className="review-grid">
+      <div><b>{drill.correct_faults}/{drill.fault_runs}</b>Faults diagnosed correctly</div>
+      <div><b>{drill.abstentions}/{drill.runs}</b>Runs with abstention</div>
+      <div><b>{drill.false_positives}/{drill.healthy_runs}</b>False alerts on healthy runs</div>
+    </div>
+    <p>Pool timeouts and provider throttling were recognized. Opaque errors caused abstentions. Replayed historical errors misled the ranker in {drill.wrong_fault_diagnoses} fault runs. The same noise also triggered false alerts on healthy traffic. These runs repeat five controlled conditions, so the rates describe this drill.</p>
+    <p>File ingestion and ranking took {drill.ingest_and_rank_p95_ms} ms p95 over {drill.runs} exports on {drill.environment.system} {drill.environment.architecture} with Python {drill.environment.python}. Full HTTP request timings are reported separately. Inference used no model tokens.</p>
+    <div className="review-links"><a href={file("service-drills.json")}>Raw scores and timings ↗</a> <a href={file("drill-logs.zip")}>Download emitted logs</a></div></section>
     <section><h2>What passed on PostgreSQL</h2><p>{load.completed_incidents.length} simulated incident lifecycles ran with {load.concurrency} concurrent clients against disposable PostgreSQL 16.2. Diagnosis p95 was {load.operations.diagnose.p95_ms} ms across {load.operations.diagnose.n} calls. Each lifecycle sent two execution requests with the same idempotency key and checked for one committed execution audit event. This measures local staging latency.</p><a href={file("lifecycle.json")}>Read operation counts and latency distributions ↗</a></section>
     <section><h2>Reproduce the review</h2><p>Download the release’s diagnostic source, challenge data and evaluators. Unzip them into an empty directory and run these commands with Python 3.12. Both run offline using the standard library.</p>
     <pre>python scripts/evaluate_diagnosis.py test{"\n"}python scripts/evaluate_evidence_quality.py</pre>

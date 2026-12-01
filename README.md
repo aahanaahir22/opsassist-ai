@@ -222,3 +222,26 @@ python -c 'from http.server import HTTPServer; from api.sandbox import handler; 
 # In a second terminal
 curl -fsS -X POST http://127.0.0.1:8089/api/sandbox | python -m json.tool
 ```
+
+### Ingest logs from a running service
+
+The JSONL adapter accepts one trusted, pre-scoped incident export. Each line needs a timezone-aware timestamp, a service ID, and a short message. The limits are 2 MiB, 10,000 records, and 4,096 characters per message. The adapter rejects malformed rows with a line number, excludes future events, and passes normalized records to the same ranker used by the sandbox. Keep sensitive logs local. Redact credentials and personal data before sharing an export.
+
+```mermaid
+flowchart LR
+  A["Instrumented HTTP service"] --> B["JSONL export"]
+  B --> C["Validate and normalize"]
+  C --> D["Apply cutoff and rank"]
+  D --> E["Cited diagnosis or abstention"]
+```
+
+```bash
+python scripts/benchmark_service_drills.py --logs-dir ops-drill-logs > drill-results.json
+python scripts/ingest_telemetry.py ops-drill-logs/pool-1.jsonl \
+  --incident-id pool-1 --cutoff "$(python -c 'import json;print(next(r["cutoff"] for r in json.load(open("drill-results.json"))["cases"] if r["id"]=="pool-1"))')"
+PYTHONPATH=apps/api python -m pytest apps/api/tests/test_file_ingestion.py -q
+```
+
+The [engineering page](https://opsassist-ai-fawn.vercel.app/engineering) links the raw output and emitted logs. The timings measure loopback traffic and file ranking on the recorded environment. The five conditions repeat under a two-client workload. This measures controlled service behavior, not operational accuracy at scale. The file adapter does not implement stream checkpoints or tenant authorization. Scope external telemetry by incident and tenant before passing a trusted export to it.
+
+**Why rules?** We can trace every point to an observed log and reproduce the decision without training data. The cost is sensitivity to paraphrases and stale events. Evidence timestamps and ingestion timestamps should be separate in a streaming design. A learned scorer would need representative labels and a blinded comparison against this baseline before replacing it.
