@@ -8,7 +8,10 @@ RUN apt-get update \
     && rm -rf /var/lib/apt/lists/*
 
 COPY apps/api /workspace/apps/api
-RUN pip install --upgrade pip 'setuptools>=78.1.1' && pip install /workspace/apps/api
+# The service runs with Uvicorn. Remove pip and its vendored build tools after installation.
+RUN python -m pip install --upgrade pip \
+    && python -m pip install /workspace/apps/api \
+    && python -m pip uninstall -y pip
 
 COPY data /workspace/data
 ENV PYTHONPATH=/workspace/apps/api OPSASSIST_DATA_DIR=/workspace/data OPSASSIST_AUTO_CREATE_SCHEMA=false
