@@ -508,8 +508,8 @@ body {
 .entry-copy > .synthetic-badge { margin-top:2rem; }
 .incident-replay { grid-area:1 / 2; background:#21132e; color:#fff6fe; border-radius:1rem; padding:clamp(1.25rem,3vw,3rem); max-height:80svh; overflow:auto; }
 .incident-replay header { display:flex; justify-content:space-between; color:#e7c6ef; }
-.incident-replay h2 { font-size:clamp(1.6rem,3vw,3rem); margin:1rem 0; }
-.incident-replay strong { color:#ddff87; font-size:1.75rem; }
+.ops-shell .incident-replay h2 { color:#fff6fe; font-size:clamp(1.6rem,3vw,3rem); margin:1rem 0; }
+.ops-shell .incident-replay strong { color:#ddff87; font-size:1.75rem; }
 .sample-bars { display:flex; gap:.45rem; align-items:end; height:7rem; margin:1rem 0; border-bottom:1px solid #aa94b5; }
 .sample-bars i { flex:1; background:#d1a6ed; transition:height .24s ease; }
 .incident-replay input { display:block; width:100%; accent-color:#daff82; margin:.65rem 0; }

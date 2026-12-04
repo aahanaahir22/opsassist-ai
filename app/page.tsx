@@ -859,16 +859,12 @@ function OpsAssistApp() {
     <div className={`ops-shell ${reducedMotion ? "reduce-ops-motion" : ""}`}>
       <Toaster position="bottom-right" theme="dark" />
       {showEntry && (
-          <motion.section
-            className="entry-screen"
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-          >
+          <section className="entry-screen">
             <IncidentReplay />
             <motion.div
               className="entry-copy"
-              initial={{ y: 24, opacity: 0 }}
-              animate={{ y: 0, opacity: 1 }}
+              initial={{ y: 12 }}
+              animate={{ y: 0 }}
               transition={{ delay: 0.3 }}
             >
               <div className="brand-lockup">
@@ -928,7 +924,7 @@ function OpsAssistApp() {
               <span>safe simulator</span>
 
             </div>
-          </motion.section>
+          </section>
       )}
 
       <header className="topbar">
