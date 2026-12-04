@@ -7,7 +7,7 @@ import diagnosticReview from "@/docs/release/evidence/diagnosis-test.json";
 import streamReport from "@/data/evaluation/review/streams-test.json";
 import retrievalReport from "@/data/evaluation/review/retrieval.json";
 import { IncidentReplay } from "@/components/incident-replay";
-import { Canvas, useFrame } from "@react-three/fiber";
+import { Canvas, events, useFrame } from "@react-three/fiber";
 import { Html, Line, OrbitControls, Stars } from "@react-three/drei";
 import { AnimatePresence, motion } from "framer-motion";
 import * as THREE from "three";
@@ -479,6 +479,15 @@ function Universe({
         fov: compact ? 50 : 48,
       }}
       dpr={[1, 1.6]}
+      events={(state) => {
+        const manager = events(state);
+        const connect = manager.connect;
+        // A tab can unmount before the asynchronous canvas setup completes.
+        manager.connect = (target) => {
+          if (target) connect?.(target);
+        };
+        return manager;
+      }}
     >
       <color attach="background" args={["#25103F"]} />
       <fog attach="fog" args={["#25103F", 9, 17]} />
@@ -859,16 +868,12 @@ function OpsAssistApp() {
     <div className={`ops-shell ${reducedMotion ? "reduce-ops-motion" : ""}`}>
       <Toaster position="bottom-right" theme="dark" />
       {showEntry && (
-          <motion.section
-            className="entry-screen"
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-          >
+          <section className="entry-screen">
             <IncidentReplay />
             <motion.div
               className="entry-copy"
-              initial={{ y: 24, opacity: 0 }}
-              animate={{ y: 0, opacity: 1 }}
+              initial={{ y: 12 }}
+              animate={{ y: 0 }}
               transition={{ delay: 0.3 }}
             >
               <div className="brand-lockup">
@@ -928,7 +933,7 @@ function OpsAssistApp() {
               <span>safe simulator</span>
 
             </div>
-          </motion.section>
+          </section>
       )}
 
       <header className="topbar">

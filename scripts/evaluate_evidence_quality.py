@@ -1,10 +1,7 @@
 """Perturb a fixed incident to show how the released diagnostic rules fail."""
 import json
-import sys
-from pathlib import Path
 
-ROOT = Path(__file__).resolve().parents[1]
-sys.path.insert(0, str(ROOT / "apps/api"))
+import _bootstrap  # noqa: F401 - adds the local API package to the import path
 from app.services.diagnosis import diagnose
 
 CUTOFF = "2026-10-01T10:00:10Z"

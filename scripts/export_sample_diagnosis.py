@@ -1,7 +1,6 @@
 """Build the offline sandbox report with the same scorer as the public API."""
 import argparse
 import json
-from pathlib import Path
 
 from _bootstrap import ROOT
 from app.services.diagnosis import diagnosis_report
