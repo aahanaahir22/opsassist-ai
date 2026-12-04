@@ -36,6 +36,9 @@ class Settings(BaseSettings):
     scenario_seed: int = 20260829
     approval_signing_key: str = "local-demo-change-me"
     verification_windows: int = 3
+    archive_s3_bucket: str | None = None
+    archive_s3_region: str | None = None
+    archive_s3_prefix: str = "incident-evidence"
     data_dir: Path = Path("data")
     model_config = SettingsConfigDict(env_file=".env", env_prefix="OPSASSIST_", extra="ignore")
 
