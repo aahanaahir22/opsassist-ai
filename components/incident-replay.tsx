@@ -15,11 +15,11 @@ export function IncidentReplay() {
 
   useEffect(() => {
     if (!playing) return;
-    if (index === samples.length - 1) {
-      setPlaying(false);
-      return;
-    }
-    const timer = window.setTimeout(() => setIndex(index + 1), 1000);
+    const nextIndex = index + 1;
+    const timer = window.setTimeout(() => {
+      setIndex(nextIndex);
+      if (nextIndex === samples.length - 1) setPlaying(false);
+    }, 1000);
     return () => window.clearTimeout(timer);
   }, [index, playing]);
 

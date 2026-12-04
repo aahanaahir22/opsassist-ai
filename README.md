@@ -1,18 +1,18 @@
 # OpsAssist AI
 
-[Engineering evidence, reproducible benchmarks and three-minute walkthrough](https://opsassist-ai-fawn.vercel.app/engineering)
+OpsAssist AI investigates a synthetic service incident and shows which logs support each possible cause. I built the Python diagnosis service and the React investigation interface to make it possible to check why a cause ranked first or why the system abstained.
 
-See the [staged release decision and reproduction commands](docs/release/RELEASE.md), [raw results](docs/release/evidence), and [walkthrough](docs/release/WALKTHROUGH.md). The replay is recorded. The fresh sandbox ranks observed log evidence and can abstain. Durable approval and recovery have been verified on local PostgreSQL.
+[Recorded checkout replay](https://opsassist-ai-fawn.vercel.app/) · [Fresh investigation sandbox](https://opsassist-ai-fawn.vercel.app/sandbox) · [Engineering review](https://opsassist-ai-fawn.vercel.app/engineering) · [CI](https://github.com/aahanaahir22/opsassist-ai/actions/workflows/ci.yml)
 
-OpsAssist AI is an evidence-backed incident-investigation portfolio system. Its public interface visualizes a synthetic service universe, while a modular Python service performs numerical anomaly detection, event correlation, cited retrieval, typed agent orchestration, transparent root-cause scoring, counterfactual simulation, policy-gated execution, telemetry verification, and postmortem generation.
+## Walk through one incident
 
-**Public demo:** https://aahanaahir22.github.io/opsassist-ai/
+1. In the recorded replay, follow the checkout latency spike to a connection-pool warning, then to the log that says the pool reached its limit.
+2. Open the ranked explanations in the sandbox. The pool timeout contributes one point. The downstream payment timeout and successful provider probe help assess the provider-outage explanation. A candidate must have a positive score and lead outright. Ties and weak evidence produce abstentions.
+3. Run a fresh investigation to generate synthetic checkout observations through the Python API. The [engineering review](https://opsassist-ai-fawn.vercel.app/engineering) includes a generic-error abstention and an earlier run where a historical message misled the ranker.
 
-> All public-demo infrastructure and telemetry are synthetic. Actions run only in the deterministic simulator. Recovery probabilities are estimates. This is a portfolio prototype, not a production incident-management product.
+On ten held-out synthetic incidents, the release evaluator answered five correctly and abstained on five, including three cases with an answer in the fixture. The durable approval and recovery workflow was tested separately on local PostgreSQL with simulated remediation.
 
-## Thirty-second tour
-
-Launch the Checkout scenario, investigate it, open the evidence behind the leading hypothesis, compare score components, simulate a rollback, sign the required approval, execute only in the simulator, wait for three recovery windows, and export a cited postmortem. With no Python URL configured, the hosted UI remains available in clearly labelled offline-demo mode.
+[Diagnosis implementation](apps/api/app/services/diagnosis.py) · [Evaluation command](docs/release/RELEASE.md) · [Raw held-out results](docs/release/evidence/diagnosis-test.json) · [Release walkthrough](docs/release/WALKTHROUGH.md)
 
 ## What is real
 

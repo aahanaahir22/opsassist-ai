@@ -2,11 +2,8 @@
 import argparse
 import hashlib
 import json
-from pathlib import Path
-import sys
 
-ROOT = Path(__file__).resolve().parents[1]
-sys.path.insert(0, str(ROOT / "apps/api"))
+from _bootstrap import ROOT
 from app.services.diagnosis import diagnose
 
 
@@ -26,7 +23,7 @@ def evaluate(split):
         expected = labels[case["id"]]
         options = [[c["service"], c["mechanism"]] for c in report["candidates"]]
         prediction = None if report["uncertain"] else options[0]
-        baseline_service = next((l["service_id"] for l in case["logs"] if l["level"] != "INFO"), None)
+        baseline_service = next((log["service_id"] for log in case["logs"] if log["level"] != "INFO"), None)
         rows.append({"id": case["id"], "expected": expected, "prediction": prediction,
                      "correct_decision": prediction == expected, "top3_hit": expected in options[:3],
                      "answered": prediction is not None, "baseline_service": baseline_service,

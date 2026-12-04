@@ -4,7 +4,8 @@ from datetime import datetime, timedelta, timezone
 
 
 def fresh_observations(seed, start=None):
-    rng = random.Random(seed)
+    # The seeded generator makes synthetic traffic reproducible.
+    rng = random.Random(seed)  # nosec B311
     start = start or datetime.now(timezone.utc) - timedelta(seconds=15)
     logs, metrics = [], []
     capacity = rng.randint(8, 20)
@@ -23,7 +24,8 @@ def fresh_observations(seed, start=None):
 
 def sample_after_action(seed, restored):
     """Three subsequent synthetic request batches against the simulated worker capacity."""
-    rng = random.Random(seed)
+    # The seeded generator makes synthetic traffic reproducible.
+    rng = random.Random(seed)  # nosec B311
     capacity = 28 if restored else 8
     rows = []
     for tick in range(1, 4):

@@ -32,7 +32,6 @@ from app.schemas.models import (
     IncidentSummary,
     PostmortemDocument,
     RankedHypothesis,
-    RankingComponents,
     SimulationResult,
     VerificationResult,
 )

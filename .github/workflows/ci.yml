@@ -57,12 +57,14 @@ jobs:
       - uses: actions/setup-python@v5
         with: { python-version: "3.12", cache: pip }
       - run: pip install -e apps/api
-      - run: PYTHONPATH=apps/api OPSASSIST_DATA_DIR=$PWD/data uvicorn app.main:app --host 127.0.0.1 --port 8000 &
-      - run: |
-          for attempt in {1..30}; do curl -fsS http://127.0.0.1:8000/api/v1/health && exit 0; sleep 1; done
-          exit 1
       - uses: grafana/setup-k6-action@v1
-      - run: k6 run --vus 5 --duration 10s tests/load/api-workflow.js
+      - name: Run the API load smoke test
+        run: |
+          PYTHONPATH=apps/api OPSASSIST_DATA_DIR="$PWD/data" uvicorn app.main:app --host 127.0.0.1 --port 8000 &
+          server_pid=$!
+          trap 'kill "$server_pid" 2>/dev/null || true' EXIT
+          curl -fsS --retry 15 --retry-connrefused --retry-delay 1 http://127.0.0.1:8000/api/v1/health
+          k6 run --vus 5 --duration 10s tests/load/api-workflow.js
 
   containers-and-security:
     runs-on: ubuntu-latest
@@ -73,10 +75,14 @@ jobs:
       - uses: gitleaks/gitleaks-action@v2
         env: { GITHUB_TOKEN: "${{ secrets.GITHUB_TOKEN }}" }
       - run: python -m venv "$RUNNER_TEMP/opsassist-audit"
-      - run: "$RUNNER_TEMP/opsassist-audit/bin/pip" install --upgrade pip setuptools wheel
-      - run: "$RUNNER_TEMP/opsassist-audit/bin/pip" install -e 'apps/api[dev]'
-      - run: "$RUNNER_TEMP/opsassist-audit/bin/bandit" -r apps/api/app -q
-      - run: "$RUNNER_TEMP/opsassist-audit/bin/pip-audit" --local --desc off
+      - run: >-
+          "$RUNNER_TEMP/opsassist-audit/bin/pip" install --upgrade pip setuptools wheel
+      - run: >-
+          "$RUNNER_TEMP/opsassist-audit/bin/pip" install -e 'apps/api[dev]'
+      - run: >-
+          "$RUNNER_TEMP/opsassist-audit/bin/bandit" -r apps/api/app -q
+      - run: >-
+          "$RUNNER_TEMP/opsassist-audit/bin/pip-audit" --local --desc off
       - run: docker build -f apps/api/Dockerfile -t opsassist-api .
       - run: docker build -f apps/indexer/Dockerfile -t opsassist-indexer .
       - run: docker build -f apps/otel/Dockerfile -t opsassist-otel .

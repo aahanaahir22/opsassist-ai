@@ -53,8 +53,11 @@ def main():
                 proc.terminate()
                 proc.wait()
                 raise RuntimeError("Local staging API did not become ready")
-            def post(path,body):
-                r=client.post(path,json=body); r.raise_for_status();return r.json()
+            def post(path, body):
+                response = client.post(path, json=body)
+                response.raise_for_status()
+                return response.json()
+
             server=launch()
             incident=post("incidents/simulate",{"scenario_id":"fresh","seed":847})["id"]
             prefix="incidents/"+incident+"/"
@@ -63,7 +66,8 @@ def main():
             approval=post(prefix+"approve",{"simulation_id":sim,"actor_id":"test","actor_role":"incident_commander","acknowledgement":True})["id"]
             body={"simulation_id":sim,"approval_id":approval,"idempotency_key":"restart-"+incident}
             eid=post(prefix+"execute",body)["id"]
-            server.terminate();server.wait()
+            server.terminate()
+            server.wait()
             server=launch()
             assert post(prefix+"execute",body)["id"]==eid
             assert post(prefix+"verify?execution_id="+eid,{})["state"]=="VERIFIED"
@@ -79,7 +83,8 @@ def main():
                                   restore="execution identity and key matched",migration="upgrade/downgrade/upgrade passed")))
         finally:
             if server and server.poll() is None:
-                server.terminate();server.wait()
+                server.terminate()
+                server.wait()
             run("pg_ctl","-D",cluster,"-m","fast","stop")
 
 
