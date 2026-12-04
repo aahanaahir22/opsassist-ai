@@ -4,9 +4,9 @@ import { expect, test } from "@playwright/test";
 test("recorded replay: launch → investigate → simulate → approve → execute → verify", async ({ page }) => {
   await page.goto("/");
   await page.getByRole("button", { name: /Explore a sample incident/i }).click();
+  await expect(page.getByRole("button", { name: /Re-run investigation/i })).toBeVisible({ timeout: 20_000 });
   await page.getByRole("tab", { name: /^Incident$/i }).click();
   await expect(page.getByText(/Root-cause hypotheses/i)).toBeVisible();
-  await expect(page.getByRole("button", { name: /Re-run investigation/i })).toBeVisible({ timeout: 20_000 });
   await page.getByRole("tab", { name: /Digital twin/i }).click();
   await page.getByRole("button", { name: /Simulate action/i }).click();
   await page.getByRole("button", { name: /Review & approve/i }).click();
