@@ -83,7 +83,7 @@ jobs:
           "$RUNNER_TEMP/opsassist-audit/bin/bandit" -r apps/api/app -q
       - run: >-
           "$RUNNER_TEMP/opsassist-audit/bin/pip-audit" --local --desc off
-      - run: docker build -f apps/api/Dockerfile -t opsassist-api .
+      - run: docker build --pull -f apps/api/Dockerfile -t opsassist-api .
       - run: docker build -f apps/indexer/Dockerfile -t opsassist-indexer .
       - run: docker build -f apps/otel/Dockerfile -t opsassist-otel .
       - run: docker build -f apps/prometheus/Dockerfile -t opsassist-prometheus .
