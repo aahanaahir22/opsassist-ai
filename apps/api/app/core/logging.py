@@ -21,7 +21,7 @@ class JsonFormatter(logging.Formatter):
             "logger": record.name,
             "message": redact(record.getMessage()),
         }
-        for key in ("request_id", "incident_id", "event_type"):
+        for key in ("request_id", "incident_id", "event_type", "report_id", "archive_outcome"):
             if hasattr(record, key):
                 payload[key] = getattr(record, key)
         if record.exc_info:
