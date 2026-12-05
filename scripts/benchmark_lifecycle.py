@@ -4,6 +4,7 @@ from collections import defaultdict
 from math import ceil
 from time import perf_counter
 import json
+import os
 import httpx
 
 
@@ -31,10 +32,12 @@ async def main():
             body = {"simulation_id":sim["id"],"approval_id":approval["id"],"idempotency_key":"retry-"+incident["id"]}
             executions = await asyncio.gather(*(call("execute_or_retry",prefix+"/execute",body) for _ in range(2)))
             assert executions[0]["id"] == executions[1]["id"]
-            verified = await call("verify",prefix+"/verify?execution_id="+executions[0]["id"],{})
-            assert verified["state"] == "VERIFIED"
+            verifications = await asyncio.gather(*(call("verify_or_retry", prefix+"/verify?execution_id="+executions[0]["id"], {}) for _ in range(2)))
+            assert verifications[0] == verifications[1]
+            assert verifications[0]["state"] == "VERIFIED"
             audit = await call("audit",prefix+"/audit")
             assert sum(e["event_type"] == "execution.completed" for e in audit)==1
+            assert sum(e["event_type"] == "incident.recovered" for e in audit) == 1
             ids.append(incident["id"])
 
         for batch in range(3):
@@ -42,7 +45,7 @@ async def main():
                 if isinstance(result,BaseException):
                     errors.append(str(result))
     quantiles = {name:{"n":len(values),**{f"p{q}_ms":round(sorted(values)[ceil(len(values)*q/100)-1],2) for q in (50,95,99)}} for name,values in timings.items()}
-    print(json.dumps({"database":"disposable PostgreSQL 16.2","concurrency":4,"duration_s":perf_counter()-start,
+    print(json.dumps({"database":os.getenv("OPSASSIST_BENCHMARK_DATABASE", "local database"),"concurrency":4,"duration_s":perf_counter()-start,
                       "completed_incidents":ids,"errors":errors,"operations":quantiles},indent=2))
     if errors:
         raise SystemExit(1)

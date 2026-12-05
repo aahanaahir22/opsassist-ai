@@ -1,0 +1,37 @@
+{
+  "scope": "local Next.js production, fresh browser contexts; 390px, 4x CPU, 150ms latency, 1.6Mbps down; observed at page load",
+  "baseline": [
+    {
+      "fcp_ms": 1448,
+      "js_encoded_bytes": 665170,
+      "scripts": 10
+    },
+    {
+      "fcp_ms": 1320,
+      "js_encoded_bytes": 665170,
+      "scripts": 10
+    },
+    {
+      "fcp_ms": 1304,
+      "js_encoded_bytes": 665170,
+      "scripts": 10
+    }
+  ],
+  "candidate": [
+    {
+      "fcp_ms": 1400,
+      "js_encoded_bytes": 420686,
+      "scripts": 10
+    },
+    {
+      "fcp_ms": 1348,
+      "js_encoded_bytes": 420686,
+      "scripts": 10
+    },
+    {
+      "fcp_ms": 1448,
+      "js_encoded_bytes": 420686,
+      "scripts": 10
+    }
+  ]
+}

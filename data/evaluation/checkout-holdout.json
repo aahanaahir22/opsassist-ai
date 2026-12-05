@@ -1,0 +1,153 @@
+[
+  {
+    "id": "paraphrased-certificate",
+    "split": "test",
+    "cutoff": "2026-12-05T09:00:10Z",
+    "logs": [
+      {
+        "timestamp": "2026-12-05T09:00:00Z",
+        "level": "WARN",
+        "service_id": "edge",
+        "message": "peer trust validity lapsed yesterday"
+      }
+    ]
+  },
+  {
+    "id": "partial-throttling",
+    "split": "test",
+    "cutoff": "2026-12-05T09:00:10Z",
+    "logs": [
+      {
+        "timestamp": "2026-12-05T09:00:00Z",
+        "level": "WARN",
+        "service_id": "provider",
+        "message": "HTTP 429 on route B",
+        "instance_id": "b"
+      },
+      {
+        "timestamp": "2026-12-05T09:00:00Z",
+        "level": "INFO",
+        "service_id": "provider",
+        "message": "status=200",
+        "instance_id": "a",
+        "healthy_mechanism": "provider throttling"
+      }
+    ]
+  },
+  {
+    "id": "historical-retry",
+    "split": "test",
+    "cutoff": "2026-12-05T09:00:10Z",
+    "logs": [
+      {
+        "timestamp": "2026-12-05T09:00:00Z",
+        "level": "WARN",
+        "service_id": "checkout",
+        "message": "no idle connections"
+      },
+      {
+        "timestamp": "2026-12-05T09:00:00Z",
+        "level": "WARN",
+        "service_id": "worker",
+        "message": "container OOMKilled",
+        "event_id": "old",
+        "event_time": "2026-12-05T08:40:00Z"
+      },
+      {
+        "timestamp": "2026-12-05T09:00:00Z",
+        "level": "WARN",
+        "service_id": "worker",
+        "message": "container OOMKilled on retry",
+        "event_id": "old",
+        "event_time": "2026-12-05T08:40:00Z"
+      }
+    ]
+  },
+  {
+    "id": "future-source",
+    "split": "test",
+    "cutoff": "2026-12-05T09:00:10Z",
+    "logs": [
+      {
+        "timestamp": "2026-12-05T09:00:00Z",
+        "level": "WARN",
+        "service_id": "checkout",
+        "message": "pool acquire timed out",
+        "event_time": "2026-12-05T09:00:20Z"
+      }
+    ]
+  },
+  {
+    "id": "parallel-faults",
+    "split": "test",
+    "cutoff": "2026-12-05T09:00:10Z",
+    "logs": [
+      {
+        "timestamp": "2026-12-05T09:00:00Z",
+        "level": "WARN",
+        "service_id": "worker",
+        "message": "allocation failed"
+      },
+      {
+        "timestamp": "2026-12-05T09:00:00Z",
+        "level": "WARN",
+        "service_id": "cache",
+        "message": "cache miss burst"
+      }
+    ]
+  },
+  {
+    "id": "opaque-pool",
+    "split": "test",
+    "cutoff": "2026-12-05T09:00:10Z",
+    "logs": [
+      {
+        "timestamp": "2026-12-05T09:00:00Z",
+        "level": "WARN",
+        "service_id": "checkout",
+        "message": "capacity unavailable"
+      }
+    ]
+  },
+  {
+    "id": "healthy-control",
+    "split": "test",
+    "cutoff": "2026-12-05T09:00:10Z",
+    "logs": [
+      {
+        "timestamp": "2026-12-05T09:00:00Z",
+        "level": "INFO",
+        "service_id": "checkout",
+        "message": "served 200 in 61 ms"
+      },
+      {
+        "timestamp": "2026-12-05T09:00:00Z",
+        "level": "WARN",
+        "service_id": "provider",
+        "message": "probe passed"
+      }
+    ]
+  },
+  {
+    "id": "explicit-recovery",
+    "split": "test",
+    "cutoff": "2026-12-05T09:00:10Z",
+    "logs": [
+      {
+        "timestamp": "2026-12-05T09:00:00Z",
+        "level": "WARN",
+        "service_id": "checkout",
+        "message": "pool acquire timed out",
+        "instance_id": "a"
+      },
+      {
+        "timestamp": "2026-12-05T09:00:00Z",
+        "level": "WARN",
+        "service_id": "checkout",
+        "message": "pool recovered",
+        "instance_id": "a",
+        "healthy_mechanism": "connection pool exhaustion"
+      }
+    ]
+  }
+]

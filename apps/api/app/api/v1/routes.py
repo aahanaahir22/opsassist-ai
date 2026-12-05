@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 import json
+from datetime import UTC, datetime
 from pydantic import AwareDatetime
 from pathlib import Path
 from typing import Annotated, Any
@@ -8,7 +9,8 @@ from uuid import UUID
 
 import httpx
 from fastapi import APIRouter, Depends, Header, WebSocket, WebSocketDisconnect
-from sqlalchemy import select, text
+from sqlalchemy import select, text, update
+from starlette.concurrency import run_in_threadpool
 from sqlalchemy.orm import Session
 
 from app.core.config import Settings, get_settings
@@ -25,7 +27,6 @@ from app.db.models import (
     AuditEvent,
     Incident,
     Postmortem,
-    Runbook,
     Service,
     TelemetryEvent,
 )
@@ -41,7 +42,6 @@ from app.schemas.models import (
     IncidentDetail,
     IncidentSummary,
     InvestigateResponse,
-    KnowledgeDocumentIn,
     KnowledgeSearchRequest,
     PostmortemDocument,
     PostmortemPatch,
@@ -73,6 +73,8 @@ def health() -> dict[str, str]:
 @router.get("/ready", tags=["system"])
 def ready(session: Annotated[Session, Depends(get_session)]) -> dict[str, str]:
     session.execute(text("SELECT 1"))
+    if not (Path(get_settings().data_dir) / "evaluation" / "review-release.json").is_file():
+        raise OpsAssistError("EVALUATION_UNAVAILABLE", "The reviewed evaluation artifact is missing.", 503)
     return {"status": "ready", "database": "connected"}
 
 
@@ -88,8 +90,8 @@ def _ingest_telemetry(event_type: EventType, body: TelemetryEventIn, session: Se
         tenant_id=principal.tenant_id,
         service_id=scoped_service_id,
         trace_id=body.trace_id,
-        timestamp=body.timestamp,
-        payload={**body.payload, "source_service_id": body.service_id},
+        timestamp=body.timestamp.astimezone(UTC),
+        payload={**body.payload, "source_service_id": body.service_id, "received_at": datetime.now(UTC).isoformat()},
     )
     session.add(event)
     session.commit()
@@ -162,7 +164,7 @@ def incident_timeline(incident_id: str, service: Annotated[WorkflowService, Depe
 
 @router.post("/incidents/{incident_id}/simulate-action", response_model=SimulationResult, tags=["actions"], dependencies=[Depends(require_permissions("actions:simulate"))])
 async def simulate_action(incident_id: str, body: ActionRequest, service: Annotated[WorkflowService, Depends(workflow)]) -> SimulationResult:
-    result = service.simulate_action(incident_id, body)
+    result = await run_in_threadpool(service.simulate_action, incident_id, body)
     await events.publish("simulation.completed", incident_id, result.model_dump(mode="json"))
     return result
 
@@ -171,7 +173,7 @@ async def simulate_action(incident_id: str, body: ActionRequest, service: Annota
 async def approve_action(incident_id: str, body: ApprovalRequest, service: Annotated[WorkflowService, Depends(workflow)], principal: Annotated[Principal, Depends(current_principal)]) -> ApprovalRecord:
     actor_role = "incident_commander" if "incident_commander" in principal.roles else next(iter(principal.roles), "operator")
     record = service.policy.approve(body.simulation_id, principal.subject, actor_role, body.acknowledgement)
-    service.approve(incident_id, record)
+    await run_in_threadpool(service.approve, incident_id, record)
     await events.publish("approval.recorded", incident_id, record.model_dump(mode="json"))
     return record
 
@@ -183,15 +185,17 @@ async def execute_action(
     service: Annotated[WorkflowService, Depends(workflow)],
     idempotency_header: Annotated[str | None, Header(alias="Idempotency-Key")] = None,
 ) -> ExecutionResult:
-    result = service.execute(incident_id, body.simulation_id, body.approval_id, idempotency_header or body.idempotency_key)
-    await events.publish("execution.completed", incident_id, result.model_dump(mode="json"))
+    result = await run_in_threadpool(service.execute, incident_id, body.simulation_id, body.approval_id, idempotency_header or body.idempotency_key)
+    if service.transition_event:
+        await events.publish(service.transition_event, incident_id, result.model_dump(mode="json"))
     return result
 
 
 @router.post("/incidents/{incident_id}/verify", response_model=VerificationResult, tags=["actions"], dependencies=[Depends(require_permissions("actions:verify"))])
 async def verify_action(incident_id: str, execution_id: str, service: Annotated[WorkflowService, Depends(workflow)]) -> VerificationResult:
-    result = service.verify(incident_id, execution_id)
-    await events.publish("incident.recovered" if result.state == "VERIFIED" else "verification.failed", incident_id, result.model_dump(mode="json"))
+    result = await run_in_threadpool(service.verify, incident_id, execution_id)
+    if service.transition_event:
+        await events.publish(service.transition_event, incident_id, result.model_dump(mode="json"))
     return result
 
 
@@ -203,17 +207,8 @@ def retrieval(settings: Settings, tenant_id: str) -> RetrievalService:
 
 
 @router.post("/knowledge/documents", tags=["knowledge"], dependencies=[Depends(require_permissions("knowledge:write"))])
-def add_document(
-    body: KnowledgeDocumentIn,
-    settings: Annotated[Settings, Depends(get_settings)],
-    session: Annotated[Session, Depends(get_session)],
-    principal: Annotated[Principal, Depends(current_principal)],
-) -> dict[str, Any]:
-    session.merge(Runbook(id=f"{principal.tenant_id}:{body.document_id}", tenant_id=principal.tenant_id, version=body.version, title=body.title, content=body.content, trust_level=body.trust_level))
-    session.commit()
-    service = retrieval(settings, principal.tenant_id)
-    count = service.build([body], persist=False)
-    return {"accepted": True, "chunks": count, "note": "Use build_index.py to persist a complete versioned index."}
+def add_document() -> None:
+    raise OpsAssistError("RUNBOOK_CATALOG_READ_ONLY", "This deployment serves the shared versioned runbook catalog.", 405)
 
 
 @router.post("/knowledge/search", response_model=list[RetrievedChunk], tags=["knowledge"], dependencies=[Depends(require_permissions("knowledge:read"))])
@@ -240,9 +235,9 @@ def list_documents(settings: Annotated[Settings, Depends(get_settings)]) -> list
 
 @router.get("/evaluations", response_model=EvaluationReport, tags=["evaluation"], dependencies=[Depends(require_permissions("evaluations:read"))])
 def get_evaluations(settings: Annotated[Settings, Depends(get_settings)]) -> EvaluationReport:
-    path = Path(settings.data_dir) / "evaluation" / "latest.json"
+    path = Path(settings.data_dir) / "evaluation" / "review-release.json"
     if not path.exists():
-        raise NotFoundError("Evaluation artifact", "latest.json")
+        raise NotFoundError("Evaluation artifact", "review-release.json")
     return EvaluationReport.model_validate_json(path.read_text())
 
 
@@ -257,6 +252,11 @@ def get_postmortem(incident_id: str, service: Annotated[WorkflowService, Depends
     return service.postmortem(incident_id)
 
 
+@router.post("/incidents/{incident_id}/postmortem", response_model=PostmortemDocument, tags=["postmortem"], dependencies=[Depends(require_permissions("postmortems:write"))])
+def generate_postmortem(incident_id: str, service: Annotated[WorkflowService, Depends(workflow)]) -> PostmortemDocument:
+    return service.postmortem(incident_id, generate=True)
+
+
 @router.patch("/incidents/{incident_id}/postmortem", response_model=PostmortemDocument, tags=["postmortem"], dependencies=[Depends(require_permissions("postmortems:write"))])
 def patch_postmortem(
     incident_id: str,
@@ -266,14 +266,14 @@ def patch_postmortem(
     principal: Annotated[Principal, Depends(current_principal)],
 ) -> PostmortemDocument:
     current = service.postmortem(incident_id)
-    updated = current.model_copy(update={key: value for key, value in body.model_dump().items() if value is not None})
-    service.detail(incident_id)
-    row = session.scalar(select(Postmortem).where(Postmortem.incident_id == incident_id))
-    if not row:
-        raise NotFoundError("Postmortem", incident_id)
-    row.content = updated.model_dump(mode="json")
-    row.version += 1
-    session.add(AuditEvent(tenant_id=principal.tenant_id, incident_id=incident_id, event_type="postmortem.updated", actor=principal.subject, detail={"version": row.version}))
+    updates = body.model_dump(exclude={"version"}, exclude_none=True)
+    updated = current.model_copy(update={**updates, "version": body.version + 1, "updated_at": datetime.now(UTC)})
+    changed = session.execute(update(Postmortem).where(
+        Postmortem.incident_id == incident_id, Postmortem.version == body.version
+    ).values(content=updated.model_dump(mode="json"), version=updated.version).returning(Postmortem.id)).scalar_one_or_none()
+    if not changed:
+        raise OpsAssistError("POSTMORTEM_VERSION_CONFLICT", "Reload the latest postmortem before editing.", 409)
+    session.add(AuditEvent(tenant_id=principal.tenant_id, incident_id=incident_id, event_type="postmortem.updated", actor=principal.subject, detail={"version": updated.version}))
     session.commit()
     return updated
 
@@ -296,6 +296,9 @@ async def websocket_events(socket: WebSocket, incident_id: str) -> None:
         principal = verify_websocket_token(encoded, settings)
     except OpsAssistError:
         await socket.close(code=4401)
+        return
+    if "incidents:read" not in principal.permissions:
+        await socket.close(code=4403)
         return
     with SessionLocal() as session:
         incident = session.scalar(select(Incident).where(Incident.id == incident_id, Incident.tenant_id == principal.tenant_id))

@@ -25,6 +25,11 @@ def test_observation_windows_and_abstention_reasons():
     def row(message, service="checkout"):
         return {"message": message, "service_id": service, "timestamp": cutoff}
 
-    assert diagnose("i", [row("QueuePool limit"), row("status=200")], cutoff)["decision"] == "nonpositive"
+    failure = dict(row("QueuePool limit"), instance_id="checkout-a")
+    generic = dict(row("status=200"), instance_id="checkout-a")
+    recovery = dict(generic, healthy_mechanism="connection pool exhaustion")
+    assert diagnose("i", [failure, generic], cutoff)["decision"] == "ranked"
+    assert diagnose("i", [failure, dict(recovery, instance_id="checkout-b")], cutoff)["decision"] == "ranked"
+    assert diagnose("i", [failure, recovery], cutoff)["decision"] == "nonpositive"
     assert diagnose("i", [row("QueuePool limit"), row("OOMKilled","worker")], cutoff)["decision"] == "tie"
     assert diagnose("i", [row("QueuePool limit"), row("status=200","provider")], cutoff)["decision"] == "ranked"

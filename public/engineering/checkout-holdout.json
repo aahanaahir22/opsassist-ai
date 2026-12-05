@@ -1,0 +1,118 @@
+{
+  "split": "test",
+  "n": 8,
+  "answerable": 4,
+  "answered": 2,
+  "top1_hits": 2,
+  "top3_hits": 2,
+  "correct_among_answered": 2,
+  "cases": [
+    {
+      "id": "paraphrased-certificate",
+      "expected": [
+        "edge",
+        "expired certificate"
+      ],
+      "prediction": null,
+      "correct_decision": false,
+      "top3_hit": false,
+      "answered": false,
+      "baseline_service": "edge",
+      "baseline_service_hit": true,
+      "top_service_hit": false
+    },
+    {
+      "id": "partial-throttling",
+      "expected": [
+        "provider",
+        "provider throttling"
+      ],
+      "prediction": [
+        "provider",
+        "provider throttling"
+      ],
+      "correct_decision": true,
+      "top3_hit": true,
+      "answered": true,
+      "baseline_service": "provider",
+      "baseline_service_hit": true,
+      "top_service_hit": true
+    },
+    {
+      "id": "historical-retry",
+      "expected": [
+        "checkout",
+        "connection pool exhaustion"
+      ],
+      "prediction": [
+        "checkout",
+        "connection pool exhaustion"
+      ],
+      "correct_decision": true,
+      "top3_hit": true,
+      "answered": true,
+      "baseline_service": "checkout",
+      "baseline_service_hit": true,
+      "top_service_hit": true
+    },
+    {
+      "id": "future-source",
+      "expected": null,
+      "prediction": null,
+      "correct_decision": true,
+      "top3_hit": false,
+      "answered": false,
+      "baseline_service": "checkout",
+      "baseline_service_hit": false,
+      "top_service_hit": false
+    },
+    {
+      "id": "parallel-faults",
+      "expected": null,
+      "prediction": null,
+      "correct_decision": true,
+      "top3_hit": false,
+      "answered": false,
+      "baseline_service": "worker",
+      "baseline_service_hit": false,
+      "top_service_hit": false
+    },
+    {
+      "id": "opaque-pool",
+      "expected": [
+        "checkout",
+        "connection pool exhaustion"
+      ],
+      "prediction": null,
+      "correct_decision": false,
+      "top3_hit": false,
+      "answered": false,
+      "baseline_service": "checkout",
+      "baseline_service_hit": true,
+      "top_service_hit": false
+    },
+    {
+      "id": "healthy-control",
+      "expected": null,
+      "prediction": null,
+      "correct_decision": true,
+      "top3_hit": false,
+      "answered": false,
+      "baseline_service": "provider",
+      "baseline_service_hit": false,
+      "top_service_hit": false
+    },
+    {
+      "id": "explicit-recovery",
+      "expected": null,
+      "prediction": null,
+      "correct_decision": true,
+      "top3_hit": false,
+      "answered": false,
+      "baseline_service": "checkout",
+      "baseline_service_hit": false,
+      "top_service_hit": false
+    }
+  ],
+  "engine_sha256": "6262b275768235e8833a7296fccc2122d037ef8d54e14bcd755648f62efb769a"
+}

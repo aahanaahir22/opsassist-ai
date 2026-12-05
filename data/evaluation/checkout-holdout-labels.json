@@ -1,0 +1,22 @@
+{
+  "paraphrased-certificate": [
+    "edge",
+    "expired certificate"
+  ],
+  "partial-throttling": [
+    "provider",
+    "provider throttling"
+  ],
+  "historical-retry": [
+    "checkout",
+    "connection pool exhaustion"
+  ],
+  "future-source": null,
+  "parallel-faults": null,
+  "opaque-pool": [
+    "checkout",
+    "connection pool exhaustion"
+  ],
+  "healthy-control": null,
+  "explicit-recovery": null
+}

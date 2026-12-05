@@ -41,23 +41,25 @@ export type Simulation = {
   expected_downtime_seconds: number;
   rollback_feasibility: "low" | "medium" | "high";
   estimate_label: string;
+  action: { action_type: string; target_service: string; parameters: Record<string, unknown> };
+  investigation_revision: string;
+  assumptions: string[];
+  preconditions: string[];
+  verification_thresholds: Record<string, number>;
 };
 
 export type Approval = { id: string; signature: string };
 export type Execution = { id: string; state: string; detail: string };
-export type Verification = { state: string; windows_observed: number; windows_required: number };
+export type Verification = { state: string; windows_observed: number; windows_required: number; conditions: Record<string, boolean>; observed_windows: Array<Record<string, number>> };
 export type RetrievedChunk = { chunk_id: string; document_id: string; document_version: string; section: string; content: string; retrieval_score: number; trust_level: string; metadata: Record<string, unknown> };
 export type EvaluationReport = { dataset_version: string; seed: number; generated_at: string; aggregate: Record<string, number>; per_scenario: Array<Record<string, unknown>> };
 export type Postmortem = { incident_id: string; summary: string; impact: string; root_cause: string; resolution: string; citations: string[]; updated_at: string };
 
 type ErrorEnvelope = { error?: { code?: string; message?: string; request_id?: string } };
 
-const DEFAULT_API_BASE_URL = "https://opsassist-api-production.up.railway.app/api/v1";
-const DEFAULT_WS_URL = "wss://opsassist-api-production.up.railway.app/api/v1/events";
-
 export class OpsAssistApi {
-  readonly baseUrl = (process.env.NEXT_PUBLIC_API_BASE_URL || DEFAULT_API_BASE_URL).replace(/\/$/, "");
-  readonly wsUrl = (process.env.NEXT_PUBLIC_WS_URL || DEFAULT_WS_URL).replace(/\/$/, "");
+  readonly baseUrl = (process.env.NEXT_PUBLIC_API_BASE_URL || "").replace(/\/$/, "");
+  readonly wsUrl = (process.env.NEXT_PUBLIC_WS_URL || "").replace(/\/$/, "");
   readonly enabled = Boolean(this.baseUrl);
   constructor(private readonly tokenProvider: () => Promise<string | null> = async () => null) {}
 
@@ -102,13 +104,13 @@ export class OpsAssistApi {
     return result.incident;
   }
 
-  simulate(incidentId: string) {
+  simulate(incidentId: string, capacity?: number) {
     return this.request<Simulation>(`/incidents/${incidentId}/simulate-action`, {
       method: "POST",
       body: JSON.stringify({
-        action_type: "rollback_deployment",
+        action_type: capacity === undefined ? "rollback_deployment" : "increase_connection_pool",
         target_service: "checkout",
-        parameters: { target_version: "v2.18.0", strategy: "rolling", min_healthy: 2 },
+        parameters: capacity === undefined ? { target_version: "v2.18.0" } : { capacity },
         seed: 847,
       }),
     });

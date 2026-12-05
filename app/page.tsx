@@ -1,4 +1,5 @@
 "use client";
+import { investigationHref } from "@/lib/runtime-profile";
 
 import Link from "next/link";
 import { checkoutFrames as timeline, checkoutSnapshot, CHECKOUT_SLO_MS } from "@/lib/checkout-snapshot";
@@ -7,10 +8,9 @@ import diagnosticReview from "@/docs/release/evidence/diagnosis-test.json";
 import streamReport from "@/data/evaluation/review/streams-test.json";
 import retrievalReport from "@/data/evaluation/review/retrieval.json";
 import { IncidentReplay } from "@/components/incident-replay";
-import { Canvas, events, useFrame } from "@react-three/fiber";
-import { Html, Line, OrbitControls, Stars } from "@react-three/drei";
 import { AnimatePresence, motion } from "framer-motion";
-import * as THREE from "three";
+import { Universe } from "@/components/topology";
+import { services, statusFor } from "@/lib/checkout-topology";
 import {
   Activity,
   AlertTriangle,
@@ -53,7 +53,7 @@ import {
   WandSparkles,
   Zap,
 } from "lucide-react";
-import { useEffect, useMemo, useRef, useState, type ReactNode } from "react";
+import { useEffect, useMemo, useState, type ReactNode } from "react";
 import { toast } from "sonner";
 import { useOpsAssistAuth } from "@/app/auth-provider";
 
@@ -94,81 +94,6 @@ import {
   XAxis,
   YAxis,
 } from "recharts";
-
-type ServiceStatus = "healthy" | "degraded" | "critical";
-type ServiceNode = {
-  id: string;
-  name: string;
-  short: string;
-  position: [number, number, number];
-};
-
-const services: ServiceNode[] = [
-  { id: "gateway", name: "API Gateway", short: "GW", position: [-4.5, 1.2, 0] },
-  {
-    id: "auth",
-    name: "Authentication",
-    short: "AU",
-    position: [-2.4, 2.5, -0.5],
-  },
-  {
-    id: "checkout",
-    name: "Checkout Service",
-    short: "CO",
-    position: [-1.6, 0, 0.5],
-  },
-  {
-    id: "payment",
-    name: "Payment Service",
-    short: "PY",
-    position: [1.1, 1.5, 0],
-  },
-  {
-    id: "inventory",
-    name: "Inventory Service",
-    short: "IN",
-    position: [1.1, -1.4, -0.5],
-  },
-  {
-    id: "postgres",
-    name: "PostgreSQL",
-    short: "DB",
-    position: [4.2, 1.5, 0.2],
-  },
-  { id: "redis", name: "Redis", short: "RD", position: [3.8, -1.4, 0] },
-  {
-    id: "queue",
-    name: "Message Queue",
-    short: "MQ",
-    position: [-1.3, -2.5, -0.7],
-  },
-  {
-    id: "notify",
-    name: "Notification",
-    short: "NT",
-    position: [-4, -1.7, -0.2],
-  },
-  {
-    id: "provider",
-    name: "Payment Provider",
-    short: "EX",
-    position: [4.7, 0, -1],
-  },
-];
-
-const edges = [
-  ["gateway", "auth"],
-  ["gateway", "checkout"],
-  ["checkout", "payment"],
-  ["checkout", "inventory"],
-  ["checkout", "postgres"],
-  ["checkout", "redis"],
-  ["payment", "postgres"],
-  ["payment", "provider"],
-  ["inventory", "postgres"],
-  ["checkout", "queue"],
-  ["queue", "notify"],
-];
 
 const evidenceItems = [
   {
@@ -367,185 +292,6 @@ const architecture = [
   },
 ];
 
-function statusFor(
-  id: string,
-  phase: number,
-  simulated = false,
-): ServiceStatus {
-  if (simulated || phase === 0 || phase >= 6) return "healthy";
-  if (id === "checkout") return checkoutSnapshot(phase, []).health;
-  if (id === "postgres")
-    return phase >= 2 ? "critical" : "degraded";
-  if (id === "payment" || id === "queue")
-    return phase >= 2 ? "degraded" : "healthy";
-  return "healthy";
-}
-
-function ServiceOrb({
-  service,
-  status,
-  selected,
-  compact,
-  onSelect,
-}: {
-  service: ServiceNode;
-  status: ServiceStatus;
-  selected: boolean;
-  compact: boolean;
-  onSelect: (id: string) => void;
-}) {
-  const ref = useRef<THREE.Mesh>(null);
-  const color =
-    status === "healthy"
-      ? "#D8FF4F"
-      : status === "degraded"
-        ? "#FF9B4A"
-        : "#FF3D72";
-
-  useFrame(({ clock }) => {
-    if (!ref.current) return;
-    const pulse =
-      status === "critical"
-        ? Math.sin(clock.elapsedTime * 5) * 0.08
-        : Math.sin(clock.elapsedTime * 1.8) * 0.025;
-    ref.current.scale.setScalar((selected ? 1.25 : 1) + pulse);
-    ref.current.rotation.y += 0.004;
-  });
-
-  return (
-    <group position={service.position}>
-      <mesh
-        ref={ref}
-        onClick={(event) => {
-          event.stopPropagation();
-          onSelect(service.id);
-        }}
-      >
-        <icosahedronGeometry args={[compact ? 0.32 : 0.43, 2]} />
-        <meshStandardMaterial
-          color="#34145F"
-          emissive={color}
-          emissiveIntensity={status === "critical" ? 2.4 : 1.4}
-          roughness={0.18}
-          metalness={0.82}
-        />
-      </mesh>
-      <mesh scale={selected ? 1.55 : 1.15}>
-        <sphereGeometry args={[compact ? 0.34 : 0.46, 24, 24]} />
-        <meshBasicMaterial
-          color={color}
-          transparent
-          opacity={selected ? 0.12 : 0.05}
-          side={THREE.BackSide}
-        />
-      </mesh>
-      {!compact && (
-        <Html
-          center
-          position={[0, -0.72, 0]}
-          distanceFactor={10}
-          style={{ pointerEvents: "none" }}
-        >
-          <span className={`node-label ${selected ? "selected" : ""}`}>
-            {service.name}
-          </span>
-        </Html>
-      )}
-    </group>
-  );
-}
-
-function Universe({
-  phase,
-  compact = false,
-  simulated = false,
-  selected,
-  onSelect,
-}: {
-  phase: number;
-  compact?: boolean;
-  simulated?: boolean;
-  selected: string;
-  onSelect: (id: string) => void;
-}) {
-  const lookup = useMemo(
-    () => Object.fromEntries(services.map((service) => [service.id, service])),
-    [],
-  );
-  return (
-    <Canvas
-      camera={{
-        position: [0, 0.2, compact ? 11.5 : 10],
-        fov: compact ? 50 : 48,
-      }}
-      dpr={[1, 1.6]}
-      events={(state) => {
-        const manager = events(state);
-        const connect = manager.connect;
-        // A tab can unmount before the asynchronous canvas setup completes.
-        manager.connect = (target) => {
-          if (target) connect?.(target);
-        };
-        return manager;
-      }}
-    >
-      <color attach="background" args={["#25103F"]} />
-      <fog attach="fog" args={["#25103F", 9, 17]} />
-      <ambientLight intensity={0.75} />
-      <pointLight position={[0, 2, 6]} intensity={26} color="#FF4F91" />
-      <pointLight position={[4, -2, 3]} intensity={20} color="#A071FF" />
-      <Stars
-        radius={40}
-        depth={18}
-        count={compact ? 300 : 850}
-        factor={2}
-        fade
-        speed={0.3}
-      />
-      {edges.map(([from, to]) => {
-        const a = lookup[from];
-        const b = lookup[to];
-        const affected = [from, to].some(
-          (id) => statusFor(id, phase, simulated) !== "healthy",
-        );
-        return (
-          <Line
-            key={`${from}-${to}`}
-            points={[a.position, b.position]}
-            color={affected ? "#FF467A" : "#B98CFF"}
-            transparent
-            opacity={affected ? 0.8 : 0.4}
-            lineWidth={affected ? 1.8 : 0.9}
-            dashed
-            dashScale={affected ? 2.4 : 1.2}
-            dashSize={0.18}
-            gapSize={0.12}
-          />
-        );
-      })}
-      {services.map((service) => (
-        <ServiceOrb
-          key={service.id}
-          service={service}
-          status={statusFor(service.id, phase, simulated)}
-          selected={selected === service.id}
-          compact={compact}
-          onSelect={onSelect}
-        />
-      ))}
-      <OrbitControls
-        makeDefault
-        enableDamping
-        dampingFactor={0.06}
-        minDistance={compact ? 8 : 6}
-        maxDistance={compact ? 14 : 15}
-        autoRotate={compact}
-        autoRotateSpeed={0.25}
-      />
-    </Canvas>
-  );
-}
-
 function MetricChart({
   dataKey,
   color,
@@ -558,7 +304,7 @@ function MetricChart({
   unit: string;
 }) {
   return (
-    <ResponsiveContainer width="100%" height="100%">
+    <ResponsiveContainer width="100%" height="100%" minWidth={1} minHeight={40} initialDimension={{ width: 240, height: 64 }}>
       <AreaChart
         data={metrics}
         margin={{ top: 8, right: 5, left: -26, bottom: 0 }}
@@ -909,7 +655,7 @@ function OpsAssistApp() {
                   Open recorded workspace <ArrowRight />
                 </Button>
               </div>
-              <Link className="sandbox-link" href="/sandbox">Investigate a fresh incident</Link>
+              <Link className="sandbox-link" href={investigationHref}>Run a fresh investigation</Link>
               <div className="entry-preferences">
                 <label>
                   <Switch checked={sound} onCheckedChange={setSound} />
@@ -953,7 +699,7 @@ function OpsAssistApp() {
           <b>Synthetic / Offline Mode</b>
         </div>
         <div className="topbar-actions">
-          <Link className="text-action" href="/sandbox">Live investigation</Link>
+          <Link className="text-action" href={investigationHref}>Run a fresh investigation</Link>
           {auth.configured && (
             <Button
               variant="outline"

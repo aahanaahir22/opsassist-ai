@@ -19,14 +19,13 @@ def fresh_observations(seed, start=None):
         metrics.append({"timestamp":timestamp,"checkout.p95_latency_ms":latency})
     logs.append(dict(id="provider-probe",timestamp=metrics[-1]["timestamp"],service_id="provider",message="status=200 health check passed",level="INFO"))
     return {"logs":logs,"metrics":metrics,"traces":[],"deployments":[],"manifest":{"title":"Synthetic checkout burst"},
-            "topology":{"nodes":["checkout","provider"],"edges":[["checkout","provider"]]}}
+            "checkout_capacity": capacity, "topology":{"nodes":["checkout","provider"],"edges":[["checkout","provider"]]}}
 
 
-def sample_after_action(seed, restored):
+def sample_after_action(seed, capacity):
     """Three subsequent synthetic request batches against the simulated worker capacity."""
     # The seeded generator makes synthetic traffic reproducible.
     rng = random.Random(seed)  # nosec B311
-    capacity = 28 if restored else 8
     rows = []
     for tick in range(1, 4):
         demand = rng.randint(13, 18)

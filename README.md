@@ -21,7 +21,7 @@ On ten held-out synthetic incidents, the release evaluator answered five correct
 - TF-IDF features plus DBSCAN, temporal/trace/service/dependency evidence and secret redaction for correlation.
 - Versioned chunks with exact citations, metadata/trust filters and injection detection. A dedicated Sentence Transformer + FAISS service atomically promotes persistent index versions; transparent TF-IDF remains the local no-download fallback.
 - Eleven independently invoked, schema-constrained OpenAI agents coordinated by an async state machine, with evidence-ID validation and typed partial fallback. Offline mode remains deterministic and reproducible.
-- Auth0 Universal Login and Organizations, RS256/JWKS token verification, endpoint permissions and database-enforced tenant filters. The public portfolio profile stays explicitly unauthenticated; the production profile fails closed when Auth0 is incomplete.
+- Auth0 Universal Login and Organizations, RS256/JWKS token verification, endpoint permissions and tenant-scoped database queries. The public portfolio profile stays explicitly unauthenticated; the production profile fails closed when Auth0 is incomplete.
 - Configurable weighted root-cause ranking with contradiction penalties.
 - Deterministic graph-based estimates for rollback, restart, scaling, pool-size and integration-disable actions.
 - Backend policy enforcement, signed approvals, role checks, idempotent execution, immutable-style audit events and verification gates.
@@ -105,6 +105,7 @@ In a second terminal:
 
 ```bash
 npm ci
+NEXT_PUBLIC_OPSASSIST_PROFILE=durable \
 NEXT_PUBLIC_API_BASE_URL=http://localhost:8000/api/v1 \
 NEXT_PUBLIC_WS_URL=ws://localhost:8000/api/v1/events npm run dev
 ```
@@ -115,7 +116,7 @@ NEXT_PUBLIC_WS_URL=ws://localhost:8000/api/v1/events npm run dev
 python scripts/build_index.py
 python scripts/evaluate_retrieval.py
 python scripts/seed_demo.py
-python scripts/evaluate_all.py
+python scripts/evaluate_diagnosis.py test --checkout-holdout
 pytest apps/api/tests -q
 npm run lint
 npx tsc --noEmit
@@ -253,3 +254,9 @@ The public sandbox can display three captured drill reports alongside the record
 The file adapter accepts optional `event_id` and `event_time` fields. `timestamp` is arrival time. The ranker deduplicates IDs within a service and marks source events older than five minutes at the selected cutoff as excluded. Source timestamps later than arrival time are discarded as inconsistent. Without source metadata, explicit previous-pod and previous-container OOM messages stay visible as context with zero points. A generic historical message without trustworthy metadata can still be mistaken for a current event.
 
 Run `python scripts/benchmark_service_drills.py --logs-dir fresh-capture > paired-results.json` to exercise both implementations on the same newly emitted logs. The frozen baseline is copied from `f03c05b`. Each JSON result includes both predictions. The [paired report](https://opsassist-ai-fawn.vercel.app/engineering/freshness-drills.json) is separate from the original archived report.
+
+## Review release
+
+The public Vercel sandbox runs a disposable synthetic workload, and GitHub Pages links to it from a static replay. Protected profiles use `NEXT_PUBLIC_OPSASSIST_PROFILE=durable` with an explicit API URL. The default frontend profile is disposable. The public sandbox runs no model calls.
+
+The API and engineering page share the [reviewed benchmark snapshot](data/evaluation/review-release.json). See [candidate verification and rollback](docs/release/REVIEW_UPGRADE.md) for the new PostgreSQL checks, local commands and release gates. The [90-second walkthrough](docs/release/REVIEW_WALKTHROUGH.md) describes what to show with the corresponding evidence.

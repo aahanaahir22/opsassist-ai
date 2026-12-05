@@ -20,8 +20,8 @@ def evaluate():
         ("Duplicate delivery", [pool, pool, symptom], "Identical observations count once."),
         ("Missing source log", [symptom], "The downstream timeout alone gives no specific mechanism."),
         ("Clock skew across cutoff", [dict(pool, timestamp="2026-10-01T10:00:11Z"), symptom], "The source event falls outside the observation window."),
-        ("Conflicting history", [pool, stale, symptom], "Two mechanisms have equal support."),
-        ("Retried historical message", [pool, stale, event("worker", stale["message"], 2), symptom], "A new timestamp makes the retried historical message count twice."),
+        ("Conflicting history", [pool, stale, symptom], "The explicitly historical OOM is visible but excluded from scoring."),
+        ("Retried historical message", [pool, stale, event("worker", stale["message"], 2), symptom], "Neither historical OOM observation contributes a vote."),
     ]
     result = []
     for name, logs, note in cases:

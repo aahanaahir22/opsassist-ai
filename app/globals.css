@@ -522,3 +522,13 @@ body {
 
 .sandbox-work {max-width:54rem;margin:2rem auto;padding:clamp(1.2rem,4vw,3rem);background:#faf7ff;color:#291638;border-radius:1rem;overflow-wrap:anywhere}
 .sandbox-work h1{font-size:clamp(2rem,5vw,3.4rem);line-height:1.15}.sandbox-work h2{font-size:1.5rem;margin:1.8rem 0 .6rem}.sandbox-work p,.sandbox-work li{margin:.75rem 0}.sandbox-work a{text-decoration:underline}.sandbox-work button,.sandbox-link{display:inline-block;padding:.7rem 1rem;border-radius:.5rem;background:#341c49;color:white;margin:.25rem}.sandbox-work button:disabled{opacity:.55}.sandbox-work li:target{outline:2px solid #70528e}
+
+.topology-view{position:relative;height:100%;overflow:auto}
+.topology-animation{height:100%;min-height:190px}
+.topology-services{position:absolute;top:46px;left:20px;max-width:calc(100% - 40px)}
+.topology-services ul{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:6px;margin:8px 0;list-style:none;padding:0}
+.topology-services button{padding:5px 9px;border:1px solid #66528a;border-radius:5px;background:#25103f;color:#f3e7ff;text-align:left}
+.topology-services button[aria-pressed=true]{border-color:#d8ff4f}
+.topology-services button:focus-visible{outline:2px solid #d8ff4f;outline-offset:2px}
+.topology-view:has(.topology-animation) .topology-services ul{grid-template-columns:1fr;max-height:125px;overflow:auto}
+@media(max-width:550px){.topology-services{top:68px;left:10px}.topology-services ul{grid-template-columns:repeat(2,minmax(0,1fr))}.topology-services button{font-size:11px}}

@@ -5,7 +5,7 @@ export default defineConfig({
   timeout: 45_000,
   retries: process.env.CI ? 2 : 0,
   reporter: process.env.CI ? [["html", { open: "never" }], ["github"]] : "list",
-  use: { baseURL: "http://127.0.0.1:5173", trace: "retain-on-failure", screenshot: "only-on-failure" },
+  use: { baseURL: "http://127.0.0.1:5173", launchOptions: { executablePath: process.env.PLAYWRIGHT_CHROMIUM_PATH }, trace: "retain-on-failure", screenshot: "only-on-failure" },
   webServer: [
     {
       command:
@@ -16,7 +16,7 @@ export default defineConfig({
     },
     {
       command:
-        "NEXT_PUBLIC_API_BASE_URL=http://127.0.0.1:8000/api/v1 NEXT_PUBLIC_WS_URL=ws://127.0.0.1:8000/api/v1/events npm exec -- next dev --hostname 127.0.0.1 --port 5173",
+        "NEXT_PUBLIC_OPSASSIST_PROFILE=durable NEXT_PUBLIC_API_BASE_URL=http://127.0.0.1:8000/api/v1 NEXT_PUBLIC_WS_URL=ws://127.0.0.1:8000/api/v1/events npm exec -- next dev --hostname 127.0.0.1 --port 5173",
       url: "http://127.0.0.1:5173",
       reuseExistingServer: !process.env.CI,
       timeout: 120_000,
