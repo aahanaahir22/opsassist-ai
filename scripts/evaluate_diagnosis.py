@@ -7,9 +7,9 @@ from _bootstrap import ROOT
 from app.services.diagnosis import diagnose
 
 
-def evaluate(split):
-    corpus = json.loads((ROOT / "data/evaluation/incident-challenge.json").read_text())
-    labels = json.loads((ROOT / "data/evaluation/incident-labels.json").read_text())
+def evaluate(split, corpus_name="incident-challenge", labels_name="incident-labels"):
+    corpus = json.loads((ROOT / "data/evaluation" / f"{corpus_name}.json").read_text())
+    labels = json.loads((ROOT / "data/evaluation" / f"{labels_name}.json").read_text())
     seen = set()
     rows = []
     for case in corpus:
@@ -40,4 +40,7 @@ def evaluate(split):
 if __name__ == "__main__":
     parser = argparse.ArgumentParser()
     parser.add_argument("split", choices=["development","validation","test"])
-    print(json.dumps(evaluate(parser.parse_args().split), indent=2))
+    parser.add_argument("--checkout-holdout", action="store_true")
+    options = parser.parse_args()
+    source = ("checkout-holdout", "checkout-holdout-labels") if options.checkout_holdout else ()
+    print(json.dumps(evaluate(options.split, *source), indent=2))

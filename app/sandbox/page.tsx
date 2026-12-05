@@ -1,29 +1,38 @@
 "use client";
 import Link from "next/link";
 import {Activity, ArrowUpRight, Play, Radio, ScanLine} from "lucide-react";
+import { investigationHref, runtimeProfile } from "@/lib/runtime-profile";
 import {Trace} from "./trace";
 import drills from "@/lib/service-drill-examples.json";
-import stats from "@/public/engineering/freshness-drills.json";
+import release from "@/data/evaluation/review-release.json";
 import recorded from "@/lib/checkout-sample-diagnosis.json";
 import {readSandboxReport, observationWindow, INVESTIGATION_TIMEOUT_MS, type SandboxReport} from "@/lib/sandbox-report";
 import "./workspace.css";
 import { useRef, useState } from "react";
-import { OpsAssistApi } from "@/lib/opsassist-api";
+import { OpsAssistApi, type Simulation, type Verification } from "@/lib/opsassist-api";
 import { useOpsAssistAuth } from "../auth-provider";
+
+const stats = release.benchmarks.paired_drills;
 
 export default function Sandbox() {
   const auth = useOpsAssistAuth();
   const api = new OpsAssistApi(auth.getAccessToken);
-  const durable = Boolean(process.env.NEXT_PUBLIC_API_BASE_URL);
+  const durable = runtimeProfile === "durable";
   const [liveReport, setReport] = useState<SandboxReport>();
   const [exampleId, setExampleId] = useState("");
   const example = drills.find(item => item.case.id === exampleId);
   const visibleDrill = liveReport ? undefined : example;
   const report: SandboxReport = liveReport ?? (visibleDrill?.report ?? recorded) as SandboxReport;
   const [selectedIndex, setSelectedIndex] = useState<number | null>(null);
-  const selected = selectedIndex ?? Math.max(0, (report.samples?.length ?? 1) - 1);
+  const decisive = liveReport && report.windows?.findIndex(window => window.decision === "ranked");
+  const selected = selectedIndex ?? (typeof decisive === "number" && decisive >= 0 ? decisive : Math.max(0, (report.samples?.length ?? 1) - 1));
   const inspection = observationWindow(report, selected);
   const newestLog = inspection.evidence.at(-1);
+  function citation(id: string) {
+    const row = inspection.evidence.find(item => item.id === id);
+    const label = row ? row.service + " · " + row.message.slice(0, 70) + " · " + utc(row.time) : id;
+    return <a key={id} href={"#log-"+id} title={id} onClick={() => document.getElementById("log-"+id)?.focus()}>{label}</a>;
+  }
   const utc = (time: string) => new Date(time).toISOString().slice(11, 19) + " UTC";
   const explanation = {
     no_matches: "Abstained because no log matched a diagnostic rule.",
@@ -36,12 +45,13 @@ export default function Sandbox() {
   const investigation = useRef<AbortController | null>(null);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState("");
-  const [simulation, setSimulation] = useState("");
+  const [simulation, setSimulation] = useState<Simulation>();
+  const [capacity, setCapacity] = useState("28");
   const [runbooks,setRunbooks] = useState<string[]>([]);
   const [audit,setAudit] = useState<string[]>([]);
   const [approval, setApproval] = useState("");
   const [execution, setExecution] = useState("");
-  const [verification, setVerification] = useState("");
+  const [verification, setVerification] = useState<Verification>();
   async function run(task: () => Promise<void>) {
     setBusy(true); setError("");
     try { await task(); } catch(e) { setError(e instanceof Error ? e.message : "Service unavailable"); }
@@ -57,7 +67,7 @@ export default function Sandbox() {
     setInvestigationError("");
     setError("");
     setExampleId("");
-    setRunbooks([]); setAudit([]); setReport(undefined); setSelectedIndex(null); setSimulation(""); setApproval(""); setExecution(""); setVerification("");
+    setRunbooks([]); setAudit([]); setReport(undefined); setSelectedIndex(null); setSimulation(undefined); setApproval(""); setExecution(""); setVerification(undefined);
     try {
       let payload: unknown;
       if (durable) {
@@ -98,9 +108,11 @@ export default function Sandbox() {
       <div className="desk-eyebrow"><Radio size={17}/> Investigation sandbox</div>
       <h1>Trace the<br/><em>incident.</em></h1>
       <p>Run a synthetic checkout workload. Follow the latency spike to the service logs and inspect the evidence behind each diagnosis.</p>
-      <button className="desk-run" disabled={busy || investigating} onClick={investigate}><Play size={16} fill="currentColor"/>{investigating ? "Running investigation…" : "Run investigation"}</button>
-      {investigating && <button className="desk-secondary" type="button" onClick={()=>investigation.current?.abort()}>Cancel live run</button>}
+      {runtimeProfile === "static" ? <Link className="desk-run" href={investigationHref}>Run a fresh investigation</Link> :
+        <button className="desk-run" disabled={busy || investigating || (durable && auth.configured && !auth.authenticated)} onClick={investigate}><Play size={16} fill="currentColor"/>{investigating ? "Running investigation…" : investigationError ? "Retry investigation" : "Run investigation"}</button>}
+      {investigating && <button className="desk-secondary" type="button" onClick={()=>{investigation.current?.abort();setInvestigationError("Stopped waiting. The server may still finish the run.")}}>Cancel live run</button>}
       {liveReport && <button className="desk-secondary" disabled={busy} onClick={()=>{setReport(undefined);setSelectedIndex(null)}}>Back to recorded sample</button>}
+      {durable && auth.configured && !auth.authenticated && <button type="button" onClick={() => void auth.login()}>Sign in for protected workflows</button>}
       <small role="status">{liveReport ? "Live Python API · synthetic workload"
         : investigating ? "Waiting for the Python API · recorded sample remains available"
         : visibleDrill ? "Captured HTTP drill · controlled conditions"
@@ -124,33 +136,47 @@ export default function Sandbox() {
     <section className="desk-results" id="investigation-results"><div className="desk-eyebrow"><ScanLine size={17}/>{liveReport ? "Live diagnosis" : visibleDrill ? "Captured drill diagnosis" : "Recorded diagnosis"}</div>
       <h2>{inspection.uncertain ? "Evidence is inconclusive" : "Ranked explanations"}</h2>
       <p className="desk-id">Incident {report.incident_id} · cutoff <time dateTime={inspection.cutoff}>{utc(inspection.cutoff)}</time></p>
-      <p className="desk-scoring">Each unique rule-matching log adds +1. Each eligible healthy signal from the same service subtracts 1. Historical logs marked below contribute zero. A winner must score above zero and lead outright. These rule weights have no probability interpretation.</p>
+      <p className="desk-scoring">Each unique rule-matching log adds +1. Matching recovery evidence for the same failure and instance subtracts 1. Historical logs marked below contribute zero. A winner must score above zero and lead outright. These rule weights have no probability interpretation.</p>
       {!report.windows && !visibleDrill && <p>The API provided a single diagnosis at the final cutoff. Scrubbing changes the chart only.</p>}
+      {liveReport && inspection.cutoff !== report.cutoff && <p><button onClick={() => setSelectedIndex((report.samples?.length ?? 1) - 1)}>Inspect latest observation</button></p>}
       <p className="desk-id">{inspection.evidence.length} logs at this cutoff · {newestLog ? "latest log "+utc(newestLog.time) : "no logs yet"}</p>
       {inspection.decision && <p>{explanation[inspection.decision]}</p>}
       {inspection.candidates.length > 0 && <ol>{inspection.candidates.map((candidate,index)=><li key={candidate.service+candidate.mechanism}>
       <strong>{index + 1}. {candidate.service} · {candidate.mechanism}</strong>
       <p>{candidate.support.length} × (+1) + {candidate.counter.length} × (−1) = {candidate.rank_points} {candidate.rank_points === 1 ? "point" : "points"}</p>
-      <p>Supporting logs {candidate.support.map(id=><a key={id} href={'#log-'+id}>{id.slice(0,8)} </a>)}</p>
-      <p>Counter-signals {candidate.counter.length ? candidate.counter.map(id=><a key={id} href={'#log-'+id}>{id.slice(0,8)} </a>) : "None observed for this service."}</p>
+      <p>Supporting logs {candidate.support.map(citation)}</p>
+      <p>Counter-signals {candidate.counter.length ? candidate.counter.map(citation) : "None observed for this service."}</p>
       </li>)}</ol>}
       {!liveReport && !visibleDrill && inspection.evidence.some(row=>row.service === "provider") && <aside className="desk-next"><b>Alternative examined: payment provider outage</b>
         The <a href={'#log-'+recorded.evidence.find(row=>row.service === "payment")?.id}>payment timeout</a> was downstream of checkout. A <a href={'#log-'+recorded.evidence.find(row=>row.service === "provider")?.id}>successful provider probe</a> weakens this alternative. One probe cannot rule out a partial outage.
       </aside>}
       <aside className="desk-next"><b>Next observation</b>{inspection.next_observation}</aside><h2>Observed service logs</h2>
       {!inspection.evidence.length && <p>No service logs arrived by this observation.</p>}
-      <ul className="desk-logs">{inspection.evidence.map(e=><li id={'log-'+e.id} key={e.id}><time title={e.time}>{new Date(e.time).toISOString().slice(11,19)} UTC</time><b>{e.service}</b><code>{e.message}{e.excluded_from_scoring && <small className="desk-excluded">
+      <ul className="desk-logs">{inspection.evidence.map(e=><li id={'log-'+e.id} key={e.id} tabIndex={-1}><time title={e.time}>{new Date(e.time).toISOString().slice(11,19)} UTC</time><b>{e.service}</b><code>{e.message}{e.excluded_from_scoring && <small className="desk-excluded">
         Excluded from scoring · {e.excluded_from_scoring === "stale_source_time" ? "source event older than five minutes" : "message describes a previous pod or container"}
         {e.event_time && <> · source <time dateTime={e.event_time}>{utc(e.event_time)}</time></>}
       </small>}</code></li>)}</ul>
       {durable && liveReport && inspection.cutoff === report.cutoff && !report.uncertain && <section><h2>Simulated remediation</h2><p>Review the pool evidence and rollback preconditions before approval.</p>
       <button disabled={busy} onClick={()=>run(async()=>setRunbooks((await api.searchKnowledge(report.candidates[0].mechanism,["checkout"])).map(row=>row.document_id+" · "+row.section)))}>Retrieve runbooks</button>
       <ul>{runbooks.map((r,i)=><li key={i}>{r}</li>)}</ul>
-      <button disabled={busy || !!simulation} onClick={()=>run(async()=>setSimulation((await api.simulate(report.incident_id)).id))}>Simulate rollback</button>
-      {simulation && <button disabled={busy || !!approval} onClick={()=>run(async()=>setApproval((await api.approve(report.incident_id, simulation)).id))}>Approve simulated rollback</button>}
-      {approval && <button disabled={busy || !!execution} onClick={()=>run(async()=>setExecution((await api.execute(report.incident_id, simulation, approval)).id))}>Execute in simulator</button>}
-      {execution && <button disabled={busy} onClick={()=>run(async()=>{const v=await api.verify(report.incident_id,execution);setVerification(v.state+" · "+v.windows_observed+" observed windows")})}>Verify recovery</button>}
-      <p role="status">{verification}</p>
+      <button disabled={busy || !!simulation} onClick={()=>run(async()=>setSimulation(await api.simulate(report.incident_id)))}>Simulate rollback</button>
+      <label>Pool capacity <input type="number" min="1" max="200" value={capacity} onChange={event => setCapacity(event.target.value)} /></label>
+      <button disabled={busy || !!approval || !Number.isInteger(Number(capacity)) || Number(capacity) < 1 || Number(capacity) > 200} onClick={() => run(async () => setSimulation(await api.simulate(report.incident_id, Number(capacity))))}>Simulate pool change</button>
+      {simulation && <section aria-label="Simulation details">
+      <h3>{simulation.action.target_service} · {simulation.action.action_type.replaceAll("_", " ")}</h3>
+      <p>Investigation revision {simulation.investigation_revision}</p>
+      <ul>{Object.entries(simulation.action.parameters).map(([name,value]) => <li key={name}>{name.replaceAll("_"," ")} · {String(value)}</li>)}</ul>
+      <p>Affects {simulation.blast_radius.join(", ")} · {simulation.expected_downtime_seconds} seconds estimated downtime</p>
+      <p>{simulation.estimate_label}</p>
+      <h4>Assumptions and preconditions</h4><ul>{[...simulation.assumptions,...simulation.preconditions].map(item => <li key={item}>{item}</li>)}</ul>
+      <h4>Verification thresholds</h4><ul>{Object.entries(simulation.verification_thresholds).map(([name,value]) => <li key={name}>{name.replaceAll("_"," ")} · {value}</li>)}</ul>
+      </section>}
+      {simulation && <button disabled={busy || !!approval} onClick={()=>run(async()=>setApproval((await api.approve(report.incident_id, simulation.id)).id))}>Approve simulated change</button>}
+      {approval && <button disabled={busy || !!execution} onClick={()=>run(async()=>setExecution((await api.execute(report.incident_id, simulation!.id, approval)).id))}>Execute in simulator</button>}
+      {execution && <button disabled={busy} onClick={()=>run(async()=>{setVerification(await api.verify(report.incident_id,execution))})}>Verify recovery</button>}
+      {verification && <><p role="status">{verification.state} · {verification.windows_observed}/{verification.windows_required} observed windows</p>
+      <ul>{Object.entries(verification.conditions).map(([check, passed]) => <li key={check}>{check.replaceAll("_", " ")} · {passed ? "Pass" : "Pending or failed"}</li>)}</ul>
+      <ol>{verification.observed_windows.map(window => <li key={window.simulator_tick}>{utc(new Date(window.observed_at * 1000).toISOString())} · {window.latency_p95_ms} ms p95 · {window.error_rate_pct.toFixed(1)}% errors · {window.pool_occupancy_pct.toFixed(1)}% pool occupancy</li>)}</ol></>}
       <button disabled={busy} onClick={()=>run(async()=>setAudit((await api.audit(report.incident_id)).map(row=>row.event_type)))}>Read persisted audit</button>
       <ul>{audit.map((r,i)=><li key={i}>{r}</li>)}</ul></section>}
     </section></div></main>;

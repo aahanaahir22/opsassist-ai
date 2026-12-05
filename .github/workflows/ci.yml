@@ -66,6 +66,41 @@ jobs:
           curl -fsS --retry 15 --retry-connrefused --retry-delay 1 http://127.0.0.1:8000/api/v1/health
           k6 run --vus 5 --duration 10s tests/load/api-workflow.js
 
+  postgres-workflow:
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_DB: opsassist
+          POSTGRES_USER: opsassist
+          POSTGRES_PASSWORD: opsassist
+        ports: ["5432:5432"]
+        options: >-
+          --health-cmd "pg_isready -U opsassist"
+          --health-interval 5s --health-timeout 5s --health-retries 5
+    env:
+      OPSASSIST_DATABASE_URL: postgresql+psycopg://opsassist:opsassist@127.0.0.1:5432/opsassist
+      OPSASSIST_AUTO_CREATE_SCHEMA: "false"
+      OPSASSIST_BENCHMARK_DATABASE: GitHub Actions PostgreSQL 16
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12", cache: pip }
+      - run: pip install -e 'apps/api[dev]'
+      - run: alembic -c apps/api/alembic.ini upgrade head
+      - run: pytest apps/api/tests -q
+      - name: Verify checkout investigation, retries and recovery under load
+        run: |
+          PYTHONPATH=apps/api OPSASSIST_DATA_DIR="$PWD/data" uvicorn app.main:app --host 127.0.0.1 --port 8182 &
+          server_pid=$!
+          trap 'kill "$server_pid" 2>/dev/null || true' EXIT
+          curl -fsS --retry 15 --retry-connrefused --retry-delay 1 http://127.0.0.1:8182/api/v1/ready
+          python scripts/benchmark_lifecycle.py > postgres-workflow.json
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: { name: postgres-workflow, path: postgres-workflow.json, if-no-files-found: ignore }
+
   containers-and-security:
     runs-on: ubuntu-latest
     permissions: { contents: read, security-events: write }

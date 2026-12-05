@@ -25,7 +25,7 @@ export function IncidentReplay() {
 
   return (
     <section className="incident-replay" aria-label="Checkout incident replay">
-      <header>Synthetic incident replay <span>UTC</span></header>
+      <header>Recorded telemetry excerpt <span>UTC</span></header>
       <h2>Checkout latency</h2>
       <p><strong>{sample.latency.toLocaleString("en-US")} ms</strong> p95 at {clock(sample.time)}</p>
       <div className="sample-bars" aria-hidden="true">

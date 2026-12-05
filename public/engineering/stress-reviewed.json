@@ -1,0 +1,44 @@
+[
+  {
+    "case": "Missing trace IDs",
+    "observed": "connection pool exhaustion",
+    "evidence": 2,
+    "explanation": "The explicit pool error is sufficient for this rule.",
+    "outcome": "correct"
+  },
+  {
+    "case": "Duplicate delivery",
+    "observed": "connection pool exhaustion",
+    "evidence": 2,
+    "explanation": "Identical observations count once.",
+    "outcome": "correct"
+  },
+  {
+    "case": "Missing source log",
+    "observed": "Abstained",
+    "evidence": 1,
+    "explanation": "The downstream timeout alone gives no specific mechanism.",
+    "outcome": "abstained"
+  },
+  {
+    "case": "Clock skew across cutoff",
+    "observed": "Abstained",
+    "evidence": 1,
+    "explanation": "The source event falls outside the observation window.",
+    "outcome": "abstained"
+  },
+  {
+    "case": "Conflicting history",
+    "observed": "connection pool exhaustion",
+    "evidence": 3,
+    "explanation": "The explicitly historical OOM is visible but excluded from scoring.",
+    "outcome": "correct"
+  },
+  {
+    "case": "Retried historical message",
+    "observed": "connection pool exhaustion",
+    "evidence": 4,
+    "explanation": "Neither historical OOM observation contributes a vote.",
+    "outcome": "correct"
+  }
+]

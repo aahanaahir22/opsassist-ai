@@ -58,6 +58,8 @@ class Settings(BaseSettings):
             raise RuntimeError("Auth0 domain and audience are required when authentication is enabled")
         if self.environment == "production" and (not self.auth_required or self.approval_signing_key == "local-demo-change-me"):
             raise RuntimeError("Production requires authenticated principals and an explicit signing key")
+        if self.environment == "production" and not self.database_url.startswith(("postgresql://", "postgresql+psycopg://")):
+            raise RuntimeError("Production requires a PostgreSQL database")
         if self.environment == "production" and self.auto_create_schema:
             raise RuntimeError("Production must use Alembic; set OPSASSIST_AUTO_CREATE_SCHEMA=false")
 

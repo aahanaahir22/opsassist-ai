@@ -1,5 +1,5 @@
 export type SandboxReport = {
-  samples?: {time: string; latency: number}[];
+  samples?: {time: string; latency: number; carried_forward?: boolean}[];
   windows?: ScoreWindow[];
   decision?: DecisionCode;
   incident_id: string;

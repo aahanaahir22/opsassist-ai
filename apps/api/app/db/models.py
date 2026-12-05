@@ -130,6 +130,12 @@ class IncidentChildMixin(TimestampMixin):
     incident_id: Mapped[str] = mapped_column(ForeignKey("incidents.id"), index=True)
 
 
+class InvestigationRevision(Base, IncidentChildMixin):
+    __tablename__ = "investigation_revisions"
+    id: Mapped[str] = mapped_column(String(64), primary_key=True)
+    snapshot: Mapped[dict] = mapped_column(JSON)
+
+
 class Evidence(Base, IncidentChildMixin):
     __tablename__ = "evidence"
     id: Mapped[str] = mapped_column(String(64), primary_key=True, default=lambda: new_id("ev"))
@@ -222,6 +228,7 @@ class Verification(Base, IncidentChildMixin):
     windows_observed: Mapped[int] = mapped_column(Integer)
     criteria: Mapped[dict] = mapped_column(JSON)
     verified: Mapped[bool] = mapped_column(Boolean, default=False)
+    result: Mapped[dict | None] = mapped_column(JSON, nullable=True)
 
 
 class AuditEvent(Base):

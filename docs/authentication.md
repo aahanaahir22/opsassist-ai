@@ -14,4 +14,4 @@ Frontend variables are `NEXT_PUBLIC_AUTH0_DOMAIN`, `NEXT_PUBLIC_AUTH0_CLIENT_ID`
 
 The API never trusts actor IDs or roles submitted in an approval body. It derives the actor and role from the verified token, checks endpoint permissions, binds all workflow queries to `org_id`, and signs the approval record. Missing organizations, missing permissions, invalid signatures and expired tokens fail at the backend.
 
-The unauthenticated public portfolio profile is enabled only with `OPSASSIST_AUTH_REQUIRED=false` and is labelled as a synthetic demo. It must not receive confidential telemetry or runbooks.
+The public Vercel function runs separately from the protected FastAPI API. Auth-disabled FastAPI runs are for synthetic, local development. Production requires Auth0, PostgreSQL, an explicit signing key, and a migrated schema. The shared runbook catalog is read-only. WebSockets enforce the same incident-read permission as REST. Socket delivery is process-local and has no reconnect history; use REST incident and audit reads after a disconnect.

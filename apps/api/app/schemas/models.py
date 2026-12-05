@@ -5,7 +5,7 @@ from enum import StrEnum
 from typing import Any, Literal
 from uuid import UUID, uuid4
 
-from pydantic import BaseModel, ConfigDict, Field
+from pydantic import AwareDatetime, BaseModel, ConfigDict, Field
 
 
 class Model(BaseModel):
@@ -44,7 +44,7 @@ class ExecutionState(StrEnum):
 
 class TelemetryEventIn(Model):
     service_id: str = Field(min_length=1, max_length=80)
-    timestamp: datetime = Field(default_factory=lambda: datetime.now(UTC))
+    timestamp: AwareDatetime = Field(default_factory=lambda: datetime.now(UTC))
     trace_id: str | None = None
     payload: dict[str, Any]
 
@@ -164,7 +164,9 @@ class SimulationResult(Model):
     assumptions: list[str]
     failure_outcome: str
     simulation_seed: int
-    estimate_label: str = "Synthetic digital-twin estimate; not a production guarantee."
+    investigation_revision: str | None = None
+    verification_thresholds: dict[str, float] = Field(default_factory=dict)
+    estimate_label: str = "Synthetic heuristic estimate and range."
 
 
 class ApprovalRequest(Model):
@@ -242,6 +244,7 @@ class RetrievedChunk(Model):
 
 class PostmortemDocument(Model):
     incident_id: str
+    version: int = 1
     summary: str
     impact: str
     root_cause: str
@@ -251,6 +254,7 @@ class PostmortemDocument(Model):
 
 
 class PostmortemPatch(Model):
+    version: int = Field(ge=1)
     summary: str | None = None
     impact: str | None = None
     root_cause: str | None = None
@@ -272,6 +276,8 @@ class EvaluationReport(Model):
     generated_at: datetime
     aggregate: dict[str, float]
     per_scenario: list[dict[str, Any]]
+    source_revision: str | None = None
+    benchmarks: dict[str, Any] = Field(default_factory=dict)
 
 
 class EventMessage(Model):

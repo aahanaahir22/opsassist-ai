@@ -1,13 +1,15 @@
 from __future__ import annotations
 
 from datetime import UTC, datetime
-from math import sqrt
+from math import isfinite, sqrt
 from statistics import fmean, pstdev
 
 import numpy as np
 from sklearn.ensemble import IsolationForest
 
 from app.schemas.models import AnomalyResult
+
+FLAT_TOLERANCE = {"checkout.p95_latency_ms": 5.0, "auth.failure_rate_pct": 0.1}
 
 
 def _result(
@@ -41,7 +43,7 @@ class AnomalyService:
     def detect(
         self, values: list[float], service_id: str, metric: str, threshold: float = 3.0
     ) -> list[AnomalyResult]:
-        clean = [float(value) for value in values if value is not None]
+        clean = [float(value) for value in values if value is not None and isfinite(float(value))]
         if len(clean) < 4:
             raise ValueError("At least four numeric observations are required")
         return [
@@ -54,7 +56,12 @@ class AnomalyService:
     def z_score(self, values: list[float], service_id: str, metric: str, threshold: float) -> AnomalyResult:
         baseline = values[:-1]
         deviation = pstdev(baseline)
-        score = 0.0 if deviation == 0 else abs(values[-1] - fmean(baseline)) / deviation
+        delta = abs(values[-1] - fmean(baseline))
+        tolerance = FLAT_TOLERANCE.get(metric, 1e-6)
+        if not deviation:
+            return _result("z_score", values, service_id, metric, delta, tolerance, delta > tolerance,
+                           f"Flat baseline; changed by {delta:.2f} against a {tolerance:g} metric-unit tolerance.")
+        score = delta / deviation
         return _result(
             "z_score", values, service_id, metric, score, threshold, score >= threshold,
             f"Observed value is {score:.2f} standard deviations from the rolling baseline.",

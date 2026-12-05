@@ -29,6 +29,7 @@ def diagnose(incident_id, observations, cutoff):
     evidence = []
     supports = defaultdict(list)
     healthy = defaultdict(list)
+    instances = defaultdict(set)
     seen = set()
     for row in sorted(observations, key=lambda item: instant(item["timestamp"])):
         observed = instant(row["timestamp"])
@@ -58,16 +59,20 @@ def diagnose(incident_id, observations, cutoff):
         evidence.append(entry)
         if "excluded_from_scoring" in entry:
             continue
-        if re.search(r"status=200\b|health check passed", message, re.I):
-            healthy[service].append(key)
+        instance = row.get("instance_id")
+        mechanism = row.get("healthy_mechanism")
+        if instance and mechanism in RULES and boundary - (source or observed) <= MAX_SOURCE_AGE:
+            healthy[service, mechanism].append((instance, key))
         for cause, pattern in RULES.items():
-            if re.search(pattern, message, re.I):
+            if re.search(pattern, message, re.I) and cause != mechanism:
                 supports[service, cause].append(key)
-    candidates = [
-        {"service": service, "mechanism": cause, "support": ids, "counter": healthy[service],
-         "rank_points": len(ids) - len(healthy[service])}
-        for (service, cause), ids in supports.items()
-    ]
+                if instance and boundary - (source or observed) <= MAX_SOURCE_AGE:
+                    instances[service, cause].add(instance)
+    candidates = []
+    for (service, cause), ids in supports.items():
+        counters = [key for instance, key in healthy[service, cause] if instance in instances[service, cause]]
+        candidates.append({"service": service, "mechanism": cause, "support": ids, "counter": counters,
+                           "rank_points": len(ids) - len(counters)})
     candidates.sort(key=lambda x: (-x["rank_points"], x["service"], x["mechanism"]))
     if not candidates:
         decision = "no_matches"
