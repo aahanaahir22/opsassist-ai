@@ -92,6 +92,11 @@ The UI is available at `http://localhost:3000`; API docs are at `http://localhos
 
 ### Without Docker
 
+Run these commands from a checkout without the Compose `.env` file. The API
+loads `.env` automatically, and the Compose example points to hostnames such
+as `postgres` and `redis` that are only available on the Docker network. With
+no `.env`, the local API uses SQLite and offline diagnosis by default.
+
 ```bash
 python3.12 -m venv .venv
 source .venv/bin/activate
@@ -106,8 +111,12 @@ In a second terminal:
 ```bash
 npm ci
 NEXT_PUBLIC_API_BASE_URL=http://localhost:8000/api/v1 \
-NEXT_PUBLIC_WS_URL=ws://localhost:8000/api/v1/events npm run dev
+NEXT_PUBLIC_WS_URL=ws://localhost:8000/api/v1/events npm run dev -- --host localhost --port 5173 --strictPort
 ```
+
+Open `http://localhost:5173/sandbox`. Use `localhost` in the browser URL to
+match the API's default allowed origins. To check that the API can reach its
+database, run `curl -fsS http://localhost:8000/api/v1/ready`.
 
 ## Reproducible commands
 
