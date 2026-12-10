@@ -4,7 +4,8 @@ ENV PYTHONDONTWRITEBYTECODE=1 PYTHONUNBUFFERED=1 PIP_NO_CACHE_DIR=1
 WORKDIR /workspace/apps/api
 
 RUN apt-get update \
-    && apt-get install --only-upgrade --no-install-recommends -y libssl3t64 libzstd1 openssl openssl-provider-legacy \
+    && apt-get install --only-upgrade --no-install-recommends -y \
+        libc-bin libc6 libssl3t64 libzstd1 openssl openssl-provider-legacy \
     && rm -rf /var/lib/apt/lists/*
 
 COPY apps/api /workspace/apps/api
