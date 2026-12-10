@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 import hashlib
+import json
 from datetime import UTC, datetime
 from pathlib import Path
 from uuid import uuid4
@@ -58,8 +59,11 @@ class WorkflowService:
         self.policy = PolicyEngine(settings.approval_signing_key)
         self.orchestrator = AgentOrchestrator(settings)
 
-    def _incident(self, incident_id: str) -> Incident:
-        incident = self.session.scalar(select(Incident).where(Incident.id == incident_id, Incident.tenant_id == self.tenant_id))
+    def _incident(self, incident_id: str, *, for_update: bool = False) -> Incident:
+        query = select(Incident).where(Incident.id == incident_id, Incident.tenant_id == self.tenant_id)
+        if for_update:
+            query = query.with_for_update()
+        incident = self.session.scalar(query)
         if not incident:
             raise NotFoundError("Incident", incident_id)
         return incident
@@ -144,6 +148,19 @@ class WorkflowService:
         await publish("hypothesis.updated", report)
         return self.detail(incident_id)
 
+    @staticmethod
+    def _revision(value: object) -> str:
+        payload = json.dumps(value, sort_keys=True, separators=(",", ":"), ensure_ascii=False)
+        return hashlib.sha256(payload.encode()).hexdigest()
+
+    def _simulation_scope(self, incident: Incident, simulation: SimulationRun) -> str | None:
+        evidence_revision = simulation.result.get("evidence_revision")
+        if not evidence_revision:
+            return None  # Approvals created before evidence binding retain their original contract.
+        if self._revision(self._record(incident).get("diagnosis")) != evidence_revision:
+            raise PolicyError("EVIDENCE_CHANGED", "Investigate and simulate again using the current evidence.", 409)
+        return self._revision([self.tenant_id, incident.id, simulation.result])
+
     def simulate_action(self, incident_id: str, action: ActionRequest) -> SimulationResult:
         incident = self._incident(incident_id)
         self.policy.enforce_simulation(action)
@@ -154,6 +171,7 @@ class WorkflowService:
         severity = max((item["score"] for item in state.get("anomalies", [])), default=0.0)
         normalized_severity = min(1.0, severity / 5)
         result = self.twin.simulate(incident_id, action, edges, normalized_severity, action.seed or incident.seed)
+        result.evidence_revision = self._revision(state["diagnosis"])
         proposed = ProposedAction(
             id=f"act_{uuid4().hex[:12]}", incident_id=incident_id, action_type=action.action_type,
             target_service=action.target_service, state=ExecutionState.SIMULATED, parameters=action.parameters,
@@ -168,20 +186,24 @@ class WorkflowService:
         self.session.commit()
         return result
 
-    def approve(self, incident_id: str, record: ApprovalRecord) -> ApprovalRecord:
-        self._incident(incident_id)
-        simulation = self.session.get(SimulationRun, record.simulation_id)
+    def approve(self, incident_id: str, simulation_id: str, actor_id: str,
+                actor_role: str, acknowledgement: bool) -> ApprovalRecord:
+        incident = self._incident(incident_id, for_update=True)
+        simulation = self.session.get(SimulationRun, simulation_id)
         if not simulation or simulation.incident_id != incident_id:
-            raise NotFoundError("Simulation", record.simulation_id)
-        if not self.policy.verify_approval(record):
-            raise PolicyError("INVALID_APPROVAL", "Approval is invalid or expired.", 403)
+            raise NotFoundError("Simulation", simulation_id)
+        scope = self._simulation_scope(incident, simulation)
+        record = self.policy.approve(simulation_id, actor_id, actor_role, acknowledgement, scope)
         self.session.add(Approval(**record.model_dump()))
-        self._audit(incident_id, "approval.recorded", record.actor_id, {"approval_id": record.id, "signature": record.signature})
+        self._audit(incident_id, "approval.recorded", record.actor_id, {
+            "approval_id": record.id, "signature": record.signature,
+            "simulation_id": simulation_id, "evidence_revision": simulation.result.get("evidence_revision"),
+        })
         self.session.commit()
         return record
 
     def execute(self, incident_id: str, simulation_id: str, approval_id: str | None, idempotency_key: str) -> ExecutionResult:
-        incident = self._incident(incident_id)
+        incident = self._incident(incident_id, for_update=True)
         scoped_key = hashlib.sha256(f"{self.tenant_id}:{idempotency_key}".encode()).hexdigest()
         existing = self.session.scalar(select(Execution).where(Execution.idempotency_key == scoped_key, Execution.incident_id == incident_id))
         if existing:
@@ -191,13 +213,14 @@ class WorkflowService:
         simulation = self.session.get(SimulationRun, simulation_id)
         if not simulation or simulation.incident_id != incident_id:
             raise NotFoundError("Simulation", simulation_id)
+        scope = self._simulation_scope(incident, simulation)
         action_type = simulation.result["action"]["action_type"]
         if action_type != "scale_replicas":
             approval = self.session.get(Approval, approval_id) if approval_id else None
             if not approval or approval.simulation_id != simulation_id:
                 raise PolicyError("POLICY_APPROVAL_REQUIRED", "This action requires Incident Commander approval.", 403)
             approval_record = ApprovalRecord.model_validate(approval)
-            if not self.policy.verify_approval(approval_record):
+            if not self.policy.verify_approval(approval_record, scope):
                 raise PolicyError("POLICY_INVALID_SIGNATURE", "The approval signature is invalid.", 403)
         now = datetime.now(UTC)
         checkout_model = any("checkout.p95_latency_ms" in row for row in incident.state["scenario"]["metrics"])

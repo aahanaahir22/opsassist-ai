@@ -1,0 +1,16 @@
+{
+  "postgresql_version": "17.12",
+  "incident": "inc_a51b9862953d",
+  "execution": "exe_dcfbda7f5827",
+  "interrupted_before_commit": "no execution or execution audit row",
+  "concurrent_retry": "same execution ID and one committed audit row",
+  "mismatched_simulation_for_same_key": "HTTP 409",
+  "retry_after_restart": "same execution ID",
+  "websocket_reconnect": "received verified recovery event after restart",
+  "restore": "execution identity, state and idempotency key matched",
+  "migration": "upgrade/downgrade/upgrade passed",
+  "analytics": {
+    "batch_id": "ff41e487f7468b40171bb62b2e5376b79e55f452f16b2559e02cc2ef7c1928e7",
+    "rerun": "same totals, no duplicate batch"
+  }
+}

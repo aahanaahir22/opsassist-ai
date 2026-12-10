@@ -4,6 +4,7 @@ import drill from "@/public/engineering/service-drills.json";
 import cases from "@/public/engineering/diagnosis.json";
 import stress from "@/public/engineering/stress.json";
 import load from "@/public/engineering/lifecycle.json";
+import {PortfolioMetrics} from "./portfolio-metrics";
 import "./review.css";
 
 export const metadata = {title:"Engineering evidence · OpsAssist AI"};
@@ -13,6 +14,8 @@ export default function EngineeringReview(){
   return <main className="review"><article><nav><Link href="/">OpsAssist AI</Link><Link href="/sandbox">Open investigation sandbox ↗</Link></nav>
     <header><small>ENGINEERING REVIEW</small><h1>What the evidence supports.</h1>
     <p>The public investigator ranks five recognizable failure mechanisms from timestamped service logs. A separate benchmark scores its answers against labels the investigator never receives.</p></header>
+    <PortfolioMetrics csv={file("portfolio-metrics.csv")} json={file("portfolio-metrics.json")}
+      raw={file("portfolio-test.json")} />
     <section><h2>How a diagnosis is made</h2><p>A Python function generates a bounded checkout workload, collects its logs and passes them to the ranker with an observation cutoff. Later events are excluded. The latency chart plots metrics from that run; the ranking itself uses log text.</p>
     <p>Each matching observation adds one point after deduplicating identical service, timestamp and message triples. A healthy probe from the same service subtracts one. Tied leaders, a nonpositive leading score, or no matching signal produce an abstention. Each candidate links to its observations. These points describe rule matches; they have no calibrated probability interpretation.</p>
     <p>The rule pipeline makes each decision reproducible with ordinary Python. The public path makes zero model calls and uses zero model tokens. Hosting and compute costs per request are unmeasured. The recorded workspace illustrates a broader agent workflow; no comparison has established a benefit from eleven agents.</p></section>

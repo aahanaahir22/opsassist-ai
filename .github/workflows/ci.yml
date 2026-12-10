@@ -66,6 +66,22 @@ jobs:
           curl -fsS --retry 15 --retry-connrefused --retry-delay 1 http://127.0.0.1:8000/api/v1/health
           k6 run --vus 5 --duration 10s tests/load/api-workflow.js
 
+  postgres-recovery:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12", cache: pip }
+      - run: pip install -e apps/api
+      - name: Install PostgreSQL server and client binaries
+        run: sudo apt-get update && sudo apt-get install -y postgresql
+      - name: Exercise rollback, retry, reconnect, restore, and analytics rerun
+        run: |
+          export PATH="$(pg_config --bindir):$PATH"
+          python scripts/check_staging_recovery.py | tee recovery.json
+      - uses: actions/upload-artifact@v4
+        with: { name: postgres-recovery, path: recovery.json, retention-days: 14 }
+
   containers-and-security:
     runs-on: ubuntu-latest
     permissions: { contents: read, security-events: write }

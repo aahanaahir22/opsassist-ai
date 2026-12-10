@@ -33,6 +33,8 @@ export type Incident = {
 
 export type Simulation = {
   id: string;
+  action?: { action_type: string; target_service: string; parameters: Record<string, unknown> };
+  evidence_revision?: string | null;
   estimated_recovery_probability: number;
   uncertainty: number;
   expected_latency_improvement_pct: number;

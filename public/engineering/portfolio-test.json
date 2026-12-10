@@ -1,0 +1,3544 @@
+{
+  "split": "test",
+  "manifest": {
+    "schema_version": 1,
+    "provenance": "Project-authored synthetic scenarios",
+    "independently_blind": false,
+    "source_revision": "e79bd1569f166776321642177306261836e753e4",
+    "cases": 132,
+    "groups": 54,
+    "split_sizes": {
+      "development": 54,
+      "validation": 39,
+      "test": 39
+    },
+    "healthy_or_indeterminate": 27,
+    "input_sha256": "ac242151d568b5f2134abec3fe89f2e21b1296069b60a5319f828eae9eabe722",
+    "label_sha256": "3e714b8668cd65b32d588eb48647d812570ec13693510fe08e82116b512395c7",
+    "promotion_gate": "Independent blind comparison plus at least 10 percentage points of top-1 lift on answerable cases and no additional healthy false diagnoses."
+  },
+  "runs": {
+    "reference": {
+      "metrics": {
+        "cases": 39,
+        "answerable": 30,
+        "answered": 6,
+        "top1_hits": 6,
+        "correct_among_answered": 6,
+        "appropriate_abstentions": 9,
+        "wrong_services": 0,
+        "wrong_mechanisms": 0,
+        "healthy": 3,
+        "healthy_false_diagnoses": 0,
+        "correct_citations": 6,
+        "citation_opportunities": 6,
+        "decisions": {
+          "no_matches": 24,
+          "ranked": 6,
+          "nonpositive": 6,
+          "tie": 3
+        }
+      },
+      "families": {
+        "ambiguous": {
+          "cases": 3,
+          "answerable": 0,
+          "answered": 0,
+          "top1_hits": 0,
+          "correct_among_answered": 0,
+          "appropriate_abstentions": 3,
+          "wrong_services": 0,
+          "wrong_mechanisms": 0,
+          "healthy": 0,
+          "healthy_false_diagnoses": 0,
+          "correct_citations": 0,
+          "citation_opportunities": 0,
+          "decisions": {
+            "tie": 3
+          }
+        },
+        "cache miss burst": {
+          "cases": 6,
+          "answerable": 6,
+          "answered": 1,
+          "top1_hits": 1,
+          "correct_among_answered": 1,
+          "appropriate_abstentions": 0,
+          "wrong_services": 0,
+          "wrong_mechanisms": 0,
+          "healthy": 0,
+          "healthy_false_diagnoses": 0,
+          "correct_citations": 1,
+          "citation_opportunities": 1,
+          "decisions": {
+            "ranked": 1,
+            "nonpositive": 1,
+            "no_matches": 4
+          }
+        },
+        "connection pool exhaustion": {
+          "cases": 6,
+          "answerable": 6,
+          "answered": 1,
+          "top1_hits": 1,
+          "correct_among_answered": 1,
+          "appropriate_abstentions": 0,
+          "wrong_services": 0,
+          "wrong_mechanisms": 0,
+          "healthy": 0,
+          "healthy_false_diagnoses": 0,
+          "correct_citations": 1,
+          "citation_opportunities": 1,
+          "decisions": {
+            "no_matches": 4,
+            "ranked": 1,
+            "nonpositive": 1
+          }
+        },
+        "expired certificate": {
+          "cases": 6,
+          "answerable": 6,
+          "answered": 1,
+          "top1_hits": 1,
+          "correct_among_answered": 1,
+          "appropriate_abstentions": 0,
+          "wrong_services": 0,
+          "wrong_mechanisms": 0,
+          "healthy": 0,
+          "healthy_false_diagnoses": 0,
+          "correct_citations": 1,
+          "citation_opportunities": 1,
+          "decisions": {
+            "ranked": 1,
+            "nonpositive": 1,
+            "no_matches": 4
+          }
+        },
+        "healthy": {
+          "cases": 3,
+          "answerable": 0,
+          "answered": 0,
+          "top1_hits": 0,
+          "correct_among_answered": 0,
+          "appropriate_abstentions": 3,
+          "wrong_services": 0,
+          "wrong_mechanisms": 0,
+          "healthy": 3,
+          "healthy_false_diagnoses": 0,
+          "correct_citations": 0,
+          "citation_opportunities": 0,
+          "decisions": {
+            "no_matches": 3
+          }
+        },
+        "memory exhaustion": {
+          "cases": 6,
+          "answerable": 6,
+          "answered": 1,
+          "top1_hits": 1,
+          "correct_among_answered": 1,
+          "appropriate_abstentions": 0,
+          "wrong_services": 0,
+          "wrong_mechanisms": 0,
+          "healthy": 0,
+          "healthy_false_diagnoses": 0,
+          "correct_citations": 1,
+          "citation_opportunities": 1,
+          "decisions": {
+            "ranked": 1,
+            "nonpositive": 1,
+            "no_matches": 4
+          }
+        },
+        "opaque": {
+          "cases": 3,
+          "answerable": 0,
+          "answered": 0,
+          "top1_hits": 0,
+          "correct_among_answered": 0,
+          "appropriate_abstentions": 3,
+          "wrong_services": 0,
+          "wrong_mechanisms": 0,
+          "healthy": 0,
+          "healthy_false_diagnoses": 0,
+          "correct_citations": 0,
+          "citation_opportunities": 0,
+          "decisions": {
+            "no_matches": 3
+          }
+        },
+        "provider throttling": {
+          "cases": 6,
+          "answerable": 6,
+          "answered": 2,
+          "top1_hits": 2,
+          "correct_among_answered": 2,
+          "appropriate_abstentions": 0,
+          "wrong_services": 0,
+          "wrong_mechanisms": 0,
+          "healthy": 0,
+          "healthy_false_diagnoses": 0,
+          "correct_citations": 2,
+          "citation_opportunities": 2,
+          "decisions": {
+            "ranked": 2,
+            "nonpositive": 2,
+            "no_matches": 2
+          }
+        }
+      },
+      "cases": [
+        {
+          "ranker": "reference",
+          "incident_id": "incident-006",
+          "input_sha256": "454ac9220c6b1eb24651d317e906e726f9f1216da19c6dea95b19ca0157c22bb",
+          "prediction": null,
+          "decision": "no_matches",
+          "evidence": [
+            {
+              "id": "6deeef9916b1c2907f3e",
+              "service": "tracking",
+              "time": "2026-10-02T10:01:00Z",
+              "message": "request duration exceeded budget"
+            },
+            {
+              "id": "14acf75792ea580bb65e",
+              "service": "fulfillment",
+              "time": "2026-10-02T10:02:00Z",
+              "message": "database connection checkout deadline exceeded",
+              "event_time": "2026-10-02T10:01:59Z"
+            }
+          ],
+          "support": [],
+          "expected": [
+            "fulfillment",
+            "connection pool exhaustion"
+          ],
+          "family": "connection pool exhaustion",
+          "context": "retry",
+          "rationale": "Injected fault and causal log for the source service.",
+          "expected_evidence": [
+            "database connection checkout deadline exceeded"
+          ],
+          "correct": false,
+          "citation_correct": null,
+          "group": "fault-0-2",
+          "split": "test",
+          "cutoff": "2026-10-02T10:05:00Z"
+        },
+        {
+          "ranker": "reference",
+          "incident_id": "incident-007",
+          "input_sha256": "421ca9b1b71e790a018c24ee3cd94065c67662d84da5b4c8f645410b0cf46d94",
+          "prediction": null,
+          "decision": "no_matches",
+          "evidence": [
+            {
+              "id": "92d40a3d8686f508e111",
+              "service": "tracking",
+              "time": "2026-10-02T10:01:00Z",
+              "message": "request duration exceeded budget"
+            },
+            {
+              "id": "16fb7040ec59e3967694",
+              "service": "fulfillment",
+              "time": "2026-10-02T10:02:00Z",
+              "message": "database connection checkout deadline exceeded",
+              "event_time": "2026-10-02T10:01:59Z"
+            },
+            {
+              "id": "bd557e84664206467959",
+              "service": "fulfillment",
+              "time": "2026-10-02T10:03:00Z",
+              "message": "GET /live status=200"
+            }
+          ],
+          "support": [],
+          "expected": [
+            "fulfillment",
+            "connection pool exhaustion"
+          ],
+          "family": "connection pool exhaustion",
+          "context": "healthy_probe",
+          "rationale": "Injected fault and causal log for the source service.",
+          "expected_evidence": [
+            "database connection checkout deadline exceeded"
+          ],
+          "correct": false,
+          "citation_correct": null,
+          "group": "fault-0-2",
+          "split": "test",
+          "cutoff": "2026-10-02T10:05:00Z"
+        },
+        {
+          "ranker": "reference",
+          "incident_id": "incident-013",
+          "input_sha256": "05526b79736512cf56a20189873efec753d1fa9448ca40d74f1454fe99defd19",
+          "prediction": [
+            "allocator",
+            "connection pool exhaustion"
+          ],
+          "decision": "ranked",
+          "evidence": [
+            {
+              "id": "369ce7fcc020bb6929bf",
+              "service": "scheduler",
+              "time": "2026-10-02T10:01:00Z",
+              "message": "request duration exceeded budget"
+            },
+            {
+              "id": "d011856eb59bade43f91",
+              "service": "allocator",
+              "time": "2026-10-02T10:02:00Z",
+              "message": "no idle connections"
+            }
+          ],
+          "support": [
+            "d011856eb59bade43f91"
+          ],
+          "expected": [
+            "allocator",
+            "connection pool exhaustion"
+          ],
+          "family": "connection pool exhaustion",
+          "context": "retry",
+          "rationale": "Injected fault and causal log for the source service.",
+          "expected_evidence": [
+            "no idle connections"
+          ],
+          "correct": true,
+          "citation_correct": true,
+          "group": "fault-0-5",
+          "split": "test",
+          "cutoff": "2026-10-02T10:05:00Z"
+        },
+        {
+          "ranker": "reference",
+          "incident_id": "incident-014",
+          "input_sha256": "afe9cfe3875f08a10631c6826d4a181b46c4b08ca9d9e6453b746a49f7bed913",
+          "prediction": null,
+          "decision": "nonpositive",
+          "evidence": [
+            {
+              "id": "ee2473d8ad921e870181",
+              "service": "scheduler",
+              "time": "2026-10-02T10:01:00Z",
+              "message": "request duration exceeded budget"
+            },
+            {
+              "id": "5c260712e2fb86e60b06",
+              "service": "allocator",
+              "time": "2026-10-02T10:02:00Z",
+              "message": "no idle connections"
+            },
+            {
+              "id": "745ac07f2fe55507ced9",
+              "service": "allocator",
+              "time": "2026-10-02T10:03:00Z",
+              "message": "GET /live status=200"
+            }
+          ],
+          "support": [],
+          "expected": [
+            "allocator",
+            "connection pool exhaustion"
+          ],
+          "family": "connection pool exhaustion",
+          "context": "healthy_probe",
+          "rationale": "Injected fault and causal log for the source service.",
+          "expected_evidence": [
+            "no idle connections"
+          ],
+          "correct": false,
+          "citation_correct": null,
+          "group": "fault-0-5",
+          "split": "test",
+          "cutoff": "2026-10-02T10:05:00Z"
+        },
+        {
+          "ranker": "reference",
+          "incident_id": "incident-020",
+          "input_sha256": "d28903a3415a91d4f1b7aa66b98715dbe6647ebcf22963e0b5ec4dd59c144911",
+          "prediction": null,
+          "decision": "no_matches",
+          "evidence": [
+            {
+              "id": "30edb4ff9f082d9e3862",
+              "service": "reconciler",
+              "time": "2026-10-02T10:01:00Z",
+              "message": "request duration exceeded budget"
+            },
+            {
+              "id": "42963d510d0b8c024176",
+              "service": "ledger",
+              "time": "2026-10-02T10:02:00Z",
+              "message": "pool leases stalled with every slot borrowed",
+              "event_time": "2026-10-02T10:01:59Z"
+            }
+          ],
+          "support": [],
+          "expected": [
+            "ledger",
+            "connection pool exhaustion"
+          ],
+          "family": "connection pool exhaustion",
+          "context": "retry",
+          "rationale": "Injected fault and causal log for the source service.",
+          "expected_evidence": [
+            "pool leases stalled with every slot borrowed"
+          ],
+          "correct": false,
+          "citation_correct": null,
+          "group": "fault-0-8",
+          "split": "test",
+          "cutoff": "2026-10-02T10:05:00Z"
+        },
+        {
+          "ranker": "reference",
+          "incident_id": "incident-021",
+          "input_sha256": "d7a413ca9a050123d859153c9e2c2b05ba7c7c5eefb0b421d388fec6d9241807",
+          "prediction": null,
+          "decision": "no_matches",
+          "evidence": [
+            {
+              "id": "679a1ff1223c4ab80a72",
+              "service": "reconciler",
+              "time": "2026-10-02T10:01:00Z",
+              "message": "request duration exceeded budget"
+            },
+            {
+              "id": "a978400172d467bfdb3c",
+              "service": "ledger",
+              "time": "2026-10-02T10:02:00Z",
+              "message": "pool leases stalled with every slot borrowed",
+              "event_time": "2026-10-02T10:01:59Z"
+            },
+            {
+              "id": "ccd52a475c03b8b82528",
+              "service": "ledger",
+              "time": "2026-10-02T10:03:00Z",
+              "message": "GET /live status=200"
+            }
+          ],
+          "support": [],
+          "expected": [
+            "ledger",
+            "connection pool exhaustion"
+          ],
+          "family": "connection pool exhaustion",
+          "context": "healthy_probe",
+          "rationale": "Injected fault and causal log for the source service.",
+          "expected_evidence": [
+            "pool leases stalled with every slot borrowed"
+          ],
+          "correct": false,
+          "citation_correct": null,
+          "group": "fault-0-8",
+          "split": "test",
+          "cutoff": "2026-10-02T10:05:00Z"
+        },
+        {
+          "ranker": "reference",
+          "incident_id": "incident-027",
+          "input_sha256": "d862b97e20c5af6f6f0f4a0f38760ec8f233a69af885a1b6c551ccd98ac0e9d1",
+          "prediction": [
+            "indexer",
+            "expired certificate"
+          ],
+          "decision": "ranked",
+          "evidence": [
+            {
+              "id": "35103d743e78a6da4cdf",
+              "service": "search",
+              "time": "2026-10-02T10:01:00Z",
+              "message": "request duration exceeded budget"
+            },
+            {
+              "id": "fa6573fdb54520f6f367",
+              "service": "indexer",
+              "time": "2026-10-02T10:02:00Z",
+              "message": "certificate has expired",
+              "event_time": "2026-10-02T10:01:59Z"
+            }
+          ],
+          "support": [
+            "fa6573fdb54520f6f367"
+          ],
+          "expected": [
+            "indexer",
+            "expired certificate"
+          ],
+          "family": "expired certificate",
+          "context": "retry",
+          "rationale": "Injected fault and causal log for the source service.",
+          "expected_evidence": [
+            "certificate has expired"
+          ],
+          "correct": true,
+          "citation_correct": true,
+          "group": "fault-1-2",
+          "split": "test",
+          "cutoff": "2026-10-02T10:05:00Z"
+        },
+        {
+          "ranker": "reference",
+          "incident_id": "incident-028",
+          "input_sha256": "0a6fa5ac350aa33b4fad2540486b0676085157a3541b07eeb640d7c016f0fb8f",
+          "prediction": null,
+          "decision": "nonpositive",
+          "evidence": [
+            {
+              "id": "b56906f34c91899f6ea4",
+              "service": "search",
+              "time": "2026-10-02T10:01:00Z",
+              "message": "request duration exceeded budget"
+            },
+            {
+              "id": "3a19d866e5e6b22f4c07",
+              "service": "indexer",
+              "time": "2026-10-02T10:02:00Z",
+              "message": "certificate has expired",
+              "event_time": "2026-10-02T10:01:59Z"
+            },
+            {
+              "id": "349515452ead41cde042",
+              "service": "indexer",
+              "time": "2026-10-02T10:03:00Z",
+              "message": "GET /live status=200"
+            }
+          ],
+          "support": [],
+          "expected": [
+            "indexer",
+            "expired certificate"
+          ],
+          "family": "expired certificate",
+          "context": "healthy_probe",
+          "rationale": "Injected fault and causal log for the source service.",
+          "expected_evidence": [
+            "certificate has expired"
+          ],
+          "correct": false,
+          "citation_correct": null,
+          "group": "fault-1-2",
+          "split": "test",
+          "cutoff": "2026-10-02T10:05:00Z"
+        },
+        {
+          "ranker": "reference",
+          "incident_id": "incident-034",
+          "input_sha256": "6d3b89ae592cae4de9b8d5ff288632e5395de9bf194065e2d89a8222a45901e3",
+          "prediction": null,
+          "decision": "no_matches",
+          "evidence": [
+            {
+              "id": "3c0d288a3ee8c1787912",
+              "service": "renderer",
+              "time": "2026-10-02T10:01:00Z",
+              "message": "request duration exceeded budget"
+            },
+            {
+              "id": "22504a2e9a59856e4de4",
+              "service": "content",
+              "time": "2026-10-02T10:02:00Z",
+              "message": "TLS peer certificate notAfter exceeded"
+            }
+          ],
+          "support": [],
+          "expected": [
+            "content",
+            "expired certificate"
+          ],
+          "family": "expired certificate",
+          "context": "retry",
+          "rationale": "Injected fault and causal log for the source service.",
+          "expected_evidence": [
+            "TLS peer certificate notAfter exceeded"
+          ],
+          "correct": false,
+          "citation_correct": null,
+          "group": "fault-1-5",
+          "split": "test",
+          "cutoff": "2026-10-02T10:05:00Z"
+        },
+        {
+          "ranker": "reference",
+          "incident_id": "incident-035",
+          "input_sha256": "6adad3cd5bfe884f7e39dea653cb663786b7cc5624572530f5632c489563e490",
+          "prediction": null,
+          "decision": "no_matches",
+          "evidence": [
+            {
+              "id": "e20c6df71c24f024b9fe",
+              "service": "renderer",
+              "time": "2026-10-02T10:01:00Z",
+              "message": "request duration exceeded budget"
+            },
+            {
+              "id": "c933ce1e82736c450038",
+              "service": "content",
+              "time": "2026-10-02T10:02:00Z",
+              "message": "TLS peer certificate notAfter exceeded"
+            },
+            {
+              "id": "47f3dedf30445e0366e1",
+              "service": "content",
+              "time": "2026-10-02T10:03:00Z",
+              "message": "GET /live status=200"
+            }
+          ],
+          "support": [],
+          "expected": [
+            "content",
+            "expired certificate"
+          ],
+          "family": "expired certificate",
+          "context": "healthy_probe",
+          "rationale": "Injected fault and causal log for the source service.",
+          "expected_evidence": [
+            "TLS peer certificate notAfter exceeded"
+          ],
+          "correct": false,
+          "citation_correct": null,
+          "group": "fault-1-5",
+          "split": "test",
+          "cutoff": "2026-10-02T10:05:00Z"
+        },
+        {
+          "ranker": "reference",
+          "incident_id": "incident-041",
+          "input_sha256": "d959fc575de50a06c41707f765189cd82859f910ab7c897be2f0caa1e260467a",
+          "prediction": null,
+          "decision": "no_matches",
+          "evidence": [
+            {
+              "id": "e737c1f76931adcea6ee",
+              "service": "gateway",
+              "time": "2026-10-02T10:01:00Z",
+              "message": "request duration exceeded budget"
+            },
+            {
+              "id": "6d80a204dae6df85b6b3",
+              "service": "checkout",
+              "time": "2026-10-02T10:02:00Z",
+              "message": "TLS handshake failed: peer certificate validity ended last night",
+              "event_time": "2026-10-02T10:01:59Z"
+            }
+          ],
+          "support": [],
+          "expected": [
+            "checkout",
+            "expired certificate"
+          ],
+          "family": "expired certificate",
+          "context": "retry",
+          "rationale": "Injected fault and causal log for the source service.",
+          "expected_evidence": [
+            "TLS handshake failed: peer certificate validity ended last night"
+          ],
+          "correct": false,
+          "citation_correct": null,
+          "group": "fault-1-8",
+          "split": "test",
+          "cutoff": "2026-10-02T10:05:00Z"
+        },
+        {
+          "ranker": "reference",
+          "incident_id": "incident-042",
+          "input_sha256": "2deb5c4a37518381996bd308bafb1d58716152095ea3056422a989bc1d127173",
+          "prediction": null,
+          "decision": "no_matches",
+          "evidence": [
+            {
+              "id": "786f707152b0a7bbe1fa",
+              "service": "gateway",
+              "time": "2026-10-02T10:01:00Z",
+              "message": "request duration exceeded budget"
+            },
+            {
+              "id": "0bd79200a3186d8651d0",
+              "service": "checkout",
+              "time": "2026-10-02T10:02:00Z",
+              "message": "TLS handshake failed: peer certificate validity ended last night",
+              "event_time": "2026-10-02T10:01:59Z"
+            },
+            {
+              "id": "4898d942973d148914f8",
+              "service": "checkout",
+              "time": "2026-10-02T10:03:00Z",
+              "message": "GET /live status=200"
+            }
+          ],
+          "support": [],
+          "expected": [
+            "checkout",
+            "expired certificate"
+          ],
+          "family": "expired certificate",
+          "context": "healthy_probe",
+          "rationale": "Injected fault and causal log for the source service.",
+          "expected_evidence": [
+            "TLS handshake failed: peer certificate validity ended last night"
+          ],
+          "correct": false,
+          "citation_correct": null,
+          "group": "fault-1-8",
+          "split": "test",
+          "cutoff": "2026-10-02T10:05:00Z"
+        },
+        {
+          "ranker": "reference",
+          "incident_id": "incident-048",
+          "input_sha256": "6bb6ffc1300371cea1f3effe401d08dc262dd9fe93bb0201aea0b533bf700934",
+          "prediction": [
+            "pricing",
+            "provider throttling"
+          ],
+          "decision": "ranked",
+          "evidence": [
+            {
+              "id": "b10f8448d1f0d8220897",
+              "service": "catalog",
+              "time": "2026-10-02T10:01:00Z",
+              "message": "request duration exceeded budget"
+            },
+            {
+              "id": "05c14d45574448a79e34",
+              "service": "pricing",
+              "time": "2026-10-02T10:02:00Z",
+              "message": "too many requests from upstream",
+              "event_time": "2026-10-02T10:01:59Z"
+            }
+          ],
+          "support": [
+            "05c14d45574448a79e34"
+          ],
+          "expected": [
+            "pricing",
+            "provider throttling"
+          ],
+          "family": "provider throttling",
+          "context": "retry",
+          "rationale": "Injected fault and causal log for the source service.",
+          "expected_evidence": [
+            "too many requests from upstream"
+          ],
+          "correct": true,
+          "citation_correct": true,
+          "group": "fault-2-2",
+          "split": "test",
+          "cutoff": "2026-10-02T10:05:00Z"
+        },
+        {
+          "ranker": "reference",
+          "incident_id": "incident-049",
+          "input_sha256": "ee8546c8828a2a47018f999852af567e5bbf77e7a1269415682d1dc84ac567b9",
+          "prediction": null,
+          "decision": "nonpositive",
+          "evidence": [
+            {
+              "id": "46edadbac2987388a19d",
+              "service": "catalog",
+              "time": "2026-10-02T10:01:00Z",
+              "message": "request duration exceeded budget"
+            },
+            {
+              "id": "ff31f88f91d9039c9c26",
+              "service": "pricing",
+              "time": "2026-10-02T10:02:00Z",
+              "message": "too many requests from upstream",
+              "event_time": "2026-10-02T10:01:59Z"
+            },
+            {
+              "id": "f2f5f0334be960d5568a",
+              "service": "pricing",
+              "time": "2026-10-02T10:03:00Z",
+              "message": "GET /live status=200"
+            }
+          ],
+          "support": [],
+          "expected": [
+            "pricing",
+            "provider throttling"
+          ],
+          "family": "provider throttling",
+          "context": "healthy_probe",
+          "rationale": "Injected fault and causal log for the source service.",
+          "expected_evidence": [
+            "too many requests from upstream"
+          ],
+          "correct": false,
+          "citation_correct": null,
+          "group": "fault-2-2",
+          "split": "test",
+          "cutoff": "2026-10-02T10:05:00Z"
+        },
+        {
+          "ranker": "reference",
+          "incident_id": "incident-055",
+          "input_sha256": "34bfa4d8176759f766ccae0cf1100a0298a4019f1feb8cf58fb220619b5ee738",
+          "prediction": null,
+          "decision": "no_matches",
+          "evidence": [
+            {
+              "id": "ce81ea7451d1eb95b020",
+              "service": "dispatch",
+              "time": "2026-10-02T10:01:00Z",
+              "message": "request duration exceeded budget"
+            },
+            {
+              "id": "9b64ded3b935005b77b1",
+              "service": "notify",
+              "time": "2026-10-02T10:02:00Z",
+              "message": "provider rate-limit budget exhausted"
+            }
+          ],
+          "support": [],
+          "expected": [
+            "notify",
+            "provider throttling"
+          ],
+          "family": "provider throttling",
+          "context": "retry",
+          "rationale": "Injected fault and causal log for the source service.",
+          "expected_evidence": [
+            "provider rate-limit budget exhausted"
+          ],
+          "correct": false,
+          "citation_correct": null,
+          "group": "fault-2-5",
+          "split": "test",
+          "cutoff": "2026-10-02T10:05:00Z"
+        },
+        {
+          "ranker": "reference",
+          "incident_id": "incident-056",
+          "input_sha256": "f36dd86f71f3f431f59be149cf0e61e8a22968ec63318183d1ad22907eb03782",
+          "prediction": null,
+          "decision": "no_matches",
+          "evidence": [
+            {
+              "id": "37ff73658e4747fb6278",
+              "service": "dispatch",
+              "time": "2026-10-02T10:01:00Z",
+              "message": "request duration exceeded budget"
+            },
+            {
+              "id": "f45adca39e9b471e73f7",
+              "service": "notify",
+              "time": "2026-10-02T10:02:00Z",
+              "message": "provider rate-limit budget exhausted"
+            },
+            {
+              "id": "b9ab6e428cf2ea822c14",
+              "service": "notify",
+              "time": "2026-10-02T10:03:00Z",
+              "message": "GET /live status=200"
+            }
+          ],
+          "support": [],
+          "expected": [
+            "notify",
+            "provider throttling"
+          ],
+          "family": "provider throttling",
+          "context": "healthy_probe",
+          "rationale": "Injected fault and causal log for the source service.",
+          "expected_evidence": [
+            "provider rate-limit budget exhausted"
+          ],
+          "correct": false,
+          "citation_correct": null,
+          "group": "fault-2-5",
+          "split": "test",
+          "cutoff": "2026-10-02T10:05:00Z"
+        },
+        {
+          "ranker": "reference",
+          "incident_id": "incident-062",
+          "input_sha256": "ef0541306b08c4a509b70274c30298b9ccf17bb375d37a34592db2daf046c123",
+          "prediction": [
+            "signing",
+            "provider throttling"
+          ],
+          "decision": "ranked",
+          "evidence": [
+            {
+              "id": "57d55a86c8810c736d26",
+              "service": "release-api",
+              "time": "2026-10-02T10:01:00Z",
+              "message": "request duration exceeded budget"
+            },
+            {
+              "id": "535080f82c893584ca63",
+              "service": "signing",
+              "time": "2026-10-02T10:02:00Z",
+              "message": "provider response status=429",
+              "event_time": "2026-10-02T10:01:59Z"
+            }
+          ],
+          "support": [
+            "535080f82c893584ca63"
+          ],
+          "expected": [
+            "signing",
+            "provider throttling"
+          ],
+          "family": "provider throttling",
+          "context": "retry",
+          "rationale": "Injected fault and causal log for the source service.",
+          "expected_evidence": [
+            "provider response status=429"
+          ],
+          "correct": true,
+          "citation_correct": true,
+          "group": "fault-2-8",
+          "split": "test",
+          "cutoff": "2026-10-02T10:05:00Z"
+        },
+        {
+          "ranker": "reference",
+          "incident_id": "incident-063",
+          "input_sha256": "9748ab5224d4aa7a473f39da864f497750518939d5b6990240b039ae0944a5d2",
+          "prediction": null,
+          "decision": "nonpositive",
+          "evidence": [
+            {
+              "id": "3c8b7358fd464d737aa3",
+              "service": "release-api",
+              "time": "2026-10-02T10:01:00Z",
+              "message": "request duration exceeded budget"
+            },
+            {
+              "id": "c350f9a6bec973e8371a",
+              "service": "signing",
+              "time": "2026-10-02T10:02:00Z",
+              "message": "provider response status=429",
+              "event_time": "2026-10-02T10:01:59Z"
+            },
+            {
+              "id": "829ebb873ab294679bef",
+              "service": "signing",
+              "time": "2026-10-02T10:03:00Z",
+              "message": "GET /live status=200"
+            }
+          ],
+          "support": [],
+          "expected": [
+            "signing",
+            "provider throttling"
+          ],
+          "family": "provider throttling",
+          "context": "healthy_probe",
+          "rationale": "Injected fault and causal log for the source service.",
+          "expected_evidence": [
+            "provider response status=429"
+          ],
+          "correct": false,
+          "citation_correct": null,
+          "group": "fault-2-8",
+          "split": "test",
+          "cutoff": "2026-10-02T10:05:00Z"
+        },
+        {
+          "ranker": "reference",
+          "incident_id": "incident-069",
+          "input_sha256": "e3c722f4f0c6ac9c5cc120d62d31774b41c402790a85d0cbe7041f1fa64fb40b",
+          "prediction": [
+            "allocator",
+            "memory exhaustion"
+          ],
+          "decision": "ranked",
+          "evidence": [
+            {
+              "id": "93fe8cac37747219302e",
+              "service": "scheduler",
+              "time": "2026-10-02T10:01:00Z",
+              "message": "request duration exceeded budget"
+            },
+            {
+              "id": "ad1e88608b12306b4dc6",
+              "service": "allocator",
+              "time": "2026-10-02T10:02:00Z",
+              "message": "allocation failed in worker",
+              "event_time": "2026-10-02T10:01:59Z"
+            }
+          ],
+          "support": [
+            "ad1e88608b12306b4dc6"
+          ],
+          "expected": [
+            "allocator",
+            "memory exhaustion"
+          ],
+          "family": "memory exhaustion",
+          "context": "retry",
+          "rationale": "Injected fault and causal log for the source service.",
+          "expected_evidence": [
+            "allocation failed in worker"
+          ],
+          "correct": true,
+          "citation_correct": true,
+          "group": "fault-3-2",
+          "split": "test",
+          "cutoff": "2026-10-02T10:05:00Z"
+        },
+        {
+          "ranker": "reference",
+          "incident_id": "incident-070",
+          "input_sha256": "9c4e86ab421ece2c83dbad86b9716e749f5a5b2942a639cf2e6a73d52294c297",
+          "prediction": null,
+          "decision": "nonpositive",
+          "evidence": [
+            {
+              "id": "988cbee95058dbf3019c",
+              "service": "scheduler",
+              "time": "2026-10-02T10:01:00Z",
+              "message": "request duration exceeded budget"
+            },
+            {
+              "id": "d77a493ed852279de637",
+              "service": "allocator",
+              "time": "2026-10-02T10:02:00Z",
+              "message": "allocation failed in worker",
+              "event_time": "2026-10-02T10:01:59Z"
+            },
+            {
+              "id": "750c72d869c4a0bb8a24",
+              "service": "allocator",
+              "time": "2026-10-02T10:03:00Z",
+              "message": "GET /live status=200"
+            }
+          ],
+          "support": [],
+          "expected": [
+            "allocator",
+            "memory exhaustion"
+          ],
+          "family": "memory exhaustion",
+          "context": "healthy_probe",
+          "rationale": "Injected fault and causal log for the source service.",
+          "expected_evidence": [
+            "allocation failed in worker"
+          ],
+          "correct": false,
+          "citation_correct": null,
+          "group": "fault-3-2",
+          "split": "test",
+          "cutoff": "2026-10-02T10:05:00Z"
+        },
+        {
+          "ranker": "reference",
+          "incident_id": "incident-076",
+          "input_sha256": "a5cfe419f474a79f1b136de91f1cade74808598a3e9c3d63e5c4bb621c38d64d",
+          "prediction": null,
+          "decision": "no_matches",
+          "evidence": [
+            {
+              "id": "10bb0449d7e865ece668",
+              "service": "reconciler",
+              "time": "2026-10-02T10:01:00Z",
+              "message": "request duration exceeded budget"
+            },
+            {
+              "id": "96717b5477a9beb19d76",
+              "service": "ledger",
+              "time": "2026-10-02T10:02:00Z",
+              "message": "heap limit exceeded"
+            }
+          ],
+          "support": [],
+          "expected": [
+            "ledger",
+            "memory exhaustion"
+          ],
+          "family": "memory exhaustion",
+          "context": "retry",
+          "rationale": "Injected fault and causal log for the source service.",
+          "expected_evidence": [
+            "heap limit exceeded"
+          ],
+          "correct": false,
+          "citation_correct": null,
+          "group": "fault-3-5",
+          "split": "test",
+          "cutoff": "2026-10-02T10:05:00Z"
+        },
+        {
+          "ranker": "reference",
+          "incident_id": "incident-077",
+          "input_sha256": "281cf6b7bfe855cf6ead81af7a68aaa0bdc78e61b07cabb9d4c2bddf497f27e3",
+          "prediction": null,
+          "decision": "no_matches",
+          "evidence": [
+            {
+              "id": "9d037af94ad6e6f3ec3f",
+              "service": "reconciler",
+              "time": "2026-10-02T10:01:00Z",
+              "message": "request duration exceeded budget"
+            },
+            {
+              "id": "1541e10e7281a65219cf",
+              "service": "ledger",
+              "time": "2026-10-02T10:02:00Z",
+              "message": "heap limit exceeded"
+            },
+            {
+              "id": "a6612719c97c63afa1ea",
+              "service": "ledger",
+              "time": "2026-10-02T10:03:00Z",
+              "message": "GET /live status=200"
+            }
+          ],
+          "support": [],
+          "expected": [
+            "ledger",
+            "memory exhaustion"
+          ],
+          "family": "memory exhaustion",
+          "context": "healthy_probe",
+          "rationale": "Injected fault and causal log for the source service.",
+          "expected_evidence": [
+            "heap limit exceeded"
+          ],
+          "correct": false,
+          "citation_correct": null,
+          "group": "fault-3-5",
+          "split": "test",
+          "cutoff": "2026-10-02T10:05:00Z"
+        },
+        {
+          "ranker": "reference",
+          "incident_id": "incident-083",
+          "input_sha256": "113d96995ab2bdbaa88898af1ec430d03135d6a7a49aef6305636ef68439dc65",
+          "prediction": null,
+          "decision": "no_matches",
+          "evidence": [
+            {
+              "id": "ffe8ef86e4dad41e1ead",
+              "service": "tracking",
+              "time": "2026-10-02T10:01:00Z",
+              "message": "request duration exceeded budget"
+            },
+            {
+              "id": "d1eae5e364c8c223f443",
+              "service": "fulfillment",
+              "time": "2026-10-02T10:02:00Z",
+              "message": "kernel denied anonymous page allocation at cgroup cap",
+              "event_time": "2026-10-02T10:01:59Z"
+            }
+          ],
+          "support": [],
+          "expected": [
+            "fulfillment",
+            "memory exhaustion"
+          ],
+          "family": "memory exhaustion",
+          "context": "retry",
+          "rationale": "Injected fault and causal log for the source service.",
+          "expected_evidence": [
+            "kernel denied anonymous page allocation at cgroup cap"
+          ],
+          "correct": false,
+          "citation_correct": null,
+          "group": "fault-3-8",
+          "split": "test",
+          "cutoff": "2026-10-02T10:05:00Z"
+        },
+        {
+          "ranker": "reference",
+          "incident_id": "incident-084",
+          "input_sha256": "4fc51766cfb1df5d29f97180c2a89261c759ca6ef67561dc67eb4779a473e027",
+          "prediction": null,
+          "decision": "no_matches",
+          "evidence": [
+            {
+              "id": "fb88c971fef43cb8086b",
+              "service": "tracking",
+              "time": "2026-10-02T10:01:00Z",
+              "message": "request duration exceeded budget"
+            },
+            {
+              "id": "27213a3cfae6a0d55971",
+              "service": "fulfillment",
+              "time": "2026-10-02T10:02:00Z",
+              "message": "kernel denied anonymous page allocation at cgroup cap",
+              "event_time": "2026-10-02T10:01:59Z"
+            },
+            {
+              "id": "f943ab992cf0e67f2ef7",
+              "service": "fulfillment",
+              "time": "2026-10-02T10:03:00Z",
+              "message": "GET /live status=200"
+            }
+          ],
+          "support": [],
+          "expected": [
+            "fulfillment",
+            "memory exhaustion"
+          ],
+          "family": "memory exhaustion",
+          "context": "healthy_probe",
+          "rationale": "Injected fault and causal log for the source service.",
+          "expected_evidence": [
+            "kernel denied anonymous page allocation at cgroup cap"
+          ],
+          "correct": false,
+          "citation_correct": null,
+          "group": "fault-3-8",
+          "split": "test",
+          "cutoff": "2026-10-02T10:05:00Z"
+        },
+        {
+          "ranker": "reference",
+          "incident_id": "incident-090",
+          "input_sha256": "e266a2028be45587c89fc1ee8835fb4a3eb277fe62ec1011fdc8b7b98fcb948d",
+          "prediction": [
+            "content",
+            "cache miss burst"
+          ],
+          "decision": "ranked",
+          "evidence": [
+            {
+              "id": "e1e1b3712908385ddd98",
+              "service": "renderer",
+              "time": "2026-10-02T10:01:00Z",
+              "message": "request duration exceeded budget"
+            },
+            {
+              "id": "dde79b554fda609d82bb",
+              "service": "content",
+              "time": "2026-10-02T10:02:00Z",
+              "message": "cache misses surging",
+              "event_time": "2026-10-02T10:01:59Z"
+            }
+          ],
+          "support": [
+            "dde79b554fda609d82bb"
+          ],
+          "expected": [
+            "content",
+            "cache miss burst"
+          ],
+          "family": "cache miss burst",
+          "context": "retry",
+          "rationale": "Injected fault and causal log for the source service.",
+          "expected_evidence": [
+            "cache misses surging"
+          ],
+          "correct": true,
+          "citation_correct": true,
+          "group": "fault-4-2",
+          "split": "test",
+          "cutoff": "2026-10-02T10:05:00Z"
+        },
+        {
+          "ranker": "reference",
+          "incident_id": "incident-091",
+          "input_sha256": "ac9a9156ab5c8a247558d0018efed1a9420285439473b16483cb01ef78a8af8c",
+          "prediction": null,
+          "decision": "nonpositive",
+          "evidence": [
+            {
+              "id": "89110e5b1047e74ae876",
+              "service": "renderer",
+              "time": "2026-10-02T10:01:00Z",
+              "message": "request duration exceeded budget"
+            },
+            {
+              "id": "9b8dfee46f6bbdedf7ec",
+              "service": "content",
+              "time": "2026-10-02T10:02:00Z",
+              "message": "cache misses surging",
+              "event_time": "2026-10-02T10:01:59Z"
+            },
+            {
+              "id": "cfe821f3598b3f12504f",
+              "service": "content",
+              "time": "2026-10-02T10:03:00Z",
+              "message": "GET /live status=200"
+            }
+          ],
+          "support": [],
+          "expected": [
+            "content",
+            "cache miss burst"
+          ],
+          "family": "cache miss burst",
+          "context": "healthy_probe",
+          "rationale": "Injected fault and causal log for the source service.",
+          "expected_evidence": [
+            "cache misses surging"
+          ],
+          "correct": false,
+          "citation_correct": null,
+          "group": "fault-4-2",
+          "split": "test",
+          "cutoff": "2026-10-02T10:05:00Z"
+        },
+        {
+          "ranker": "reference",
+          "incident_id": "incident-097",
+          "input_sha256": "47f4f37ee7d81a376583d21b113140d3b2db2dbf36f303f93c19672c08fc8e15",
+          "prediction": null,
+          "decision": "no_matches",
+          "evidence": [
+            {
+              "id": "6955abc520f3721a65e5",
+              "service": "gateway",
+              "time": "2026-10-02T10:01:00Z",
+              "message": "request duration exceeded budget"
+            },
+            {
+              "id": "02965695ca567388db80",
+              "service": "checkout",
+              "time": "2026-10-02T10:02:00Z",
+              "message": "cache misses spiked"
+            }
+          ],
+          "support": [],
+          "expected": [
+            "checkout",
+            "cache miss burst"
+          ],
+          "family": "cache miss burst",
+          "context": "retry",
+          "rationale": "Injected fault and causal log for the source service.",
+          "expected_evidence": [
+            "cache misses spiked"
+          ],
+          "correct": false,
+          "citation_correct": null,
+          "group": "fault-4-5",
+          "split": "test",
+          "cutoff": "2026-10-02T10:05:00Z"
+        },
+        {
+          "ranker": "reference",
+          "incident_id": "incident-098",
+          "input_sha256": "687280a4c74cea1354f31617257c4c703891989308f9af1352d1233552f04d87",
+          "prediction": null,
+          "decision": "no_matches",
+          "evidence": [
+            {
+              "id": "540051a286ee88fa5234",
+              "service": "gateway",
+              "time": "2026-10-02T10:01:00Z",
+              "message": "request duration exceeded budget"
+            },
+            {
+              "id": "03239fc57facbfd714d5",
+              "service": "checkout",
+              "time": "2026-10-02T10:02:00Z",
+              "message": "cache misses spiked"
+            },
+            {
+              "id": "c8891178b434a707eacf",
+              "service": "checkout",
+              "time": "2026-10-02T10:03:00Z",
+              "message": "GET /live status=200"
+            }
+          ],
+          "support": [],
+          "expected": [
+            "checkout",
+            "cache miss burst"
+          ],
+          "family": "cache miss burst",
+          "context": "healthy_probe",
+          "rationale": "Injected fault and causal log for the source service.",
+          "expected_evidence": [
+            "cache misses spiked"
+          ],
+          "correct": false,
+          "citation_correct": null,
+          "group": "fault-4-5",
+          "split": "test",
+          "cutoff": "2026-10-02T10:05:00Z"
+        },
+        {
+          "ranker": "reference",
+          "incident_id": "incident-104",
+          "input_sha256": "55237da118f1d612c878a7b99f990a8c964914c28085a25d748b88ade5374ab4",
+          "prediction": null,
+          "decision": "no_matches",
+          "evidence": [
+            {
+              "id": "38ca048c519bcccff1c6",
+              "service": "search",
+              "time": "2026-10-02T10:01:00Z",
+              "message": "request duration exceeded budget"
+            },
+            {
+              "id": "d8bf83f2000a3edc3c13",
+              "service": "indexer",
+              "time": "2026-10-02T10:02:00Z",
+              "message": "origin requests tripled after a rolling wave of uncached keys",
+              "event_time": "2026-10-02T10:01:59Z"
+            }
+          ],
+          "support": [],
+          "expected": [
+            "indexer",
+            "cache miss burst"
+          ],
+          "family": "cache miss burst",
+          "context": "retry",
+          "rationale": "Injected fault and causal log for the source service.",
+          "expected_evidence": [
+            "origin requests tripled after a rolling wave of uncached keys"
+          ],
+          "correct": false,
+          "citation_correct": null,
+          "group": "fault-4-8",
+          "split": "test",
+          "cutoff": "2026-10-02T10:05:00Z"
+        },
+        {
+          "ranker": "reference",
+          "incident_id": "incident-105",
+          "input_sha256": "c232a17e342dc5e6be7637be4524a4bf50dc8275f74026655af7e05d2873d929",
+          "prediction": null,
+          "decision": "no_matches",
+          "evidence": [
+            {
+              "id": "e5e7d70995d1fb477558",
+              "service": "search",
+              "time": "2026-10-02T10:01:00Z",
+              "message": "request duration exceeded budget"
+            },
+            {
+              "id": "4592350ff90de2939750",
+              "service": "indexer",
+              "time": "2026-10-02T10:02:00Z",
+              "message": "origin requests tripled after a rolling wave of uncached keys",
+              "event_time": "2026-10-02T10:01:59Z"
+            },
+            {
+              "id": "0614a1d14490fbf8a619",
+              "service": "indexer",
+              "time": "2026-10-02T10:03:00Z",
+              "message": "GET /live status=200"
+            }
+          ],
+          "support": [],
+          "expected": [
+            "indexer",
+            "cache miss burst"
+          ],
+          "family": "cache miss burst",
+          "context": "healthy_probe",
+          "rationale": "Injected fault and causal log for the source service.",
+          "expected_evidence": [
+            "origin requests tripled after a rolling wave of uncached keys"
+          ],
+          "correct": false,
+          "citation_correct": null,
+          "group": "fault-4-8",
+          "split": "test",
+          "cutoff": "2026-10-02T10:05:00Z"
+        },
+        {
+          "ranker": "reference",
+          "incident_id": "incident-112",
+          "input_sha256": "db732167a86e7d0846afbaa04f62786752ee4b38887bb725fe128630900b8cef",
+          "prediction": null,
+          "decision": "no_matches",
+          "evidence": [
+            {
+              "id": "7b583bc029194f1745f6",
+              "service": "fulfillment",
+              "time": "2026-10-02T10:02:00Z",
+              "message": "steady request volume; queue depth unchanged"
+            },
+            {
+              "id": "df64e68c4b96d4876d6c",
+              "service": "tracking",
+              "time": "2026-10-02T10:03:00Z",
+              "message": "certificate expired",
+              "event_time": "2026-10-02T09:50:00Z",
+              "excluded_from_scoring": "stale_source_time"
+            }
+          ],
+          "support": [],
+          "expected": null,
+          "family": "healthy",
+          "context": "healthy",
+          "rationale": "Healthy, opaque, or two equally supported causes.",
+          "expected_evidence": [],
+          "correct": true,
+          "citation_correct": null,
+          "group": "indeterminate-2",
+          "split": "test",
+          "cutoff": "2026-10-02T10:05:00Z"
+        },
+        {
+          "ranker": "reference",
+          "incident_id": "incident-113",
+          "input_sha256": "a05a28a44ddc4b62a5e1028e238934e5bac83fafbbf405a3433134d1993867d4",
+          "prediction": null,
+          "decision": "no_matches",
+          "evidence": [
+            {
+              "id": "948229340aca25081509",
+              "service": "fulfillment",
+              "time": "2026-10-02T10:02:00Z",
+              "message": "one request failed with internal status"
+            }
+          ],
+          "support": [],
+          "expected": null,
+          "family": "opaque",
+          "context": "opaque",
+          "rationale": "Healthy, opaque, or two equally supported causes.",
+          "expected_evidence": [],
+          "correct": true,
+          "citation_correct": null,
+          "group": "indeterminate-2",
+          "split": "test",
+          "cutoff": "2026-10-02T10:05:00Z"
+        },
+        {
+          "ranker": "reference",
+          "incident_id": "incident-114",
+          "input_sha256": "ce3f09c3a7efec4ae8ec801112ede38b5ccca386df01feb0187889eb80b23539",
+          "prediction": null,
+          "decision": "tie",
+          "evidence": [
+            {
+              "id": "edbfa2bae9bed667b79a",
+              "service": "fulfillment",
+              "time": "2026-10-02T10:02:00Z",
+              "message": "database wait and memory pressure were both present"
+            },
+            {
+              "id": "1b226d190ba90d1467ba",
+              "service": "fulfillment",
+              "time": "2026-10-02T10:03:00Z",
+              "message": "pool acquire timed out"
+            },
+            {
+              "id": "ea0b1043e1519773e2ad",
+              "service": "tracking",
+              "time": "2026-10-02T10:03:00Z",
+              "message": "OOMKilled"
+            }
+          ],
+          "support": [],
+          "expected": null,
+          "family": "ambiguous",
+          "context": "ambiguous",
+          "rationale": "Healthy, opaque, or two equally supported causes.",
+          "expected_evidence": [],
+          "correct": true,
+          "citation_correct": null,
+          "group": "indeterminate-2",
+          "split": "test",
+          "cutoff": "2026-10-02T10:05:00Z"
+        },
+        {
+          "ranker": "reference",
+          "incident_id": "incident-121",
+          "input_sha256": "a50d70f1645b8b24c4137b960dde6de4ab10ddcd3ea74c393741fd2eaa0497a0",
+          "prediction": null,
+          "decision": "no_matches",
+          "evidence": [
+            {
+              "id": "268bf7e518dd0b53ab52",
+              "service": "allocator",
+              "time": "2026-10-02T10:02:00Z",
+              "message": "steady request volume; queue depth unchanged"
+            },
+            {
+              "id": "f9ded378ff118ff45a51",
+              "service": "scheduler",
+              "time": "2026-10-02T10:03:00Z",
+              "message": "certificate expired",
+              "event_time": "2026-10-02T09:50:00Z",
+              "excluded_from_scoring": "stale_source_time"
+            }
+          ],
+          "support": [],
+          "expected": null,
+          "family": "healthy",
+          "context": "healthy",
+          "rationale": "Healthy, opaque, or two equally supported causes.",
+          "expected_evidence": [],
+          "correct": true,
+          "citation_correct": null,
+          "group": "indeterminate-5",
+          "split": "test",
+          "cutoff": "2026-10-02T10:05:00Z"
+        },
+        {
+          "ranker": "reference",
+          "incident_id": "incident-122",
+          "input_sha256": "9819df64c1201c09e9c50767ea84c3b235efad10e2d1cbed9799959322e5be5d",
+          "prediction": null,
+          "decision": "no_matches",
+          "evidence": [
+            {
+              "id": "8d1e7976931e38bc5d71",
+              "service": "allocator",
+              "time": "2026-10-02T10:02:00Z",
+              "message": "one request failed with internal status"
+            }
+          ],
+          "support": [],
+          "expected": null,
+          "family": "opaque",
+          "context": "opaque",
+          "rationale": "Healthy, opaque, or two equally supported causes.",
+          "expected_evidence": [],
+          "correct": true,
+          "citation_correct": null,
+          "group": "indeterminate-5",
+          "split": "test",
+          "cutoff": "2026-10-02T10:05:00Z"
+        },
+        {
+          "ranker": "reference",
+          "incident_id": "incident-123",
+          "input_sha256": "28448f9144c7b6676fcb68ecb8bc53667d2448cee3073be977847f3fa04eb53b",
+          "prediction": null,
+          "decision": "tie",
+          "evidence": [
+            {
+              "id": "7243f08df8d9b235b391",
+              "service": "allocator",
+              "time": "2026-10-02T10:02:00Z",
+              "message": "database wait and memory pressure were both present"
+            },
+            {
+              "id": "d86e708d9bbfbff60263",
+              "service": "allocator",
+              "time": "2026-10-02T10:03:00Z",
+              "message": "pool acquire timed out"
+            },
+            {
+              "id": "3d10c6154d1afd8c6dbd",
+              "service": "scheduler",
+              "time": "2026-10-02T10:03:00Z",
+              "message": "OOMKilled"
+            }
+          ],
+          "support": [],
+          "expected": null,
+          "family": "ambiguous",
+          "context": "ambiguous",
+          "rationale": "Healthy, opaque, or two equally supported causes.",
+          "expected_evidence": [],
+          "correct": true,
+          "citation_correct": null,
+          "group": "indeterminate-5",
+          "split": "test",
+          "cutoff": "2026-10-02T10:05:00Z"
+        },
+        {
+          "ranker": "reference",
+          "incident_id": "incident-130",
+          "input_sha256": "3b7cdaeb9e9fe86adba2074c10085d7985211b5587caf78ed6d4c5cc9f8dec67",
+          "prediction": null,
+          "decision": "no_matches",
+          "evidence": [
+            {
+              "id": "beb2d219129afe0ec991",
+              "service": "ledger",
+              "time": "2026-10-02T10:02:00Z",
+              "message": "steady request volume; queue depth unchanged"
+            },
+            {
+              "id": "c5e0ff562c3c8d915112",
+              "service": "reconciler",
+              "time": "2026-10-02T10:03:00Z",
+              "message": "certificate expired",
+              "event_time": "2026-10-02T09:50:00Z",
+              "excluded_from_scoring": "stale_source_time"
+            }
+          ],
+          "support": [],
+          "expected": null,
+          "family": "healthy",
+          "context": "healthy",
+          "rationale": "Healthy, opaque, or two equally supported causes.",
+          "expected_evidence": [],
+          "correct": true,
+          "citation_correct": null,
+          "group": "indeterminate-8",
+          "split": "test",
+          "cutoff": "2026-10-02T10:05:00Z"
+        },
+        {
+          "ranker": "reference",
+          "incident_id": "incident-131",
+          "input_sha256": "b3f87e28b598a7b97c5f0e32b469c1bcc07a5e8f857dcadbb75e77ccedec54c9",
+          "prediction": null,
+          "decision": "no_matches",
+          "evidence": [
+            {
+              "id": "8e3e0075cbf39a96de6f",
+              "service": "ledger",
+              "time": "2026-10-02T10:02:00Z",
+              "message": "one request failed with internal status"
+            }
+          ],
+          "support": [],
+          "expected": null,
+          "family": "opaque",
+          "context": "opaque",
+          "rationale": "Healthy, opaque, or two equally supported causes.",
+          "expected_evidence": [],
+          "correct": true,
+          "citation_correct": null,
+          "group": "indeterminate-8",
+          "split": "test",
+          "cutoff": "2026-10-02T10:05:00Z"
+        },
+        {
+          "ranker": "reference",
+          "incident_id": "incident-132",
+          "input_sha256": "8f3773528354ab70ca67cb49bbf5a8b60c55b7ffa2eac8e4435e9aab147a5402",
+          "prediction": null,
+          "decision": "tie",
+          "evidence": [
+            {
+              "id": "37ad042d5461cd23b09c",
+              "service": "ledger",
+              "time": "2026-10-02T10:02:00Z",
+              "message": "database wait and memory pressure were both present"
+            },
+            {
+              "id": "3136065b9774268c348b",
+              "service": "ledger",
+              "time": "2026-10-02T10:03:00Z",
+              "message": "pool acquire timed out"
+            },
+            {
+              "id": "f8e8b9b8effda756377a",
+              "service": "reconciler",
+              "time": "2026-10-02T10:03:00Z",
+              "message": "OOMKilled"
+            }
+          ],
+          "support": [],
+          "expected": null,
+          "family": "ambiguous",
+          "context": "ambiguous",
+          "rationale": "Healthy, opaque, or two equally supported causes.",
+          "expected_evidence": [],
+          "correct": true,
+          "citation_correct": null,
+          "group": "indeterminate-8",
+          "split": "test",
+          "cutoff": "2026-10-02T10:05:00Z"
+        }
+      ]
+    },
+    "candidate": {
+      "metrics": {
+        "cases": 39,
+        "answerable": 30,
+        "answered": 24,
+        "top1_hits": 24,
+        "correct_among_answered": 24,
+        "appropriate_abstentions": 9,
+        "wrong_services": 0,
+        "wrong_mechanisms": 0,
+        "healthy": 3,
+        "healthy_false_diagnoses": 0,
+        "correct_citations": 24,
+        "citation_opportunities": 24,
+        "decisions": {
+          "ranked": 24,
+          "no_matches": 12,
+          "tie": 3
+        }
+      },
+      "families": {
+        "ambiguous": {
+          "cases": 3,
+          "answerable": 0,
+          "answered": 0,
+          "top1_hits": 0,
+          "correct_among_answered": 0,
+          "appropriate_abstentions": 3,
+          "wrong_services": 0,
+          "wrong_mechanisms": 0,
+          "healthy": 0,
+          "healthy_false_diagnoses": 0,
+          "correct_citations": 0,
+          "citation_opportunities": 0,
+          "decisions": {
+            "tie": 3
+          }
+        },
+        "cache miss burst": {
+          "cases": 6,
+          "answerable": 6,
+          "answered": 4,
+          "top1_hits": 4,
+          "correct_among_answered": 4,
+          "appropriate_abstentions": 0,
+          "wrong_services": 0,
+          "wrong_mechanisms": 0,
+          "healthy": 0,
+          "healthy_false_diagnoses": 0,
+          "correct_citations": 4,
+          "citation_opportunities": 4,
+          "decisions": {
+            "ranked": 4,
+            "no_matches": 2
+          }
+        },
+        "connection pool exhaustion": {
+          "cases": 6,
+          "answerable": 6,
+          "answered": 4,
+          "top1_hits": 4,
+          "correct_among_answered": 4,
+          "appropriate_abstentions": 0,
+          "wrong_services": 0,
+          "wrong_mechanisms": 0,
+          "healthy": 0,
+          "healthy_false_diagnoses": 0,
+          "correct_citations": 4,
+          "citation_opportunities": 4,
+          "decisions": {
+            "ranked": 4,
+            "no_matches": 2
+          }
+        },
+        "expired certificate": {
+          "cases": 6,
+          "answerable": 6,
+          "answered": 6,
+          "top1_hits": 6,
+          "correct_among_answered": 6,
+          "appropriate_abstentions": 0,
+          "wrong_services": 0,
+          "wrong_mechanisms": 0,
+          "healthy": 0,
+          "healthy_false_diagnoses": 0,
+          "correct_citations": 6,
+          "citation_opportunities": 6,
+          "decisions": {
+            "ranked": 6
+          }
+        },
+        "healthy": {
+          "cases": 3,
+          "answerable": 0,
+          "answered": 0,
+          "top1_hits": 0,
+          "correct_among_answered": 0,
+          "appropriate_abstentions": 3,
+          "wrong_services": 0,
+          "wrong_mechanisms": 0,
+          "healthy": 3,
+          "healthy_false_diagnoses": 0,
+          "correct_citations": 0,
+          "citation_opportunities": 0,
+          "decisions": {
+            "no_matches": 3
+          }
+        },
+        "memory exhaustion": {
+          "cases": 6,
+          "answerable": 6,
+          "answered": 4,
+          "top1_hits": 4,
+          "correct_among_answered": 4,
+          "appropriate_abstentions": 0,
+          "wrong_services": 0,
+          "wrong_mechanisms": 0,
+          "healthy": 0,
+          "healthy_false_diagnoses": 0,
+          "correct_citations": 4,
+          "citation_opportunities": 4,
+          "decisions": {
+            "ranked": 4,
+            "no_matches": 2
+          }
+        },
+        "opaque": {
+          "cases": 3,
+          "answerable": 0,
+          "answered": 0,
+          "top1_hits": 0,
+          "correct_among_answered": 0,
+          "appropriate_abstentions": 3,
+          "wrong_services": 0,
+          "wrong_mechanisms": 0,
+          "healthy": 0,
+          "healthy_false_diagnoses": 0,
+          "correct_citations": 0,
+          "citation_opportunities": 0,
+          "decisions": {
+            "no_matches": 3
+          }
+        },
+        "provider throttling": {
+          "cases": 6,
+          "answerable": 6,
+          "answered": 6,
+          "top1_hits": 6,
+          "correct_among_answered": 6,
+          "appropriate_abstentions": 0,
+          "wrong_services": 0,
+          "wrong_mechanisms": 0,
+          "healthy": 0,
+          "healthy_false_diagnoses": 0,
+          "correct_citations": 6,
+          "citation_opportunities": 6,
+          "decisions": {
+            "ranked": 6
+          }
+        }
+      },
+      "cases": [
+        {
+          "ranker": "candidate",
+          "incident_id": "incident-006",
+          "input_sha256": "454ac9220c6b1eb24651d317e906e726f9f1216da19c6dea95b19ca0157c22bb",
+          "prediction": [
+            "fulfillment",
+            "connection pool exhaustion"
+          ],
+          "decision": "ranked",
+          "evidence": [
+            {
+              "id": "6deeef9916b1c2907f3e",
+              "service": "tracking",
+              "time": "2026-10-02T10:01:00Z",
+              "message": "request duration exceeded budget"
+            },
+            {
+              "id": "14acf75792ea580bb65e",
+              "service": "fulfillment",
+              "time": "2026-10-02T10:02:00Z",
+              "message": "database connection checkout deadline exceeded",
+              "event_time": "2026-10-02T10:01:59Z"
+            }
+          ],
+          "support": [
+            "14acf75792ea580bb65e"
+          ],
+          "expected": [
+            "fulfillment",
+            "connection pool exhaustion"
+          ],
+          "family": "connection pool exhaustion",
+          "context": "retry",
+          "rationale": "Injected fault and causal log for the source service.",
+          "expected_evidence": [
+            "database connection checkout deadline exceeded"
+          ],
+          "correct": true,
+          "citation_correct": true,
+          "group": "fault-0-2",
+          "split": "test",
+          "cutoff": "2026-10-02T10:05:00Z"
+        },
+        {
+          "ranker": "candidate",
+          "incident_id": "incident-007",
+          "input_sha256": "421ca9b1b71e790a018c24ee3cd94065c67662d84da5b4c8f645410b0cf46d94",
+          "prediction": [
+            "fulfillment",
+            "connection pool exhaustion"
+          ],
+          "decision": "ranked",
+          "evidence": [
+            {
+              "id": "92d40a3d8686f508e111",
+              "service": "tracking",
+              "time": "2026-10-02T10:01:00Z",
+              "message": "request duration exceeded budget"
+            },
+            {
+              "id": "16fb7040ec59e3967694",
+              "service": "fulfillment",
+              "time": "2026-10-02T10:02:00Z",
+              "message": "database connection checkout deadline exceeded",
+              "event_time": "2026-10-02T10:01:59Z"
+            },
+            {
+              "id": "bd557e84664206467959",
+              "service": "fulfillment",
+              "time": "2026-10-02T10:03:00Z",
+              "message": "GET /live status=200"
+            }
+          ],
+          "support": [
+            "16fb7040ec59e3967694"
+          ],
+          "expected": [
+            "fulfillment",
+            "connection pool exhaustion"
+          ],
+          "family": "connection pool exhaustion",
+          "context": "healthy_probe",
+          "rationale": "Injected fault and causal log for the source service.",
+          "expected_evidence": [
+            "database connection checkout deadline exceeded"
+          ],
+          "correct": true,
+          "citation_correct": true,
+          "group": "fault-0-2",
+          "split": "test",
+          "cutoff": "2026-10-02T10:05:00Z"
+        },
+        {
+          "ranker": "candidate",
+          "incident_id": "incident-013",
+          "input_sha256": "05526b79736512cf56a20189873efec753d1fa9448ca40d74f1454fe99defd19",
+          "prediction": [
+            "allocator",
+            "connection pool exhaustion"
+          ],
+          "decision": "ranked",
+          "evidence": [
+            {
+              "id": "369ce7fcc020bb6929bf",
+              "service": "scheduler",
+              "time": "2026-10-02T10:01:00Z",
+              "message": "request duration exceeded budget"
+            },
+            {
+              "id": "d011856eb59bade43f91",
+              "service": "allocator",
+              "time": "2026-10-02T10:02:00Z",
+              "message": "no idle connections"
+            }
+          ],
+          "support": [
+            "d011856eb59bade43f91"
+          ],
+          "expected": [
+            "allocator",
+            "connection pool exhaustion"
+          ],
+          "family": "connection pool exhaustion",
+          "context": "retry",
+          "rationale": "Injected fault and causal log for the source service.",
+          "expected_evidence": [
+            "no idle connections"
+          ],
+          "correct": true,
+          "citation_correct": true,
+          "group": "fault-0-5",
+          "split": "test",
+          "cutoff": "2026-10-02T10:05:00Z"
+        },
+        {
+          "ranker": "candidate",
+          "incident_id": "incident-014",
+          "input_sha256": "afe9cfe3875f08a10631c6826d4a181b46c4b08ca9d9e6453b746a49f7bed913",
+          "prediction": [
+            "allocator",
+            "connection pool exhaustion"
+          ],
+          "decision": "ranked",
+          "evidence": [
+            {
+              "id": "ee2473d8ad921e870181",
+              "service": "scheduler",
+              "time": "2026-10-02T10:01:00Z",
+              "message": "request duration exceeded budget"
+            },
+            {
+              "id": "5c260712e2fb86e60b06",
+              "service": "allocator",
+              "time": "2026-10-02T10:02:00Z",
+              "message": "no idle connections"
+            },
+            {
+              "id": "745ac07f2fe55507ced9",
+              "service": "allocator",
+              "time": "2026-10-02T10:03:00Z",
+              "message": "GET /live status=200"
+            }
+          ],
+          "support": [
+            "5c260712e2fb86e60b06"
+          ],
+          "expected": [
+            "allocator",
+            "connection pool exhaustion"
+          ],
+          "family": "connection pool exhaustion",
+          "context": "healthy_probe",
+          "rationale": "Injected fault and causal log for the source service.",
+          "expected_evidence": [
+            "no idle connections"
+          ],
+          "correct": true,
+          "citation_correct": true,
+          "group": "fault-0-5",
+          "split": "test",
+          "cutoff": "2026-10-02T10:05:00Z"
+        },
+        {
+          "ranker": "candidate",
+          "incident_id": "incident-020",
+          "input_sha256": "d28903a3415a91d4f1b7aa66b98715dbe6647ebcf22963e0b5ec4dd59c144911",
+          "prediction": null,
+          "decision": "no_matches",
+          "evidence": [
+            {
+              "id": "30edb4ff9f082d9e3862",
+              "service": "reconciler",
+              "time": "2026-10-02T10:01:00Z",
+              "message": "request duration exceeded budget"
+            },
+            {
+              "id": "42963d510d0b8c024176",
+              "service": "ledger",
+              "time": "2026-10-02T10:02:00Z",
+              "message": "pool leases stalled with every slot borrowed",
+              "event_time": "2026-10-02T10:01:59Z"
+            }
+          ],
+          "support": [],
+          "expected": [
+            "ledger",
+            "connection pool exhaustion"
+          ],
+          "family": "connection pool exhaustion",
+          "context": "retry",
+          "rationale": "Injected fault and causal log for the source service.",
+          "expected_evidence": [
+            "pool leases stalled with every slot borrowed"
+          ],
+          "correct": false,
+          "citation_correct": null,
+          "group": "fault-0-8",
+          "split": "test",
+          "cutoff": "2026-10-02T10:05:00Z"
+        },
+        {
+          "ranker": "candidate",
+          "incident_id": "incident-021",
+          "input_sha256": "d7a413ca9a050123d859153c9e2c2b05ba7c7c5eefb0b421d388fec6d9241807",
+          "prediction": null,
+          "decision": "no_matches",
+          "evidence": [
+            {
+              "id": "679a1ff1223c4ab80a72",
+              "service": "reconciler",
+              "time": "2026-10-02T10:01:00Z",
+              "message": "request duration exceeded budget"
+            },
+            {
+              "id": "a978400172d467bfdb3c",
+              "service": "ledger",
+              "time": "2026-10-02T10:02:00Z",
+              "message": "pool leases stalled with every slot borrowed",
+              "event_time": "2026-10-02T10:01:59Z"
+            },
+            {
+              "id": "ccd52a475c03b8b82528",
+              "service": "ledger",
+              "time": "2026-10-02T10:03:00Z",
+              "message": "GET /live status=200"
+            }
+          ],
+          "support": [],
+          "expected": [
+            "ledger",
+            "connection pool exhaustion"
+          ],
+          "family": "connection pool exhaustion",
+          "context": "healthy_probe",
+          "rationale": "Injected fault and causal log for the source service.",
+          "expected_evidence": [
+            "pool leases stalled with every slot borrowed"
+          ],
+          "correct": false,
+          "citation_correct": null,
+          "group": "fault-0-8",
+          "split": "test",
+          "cutoff": "2026-10-02T10:05:00Z"
+        },
+        {
+          "ranker": "candidate",
+          "incident_id": "incident-027",
+          "input_sha256": "d862b97e20c5af6f6f0f4a0f38760ec8f233a69af885a1b6c551ccd98ac0e9d1",
+          "prediction": [
+            "indexer",
+            "expired certificate"
+          ],
+          "decision": "ranked",
+          "evidence": [
+            {
+              "id": "35103d743e78a6da4cdf",
+              "service": "search",
+              "time": "2026-10-02T10:01:00Z",
+              "message": "request duration exceeded budget"
+            },
+            {
+              "id": "fa6573fdb54520f6f367",
+              "service": "indexer",
+              "time": "2026-10-02T10:02:00Z",
+              "message": "certificate has expired",
+              "event_time": "2026-10-02T10:01:59Z"
+            }
+          ],
+          "support": [
+            "fa6573fdb54520f6f367"
+          ],
+          "expected": [
+            "indexer",
+            "expired certificate"
+          ],
+          "family": "expired certificate",
+          "context": "retry",
+          "rationale": "Injected fault and causal log for the source service.",
+          "expected_evidence": [
+            "certificate has expired"
+          ],
+          "correct": true,
+          "citation_correct": true,
+          "group": "fault-1-2",
+          "split": "test",
+          "cutoff": "2026-10-02T10:05:00Z"
+        },
+        {
+          "ranker": "candidate",
+          "incident_id": "incident-028",
+          "input_sha256": "0a6fa5ac350aa33b4fad2540486b0676085157a3541b07eeb640d7c016f0fb8f",
+          "prediction": [
+            "indexer",
+            "expired certificate"
+          ],
+          "decision": "ranked",
+          "evidence": [
+            {
+              "id": "b56906f34c91899f6ea4",
+              "service": "search",
+              "time": "2026-10-02T10:01:00Z",
+              "message": "request duration exceeded budget"
+            },
+            {
+              "id": "3a19d866e5e6b22f4c07",
+              "service": "indexer",
+              "time": "2026-10-02T10:02:00Z",
+              "message": "certificate has expired",
+              "event_time": "2026-10-02T10:01:59Z"
+            },
+            {
+              "id": "349515452ead41cde042",
+              "service": "indexer",
+              "time": "2026-10-02T10:03:00Z",
+              "message": "GET /live status=200"
+            }
+          ],
+          "support": [
+            "3a19d866e5e6b22f4c07"
+          ],
+          "expected": [
+            "indexer",
+            "expired certificate"
+          ],
+          "family": "expired certificate",
+          "context": "healthy_probe",
+          "rationale": "Injected fault and causal log for the source service.",
+          "expected_evidence": [
+            "certificate has expired"
+          ],
+          "correct": true,
+          "citation_correct": true,
+          "group": "fault-1-2",
+          "split": "test",
+          "cutoff": "2026-10-02T10:05:00Z"
+        },
+        {
+          "ranker": "candidate",
+          "incident_id": "incident-034",
+          "input_sha256": "6d3b89ae592cae4de9b8d5ff288632e5395de9bf194065e2d89a8222a45901e3",
+          "prediction": [
+            "content",
+            "expired certificate"
+          ],
+          "decision": "ranked",
+          "evidence": [
+            {
+              "id": "3c0d288a3ee8c1787912",
+              "service": "renderer",
+              "time": "2026-10-02T10:01:00Z",
+              "message": "request duration exceeded budget"
+            },
+            {
+              "id": "22504a2e9a59856e4de4",
+              "service": "content",
+              "time": "2026-10-02T10:02:00Z",
+              "message": "TLS peer certificate notAfter exceeded"
+            }
+          ],
+          "support": [
+            "22504a2e9a59856e4de4"
+          ],
+          "expected": [
+            "content",
+            "expired certificate"
+          ],
+          "family": "expired certificate",
+          "context": "retry",
+          "rationale": "Injected fault and causal log for the source service.",
+          "expected_evidence": [
+            "TLS peer certificate notAfter exceeded"
+          ],
+          "correct": true,
+          "citation_correct": true,
+          "group": "fault-1-5",
+          "split": "test",
+          "cutoff": "2026-10-02T10:05:00Z"
+        },
+        {
+          "ranker": "candidate",
+          "incident_id": "incident-035",
+          "input_sha256": "6adad3cd5bfe884f7e39dea653cb663786b7cc5624572530f5632c489563e490",
+          "prediction": [
+            "content",
+            "expired certificate"
+          ],
+          "decision": "ranked",
+          "evidence": [
+            {
+              "id": "e20c6df71c24f024b9fe",
+              "service": "renderer",
+              "time": "2026-10-02T10:01:00Z",
+              "message": "request duration exceeded budget"
+            },
+            {
+              "id": "c933ce1e82736c450038",
+              "service": "content",
+              "time": "2026-10-02T10:02:00Z",
+              "message": "TLS peer certificate notAfter exceeded"
+            },
+            {
+              "id": "47f3dedf30445e0366e1",
+              "service": "content",
+              "time": "2026-10-02T10:03:00Z",
+              "message": "GET /live status=200"
+            }
+          ],
+          "support": [
+            "c933ce1e82736c450038"
+          ],
+          "expected": [
+            "content",
+            "expired certificate"
+          ],
+          "family": "expired certificate",
+          "context": "healthy_probe",
+          "rationale": "Injected fault and causal log for the source service.",
+          "expected_evidence": [
+            "TLS peer certificate notAfter exceeded"
+          ],
+          "correct": true,
+          "citation_correct": true,
+          "group": "fault-1-5",
+          "split": "test",
+          "cutoff": "2026-10-02T10:05:00Z"
+        },
+        {
+          "ranker": "candidate",
+          "incident_id": "incident-041",
+          "input_sha256": "d959fc575de50a06c41707f765189cd82859f910ab7c897be2f0caa1e260467a",
+          "prediction": [
+            "checkout",
+            "expired certificate"
+          ],
+          "decision": "ranked",
+          "evidence": [
+            {
+              "id": "e737c1f76931adcea6ee",
+              "service": "gateway",
+              "time": "2026-10-02T10:01:00Z",
+              "message": "request duration exceeded budget"
+            },
+            {
+              "id": "6d80a204dae6df85b6b3",
+              "service": "checkout",
+              "time": "2026-10-02T10:02:00Z",
+              "message": "TLS handshake failed: peer certificate validity ended last night",
+              "event_time": "2026-10-02T10:01:59Z"
+            }
+          ],
+          "support": [
+            "6d80a204dae6df85b6b3"
+          ],
+          "expected": [
+            "checkout",
+            "expired certificate"
+          ],
+          "family": "expired certificate",
+          "context": "retry",
+          "rationale": "Injected fault and causal log for the source service.",
+          "expected_evidence": [
+            "TLS handshake failed: peer certificate validity ended last night"
+          ],
+          "correct": true,
+          "citation_correct": true,
+          "group": "fault-1-8",
+          "split": "test",
+          "cutoff": "2026-10-02T10:05:00Z"
+        },
+        {
+          "ranker": "candidate",
+          "incident_id": "incident-042",
+          "input_sha256": "2deb5c4a37518381996bd308bafb1d58716152095ea3056422a989bc1d127173",
+          "prediction": [
+            "checkout",
+            "expired certificate"
+          ],
+          "decision": "ranked",
+          "evidence": [
+            {
+              "id": "786f707152b0a7bbe1fa",
+              "service": "gateway",
+              "time": "2026-10-02T10:01:00Z",
+              "message": "request duration exceeded budget"
+            },
+            {
+              "id": "0bd79200a3186d8651d0",
+              "service": "checkout",
+              "time": "2026-10-02T10:02:00Z",
+              "message": "TLS handshake failed: peer certificate validity ended last night",
+              "event_time": "2026-10-02T10:01:59Z"
+            },
+            {
+              "id": "4898d942973d148914f8",
+              "service": "checkout",
+              "time": "2026-10-02T10:03:00Z",
+              "message": "GET /live status=200"
+            }
+          ],
+          "support": [
+            "0bd79200a3186d8651d0"
+          ],
+          "expected": [
+            "checkout",
+            "expired certificate"
+          ],
+          "family": "expired certificate",
+          "context": "healthy_probe",
+          "rationale": "Injected fault and causal log for the source service.",
+          "expected_evidence": [
+            "TLS handshake failed: peer certificate validity ended last night"
+          ],
+          "correct": true,
+          "citation_correct": true,
+          "group": "fault-1-8",
+          "split": "test",
+          "cutoff": "2026-10-02T10:05:00Z"
+        },
+        {
+          "ranker": "candidate",
+          "incident_id": "incident-048",
+          "input_sha256": "6bb6ffc1300371cea1f3effe401d08dc262dd9fe93bb0201aea0b533bf700934",
+          "prediction": [
+            "pricing",
+            "provider throttling"
+          ],
+          "decision": "ranked",
+          "evidence": [
+            {
+              "id": "b10f8448d1f0d8220897",
+              "service": "catalog",
+              "time": "2026-10-02T10:01:00Z",
+              "message": "request duration exceeded budget"
+            },
+            {
+              "id": "05c14d45574448a79e34",
+              "service": "pricing",
+              "time": "2026-10-02T10:02:00Z",
+              "message": "too many requests from upstream",
+              "event_time": "2026-10-02T10:01:59Z"
+            }
+          ],
+          "support": [
+            "05c14d45574448a79e34"
+          ],
+          "expected": [
+            "pricing",
+            "provider throttling"
+          ],
+          "family": "provider throttling",
+          "context": "retry",
+          "rationale": "Injected fault and causal log for the source service.",
+          "expected_evidence": [
+            "too many requests from upstream"
+          ],
+          "correct": true,
+          "citation_correct": true,
+          "group": "fault-2-2",
+          "split": "test",
+          "cutoff": "2026-10-02T10:05:00Z"
+        },
+        {
+          "ranker": "candidate",
+          "incident_id": "incident-049",
+          "input_sha256": "ee8546c8828a2a47018f999852af567e5bbf77e7a1269415682d1dc84ac567b9",
+          "prediction": [
+            "pricing",
+            "provider throttling"
+          ],
+          "decision": "ranked",
+          "evidence": [
+            {
+              "id": "46edadbac2987388a19d",
+              "service": "catalog",
+              "time": "2026-10-02T10:01:00Z",
+              "message": "request duration exceeded budget"
+            },
+            {
+              "id": "ff31f88f91d9039c9c26",
+              "service": "pricing",
+              "time": "2026-10-02T10:02:00Z",
+              "message": "too many requests from upstream",
+              "event_time": "2026-10-02T10:01:59Z"
+            },
+            {
+              "id": "f2f5f0334be960d5568a",
+              "service": "pricing",
+              "time": "2026-10-02T10:03:00Z",
+              "message": "GET /live status=200"
+            }
+          ],
+          "support": [
+            "ff31f88f91d9039c9c26"
+          ],
+          "expected": [
+            "pricing",
+            "provider throttling"
+          ],
+          "family": "provider throttling",
+          "context": "healthy_probe",
+          "rationale": "Injected fault and causal log for the source service.",
+          "expected_evidence": [
+            "too many requests from upstream"
+          ],
+          "correct": true,
+          "citation_correct": true,
+          "group": "fault-2-2",
+          "split": "test",
+          "cutoff": "2026-10-02T10:05:00Z"
+        },
+        {
+          "ranker": "candidate",
+          "incident_id": "incident-055",
+          "input_sha256": "34bfa4d8176759f766ccae0cf1100a0298a4019f1feb8cf58fb220619b5ee738",
+          "prediction": [
+            "notify",
+            "provider throttling"
+          ],
+          "decision": "ranked",
+          "evidence": [
+            {
+              "id": "ce81ea7451d1eb95b020",
+              "service": "dispatch",
+              "time": "2026-10-02T10:01:00Z",
+              "message": "request duration exceeded budget"
+            },
+            {
+              "id": "9b64ded3b935005b77b1",
+              "service": "notify",
+              "time": "2026-10-02T10:02:00Z",
+              "message": "provider rate-limit budget exhausted"
+            }
+          ],
+          "support": [
+            "9b64ded3b935005b77b1"
+          ],
+          "expected": [
+            "notify",
+            "provider throttling"
+          ],
+          "family": "provider throttling",
+          "context": "retry",
+          "rationale": "Injected fault and causal log for the source service.",
+          "expected_evidence": [
+            "provider rate-limit budget exhausted"
+          ],
+          "correct": true,
+          "citation_correct": true,
+          "group": "fault-2-5",
+          "split": "test",
+          "cutoff": "2026-10-02T10:05:00Z"
+        },
+        {
+          "ranker": "candidate",
+          "incident_id": "incident-056",
+          "input_sha256": "f36dd86f71f3f431f59be149cf0e61e8a22968ec63318183d1ad22907eb03782",
+          "prediction": [
+            "notify",
+            "provider throttling"
+          ],
+          "decision": "ranked",
+          "evidence": [
+            {
+              "id": "37ff73658e4747fb6278",
+              "service": "dispatch",
+              "time": "2026-10-02T10:01:00Z",
+              "message": "request duration exceeded budget"
+            },
+            {
+              "id": "f45adca39e9b471e73f7",
+              "service": "notify",
+              "time": "2026-10-02T10:02:00Z",
+              "message": "provider rate-limit budget exhausted"
+            },
+            {
+              "id": "b9ab6e428cf2ea822c14",
+              "service": "notify",
+              "time": "2026-10-02T10:03:00Z",
+              "message": "GET /live status=200"
+            }
+          ],
+          "support": [
+            "f45adca39e9b471e73f7"
+          ],
+          "expected": [
+            "notify",
+            "provider throttling"
+          ],
+          "family": "provider throttling",
+          "context": "healthy_probe",
+          "rationale": "Injected fault and causal log for the source service.",
+          "expected_evidence": [
+            "provider rate-limit budget exhausted"
+          ],
+          "correct": true,
+          "citation_correct": true,
+          "group": "fault-2-5",
+          "split": "test",
+          "cutoff": "2026-10-02T10:05:00Z"
+        },
+        {
+          "ranker": "candidate",
+          "incident_id": "incident-062",
+          "input_sha256": "ef0541306b08c4a509b70274c30298b9ccf17bb375d37a34592db2daf046c123",
+          "prediction": [
+            "signing",
+            "provider throttling"
+          ],
+          "decision": "ranked",
+          "evidence": [
+            {
+              "id": "57d55a86c8810c736d26",
+              "service": "release-api",
+              "time": "2026-10-02T10:01:00Z",
+              "message": "request duration exceeded budget"
+            },
+            {
+              "id": "535080f82c893584ca63",
+              "service": "signing",
+              "time": "2026-10-02T10:02:00Z",
+              "message": "provider response status=429",
+              "event_time": "2026-10-02T10:01:59Z"
+            }
+          ],
+          "support": [
+            "535080f82c893584ca63"
+          ],
+          "expected": [
+            "signing",
+            "provider throttling"
+          ],
+          "family": "provider throttling",
+          "context": "retry",
+          "rationale": "Injected fault and causal log for the source service.",
+          "expected_evidence": [
+            "provider response status=429"
+          ],
+          "correct": true,
+          "citation_correct": true,
+          "group": "fault-2-8",
+          "split": "test",
+          "cutoff": "2026-10-02T10:05:00Z"
+        },
+        {
+          "ranker": "candidate",
+          "incident_id": "incident-063",
+          "input_sha256": "9748ab5224d4aa7a473f39da864f497750518939d5b6990240b039ae0944a5d2",
+          "prediction": [
+            "signing",
+            "provider throttling"
+          ],
+          "decision": "ranked",
+          "evidence": [
+            {
+              "id": "3c8b7358fd464d737aa3",
+              "service": "release-api",
+              "time": "2026-10-02T10:01:00Z",
+              "message": "request duration exceeded budget"
+            },
+            {
+              "id": "c350f9a6bec973e8371a",
+              "service": "signing",
+              "time": "2026-10-02T10:02:00Z",
+              "message": "provider response status=429",
+              "event_time": "2026-10-02T10:01:59Z"
+            },
+            {
+              "id": "829ebb873ab294679bef",
+              "service": "signing",
+              "time": "2026-10-02T10:03:00Z",
+              "message": "GET /live status=200"
+            }
+          ],
+          "support": [
+            "c350f9a6bec973e8371a"
+          ],
+          "expected": [
+            "signing",
+            "provider throttling"
+          ],
+          "family": "provider throttling",
+          "context": "healthy_probe",
+          "rationale": "Injected fault and causal log for the source service.",
+          "expected_evidence": [
+            "provider response status=429"
+          ],
+          "correct": true,
+          "citation_correct": true,
+          "group": "fault-2-8",
+          "split": "test",
+          "cutoff": "2026-10-02T10:05:00Z"
+        },
+        {
+          "ranker": "candidate",
+          "incident_id": "incident-069",
+          "input_sha256": "e3c722f4f0c6ac9c5cc120d62d31774b41c402790a85d0cbe7041f1fa64fb40b",
+          "prediction": [
+            "allocator",
+            "memory exhaustion"
+          ],
+          "decision": "ranked",
+          "evidence": [
+            {
+              "id": "93fe8cac37747219302e",
+              "service": "scheduler",
+              "time": "2026-10-02T10:01:00Z",
+              "message": "request duration exceeded budget"
+            },
+            {
+              "id": "ad1e88608b12306b4dc6",
+              "service": "allocator",
+              "time": "2026-10-02T10:02:00Z",
+              "message": "allocation failed in worker",
+              "event_time": "2026-10-02T10:01:59Z"
+            }
+          ],
+          "support": [
+            "ad1e88608b12306b4dc6"
+          ],
+          "expected": [
+            "allocator",
+            "memory exhaustion"
+          ],
+          "family": "memory exhaustion",
+          "context": "retry",
+          "rationale": "Injected fault and causal log for the source service.",
+          "expected_evidence": [
+            "allocation failed in worker"
+          ],
+          "correct": true,
+          "citation_correct": true,
+          "group": "fault-3-2",
+          "split": "test",
+          "cutoff": "2026-10-02T10:05:00Z"
+        },
+        {
+          "ranker": "candidate",
+          "incident_id": "incident-070",
+          "input_sha256": "9c4e86ab421ece2c83dbad86b9716e749f5a5b2942a639cf2e6a73d52294c297",
+          "prediction": [
+            "allocator",
+            "memory exhaustion"
+          ],
+          "decision": "ranked",
+          "evidence": [
+            {
+              "id": "988cbee95058dbf3019c",
+              "service": "scheduler",
+              "time": "2026-10-02T10:01:00Z",
+              "message": "request duration exceeded budget"
+            },
+            {
+              "id": "d77a493ed852279de637",
+              "service": "allocator",
+              "time": "2026-10-02T10:02:00Z",
+              "message": "allocation failed in worker",
+              "event_time": "2026-10-02T10:01:59Z"
+            },
+            {
+              "id": "750c72d869c4a0bb8a24",
+              "service": "allocator",
+              "time": "2026-10-02T10:03:00Z",
+              "message": "GET /live status=200"
+            }
+          ],
+          "support": [
+            "d77a493ed852279de637"
+          ],
+          "expected": [
+            "allocator",
+            "memory exhaustion"
+          ],
+          "family": "memory exhaustion",
+          "context": "healthy_probe",
+          "rationale": "Injected fault and causal log for the source service.",
+          "expected_evidence": [
+            "allocation failed in worker"
+          ],
+          "correct": true,
+          "citation_correct": true,
+          "group": "fault-3-2",
+          "split": "test",
+          "cutoff": "2026-10-02T10:05:00Z"
+        },
+        {
+          "ranker": "candidate",
+          "incident_id": "incident-076",
+          "input_sha256": "a5cfe419f474a79f1b136de91f1cade74808598a3e9c3d63e5c4bb621c38d64d",
+          "prediction": [
+            "ledger",
+            "memory exhaustion"
+          ],
+          "decision": "ranked",
+          "evidence": [
+            {
+              "id": "10bb0449d7e865ece668",
+              "service": "reconciler",
+              "time": "2026-10-02T10:01:00Z",
+              "message": "request duration exceeded budget"
+            },
+            {
+              "id": "96717b5477a9beb19d76",
+              "service": "ledger",
+              "time": "2026-10-02T10:02:00Z",
+              "message": "heap limit exceeded"
+            }
+          ],
+          "support": [
+            "96717b5477a9beb19d76"
+          ],
+          "expected": [
+            "ledger",
+            "memory exhaustion"
+          ],
+          "family": "memory exhaustion",
+          "context": "retry",
+          "rationale": "Injected fault and causal log for the source service.",
+          "expected_evidence": [
+            "heap limit exceeded"
+          ],
+          "correct": true,
+          "citation_correct": true,
+          "group": "fault-3-5",
+          "split": "test",
+          "cutoff": "2026-10-02T10:05:00Z"
+        },
+        {
+          "ranker": "candidate",
+          "incident_id": "incident-077",
+          "input_sha256": "281cf6b7bfe855cf6ead81af7a68aaa0bdc78e61b07cabb9d4c2bddf497f27e3",
+          "prediction": [
+            "ledger",
+            "memory exhaustion"
+          ],
+          "decision": "ranked",
+          "evidence": [
+            {
+              "id": "9d037af94ad6e6f3ec3f",
+              "service": "reconciler",
+              "time": "2026-10-02T10:01:00Z",
+              "message": "request duration exceeded budget"
+            },
+            {
+              "id": "1541e10e7281a65219cf",
+              "service": "ledger",
+              "time": "2026-10-02T10:02:00Z",
+              "message": "heap limit exceeded"
+            },
+            {
+              "id": "a6612719c97c63afa1ea",
+              "service": "ledger",
+              "time": "2026-10-02T10:03:00Z",
+              "message": "GET /live status=200"
+            }
+          ],
+          "support": [
+            "1541e10e7281a65219cf"
+          ],
+          "expected": [
+            "ledger",
+            "memory exhaustion"
+          ],
+          "family": "memory exhaustion",
+          "context": "healthy_probe",
+          "rationale": "Injected fault and causal log for the source service.",
+          "expected_evidence": [
+            "heap limit exceeded"
+          ],
+          "correct": true,
+          "citation_correct": true,
+          "group": "fault-3-5",
+          "split": "test",
+          "cutoff": "2026-10-02T10:05:00Z"
+        },
+        {
+          "ranker": "candidate",
+          "incident_id": "incident-083",
+          "input_sha256": "113d96995ab2bdbaa88898af1ec430d03135d6a7a49aef6305636ef68439dc65",
+          "prediction": null,
+          "decision": "no_matches",
+          "evidence": [
+            {
+              "id": "ffe8ef86e4dad41e1ead",
+              "service": "tracking",
+              "time": "2026-10-02T10:01:00Z",
+              "message": "request duration exceeded budget"
+            },
+            {
+              "id": "d1eae5e364c8c223f443",
+              "service": "fulfillment",
+              "time": "2026-10-02T10:02:00Z",
+              "message": "kernel denied anonymous page allocation at cgroup cap",
+              "event_time": "2026-10-02T10:01:59Z"
+            }
+          ],
+          "support": [],
+          "expected": [
+            "fulfillment",
+            "memory exhaustion"
+          ],
+          "family": "memory exhaustion",
+          "context": "retry",
+          "rationale": "Injected fault and causal log for the source service.",
+          "expected_evidence": [
+            "kernel denied anonymous page allocation at cgroup cap"
+          ],
+          "correct": false,
+          "citation_correct": null,
+          "group": "fault-3-8",
+          "split": "test",
+          "cutoff": "2026-10-02T10:05:00Z"
+        },
+        {
+          "ranker": "candidate",
+          "incident_id": "incident-084",
+          "input_sha256": "4fc51766cfb1df5d29f97180c2a89261c759ca6ef67561dc67eb4779a473e027",
+          "prediction": null,
+          "decision": "no_matches",
+          "evidence": [
+            {
+              "id": "fb88c971fef43cb8086b",
+              "service": "tracking",
+              "time": "2026-10-02T10:01:00Z",
+              "message": "request duration exceeded budget"
+            },
+            {
+              "id": "27213a3cfae6a0d55971",
+              "service": "fulfillment",
+              "time": "2026-10-02T10:02:00Z",
+              "message": "kernel denied anonymous page allocation at cgroup cap",
+              "event_time": "2026-10-02T10:01:59Z"
+            },
+            {
+              "id": "f943ab992cf0e67f2ef7",
+              "service": "fulfillment",
+              "time": "2026-10-02T10:03:00Z",
+              "message": "GET /live status=200"
+            }
+          ],
+          "support": [],
+          "expected": [
+            "fulfillment",
+            "memory exhaustion"
+          ],
+          "family": "memory exhaustion",
+          "context": "healthy_probe",
+          "rationale": "Injected fault and causal log for the source service.",
+          "expected_evidence": [
+            "kernel denied anonymous page allocation at cgroup cap"
+          ],
+          "correct": false,
+          "citation_correct": null,
+          "group": "fault-3-8",
+          "split": "test",
+          "cutoff": "2026-10-02T10:05:00Z"
+        },
+        {
+          "ranker": "candidate",
+          "incident_id": "incident-090",
+          "input_sha256": "e266a2028be45587c89fc1ee8835fb4a3eb277fe62ec1011fdc8b7b98fcb948d",
+          "prediction": [
+            "content",
+            "cache miss burst"
+          ],
+          "decision": "ranked",
+          "evidence": [
+            {
+              "id": "e1e1b3712908385ddd98",
+              "service": "renderer",
+              "time": "2026-10-02T10:01:00Z",
+              "message": "request duration exceeded budget"
+            },
+            {
+              "id": "dde79b554fda609d82bb",
+              "service": "content",
+              "time": "2026-10-02T10:02:00Z",
+              "message": "cache misses surging",
+              "event_time": "2026-10-02T10:01:59Z"
+            }
+          ],
+          "support": [
+            "dde79b554fda609d82bb"
+          ],
+          "expected": [
+            "content",
+            "cache miss burst"
+          ],
+          "family": "cache miss burst",
+          "context": "retry",
+          "rationale": "Injected fault and causal log for the source service.",
+          "expected_evidence": [
+            "cache misses surging"
+          ],
+          "correct": true,
+          "citation_correct": true,
+          "group": "fault-4-2",
+          "split": "test",
+          "cutoff": "2026-10-02T10:05:00Z"
+        },
+        {
+          "ranker": "candidate",
+          "incident_id": "incident-091",
+          "input_sha256": "ac9a9156ab5c8a247558d0018efed1a9420285439473b16483cb01ef78a8af8c",
+          "prediction": [
+            "content",
+            "cache miss burst"
+          ],
+          "decision": "ranked",
+          "evidence": [
+            {
+              "id": "89110e5b1047e74ae876",
+              "service": "renderer",
+              "time": "2026-10-02T10:01:00Z",
+              "message": "request duration exceeded budget"
+            },
+            {
+              "id": "9b8dfee46f6bbdedf7ec",
+              "service": "content",
+              "time": "2026-10-02T10:02:00Z",
+              "message": "cache misses surging",
+              "event_time": "2026-10-02T10:01:59Z"
+            },
+            {
+              "id": "cfe821f3598b3f12504f",
+              "service": "content",
+              "time": "2026-10-02T10:03:00Z",
+              "message": "GET /live status=200"
+            }
+          ],
+          "support": [
+            "9b8dfee46f6bbdedf7ec"
+          ],
+          "expected": [
+            "content",
+            "cache miss burst"
+          ],
+          "family": "cache miss burst",
+          "context": "healthy_probe",
+          "rationale": "Injected fault and causal log for the source service.",
+          "expected_evidence": [
+            "cache misses surging"
+          ],
+          "correct": true,
+          "citation_correct": true,
+          "group": "fault-4-2",
+          "split": "test",
+          "cutoff": "2026-10-02T10:05:00Z"
+        },
+        {
+          "ranker": "candidate",
+          "incident_id": "incident-097",
+          "input_sha256": "47f4f37ee7d81a376583d21b113140d3b2db2dbf36f303f93c19672c08fc8e15",
+          "prediction": [
+            "checkout",
+            "cache miss burst"
+          ],
+          "decision": "ranked",
+          "evidence": [
+            {
+              "id": "6955abc520f3721a65e5",
+              "service": "gateway",
+              "time": "2026-10-02T10:01:00Z",
+              "message": "request duration exceeded budget"
+            },
+            {
+              "id": "02965695ca567388db80",
+              "service": "checkout",
+              "time": "2026-10-02T10:02:00Z",
+              "message": "cache misses spiked"
+            }
+          ],
+          "support": [
+            "02965695ca567388db80"
+          ],
+          "expected": [
+            "checkout",
+            "cache miss burst"
+          ],
+          "family": "cache miss burst",
+          "context": "retry",
+          "rationale": "Injected fault and causal log for the source service.",
+          "expected_evidence": [
+            "cache misses spiked"
+          ],
+          "correct": true,
+          "citation_correct": true,
+          "group": "fault-4-5",
+          "split": "test",
+          "cutoff": "2026-10-02T10:05:00Z"
+        },
+        {
+          "ranker": "candidate",
+          "incident_id": "incident-098",
+          "input_sha256": "687280a4c74cea1354f31617257c4c703891989308f9af1352d1233552f04d87",
+          "prediction": [
+            "checkout",
+            "cache miss burst"
+          ],
+          "decision": "ranked",
+          "evidence": [
+            {
+              "id": "540051a286ee88fa5234",
+              "service": "gateway",
+              "time": "2026-10-02T10:01:00Z",
+              "message": "request duration exceeded budget"
+            },
+            {
+              "id": "03239fc57facbfd714d5",
+              "service": "checkout",
+              "time": "2026-10-02T10:02:00Z",
+              "message": "cache misses spiked"
+            },
+            {
+              "id": "c8891178b434a707eacf",
+              "service": "checkout",
+              "time": "2026-10-02T10:03:00Z",
+              "message": "GET /live status=200"
+            }
+          ],
+          "support": [
+            "03239fc57facbfd714d5"
+          ],
+          "expected": [
+            "checkout",
+            "cache miss burst"
+          ],
+          "family": "cache miss burst",
+          "context": "healthy_probe",
+          "rationale": "Injected fault and causal log for the source service.",
+          "expected_evidence": [
+            "cache misses spiked"
+          ],
+          "correct": true,
+          "citation_correct": true,
+          "group": "fault-4-5",
+          "split": "test",
+          "cutoff": "2026-10-02T10:05:00Z"
+        },
+        {
+          "ranker": "candidate",
+          "incident_id": "incident-104",
+          "input_sha256": "55237da118f1d612c878a7b99f990a8c964914c28085a25d748b88ade5374ab4",
+          "prediction": null,
+          "decision": "no_matches",
+          "evidence": [
+            {
+              "id": "38ca048c519bcccff1c6",
+              "service": "search",
+              "time": "2026-10-02T10:01:00Z",
+              "message": "request duration exceeded budget"
+            },
+            {
+              "id": "d8bf83f2000a3edc3c13",
+              "service": "indexer",
+              "time": "2026-10-02T10:02:00Z",
+              "message": "origin requests tripled after a rolling wave of uncached keys",
+              "event_time": "2026-10-02T10:01:59Z"
+            }
+          ],
+          "support": [],
+          "expected": [
+            "indexer",
+            "cache miss burst"
+          ],
+          "family": "cache miss burst",
+          "context": "retry",
+          "rationale": "Injected fault and causal log for the source service.",
+          "expected_evidence": [
+            "origin requests tripled after a rolling wave of uncached keys"
+          ],
+          "correct": false,
+          "citation_correct": null,
+          "group": "fault-4-8",
+          "split": "test",
+          "cutoff": "2026-10-02T10:05:00Z"
+        },
+        {
+          "ranker": "candidate",
+          "incident_id": "incident-105",
+          "input_sha256": "c232a17e342dc5e6be7637be4524a4bf50dc8275f74026655af7e05d2873d929",
+          "prediction": null,
+          "decision": "no_matches",
+          "evidence": [
+            {
+              "id": "e5e7d70995d1fb477558",
+              "service": "search",
+              "time": "2026-10-02T10:01:00Z",
+              "message": "request duration exceeded budget"
+            },
+            {
+              "id": "4592350ff90de2939750",
+              "service": "indexer",
+              "time": "2026-10-02T10:02:00Z",
+              "message": "origin requests tripled after a rolling wave of uncached keys",
+              "event_time": "2026-10-02T10:01:59Z"
+            },
+            {
+              "id": "0614a1d14490fbf8a619",
+              "service": "indexer",
+              "time": "2026-10-02T10:03:00Z",
+              "message": "GET /live status=200"
+            }
+          ],
+          "support": [],
+          "expected": [
+            "indexer",
+            "cache miss burst"
+          ],
+          "family": "cache miss burst",
+          "context": "healthy_probe",
+          "rationale": "Injected fault and causal log for the source service.",
+          "expected_evidence": [
+            "origin requests tripled after a rolling wave of uncached keys"
+          ],
+          "correct": false,
+          "citation_correct": null,
+          "group": "fault-4-8",
+          "split": "test",
+          "cutoff": "2026-10-02T10:05:00Z"
+        },
+        {
+          "ranker": "candidate",
+          "incident_id": "incident-112",
+          "input_sha256": "db732167a86e7d0846afbaa04f62786752ee4b38887bb725fe128630900b8cef",
+          "prediction": null,
+          "decision": "no_matches",
+          "evidence": [
+            {
+              "id": "7b583bc029194f1745f6",
+              "service": "fulfillment",
+              "time": "2026-10-02T10:02:00Z",
+              "message": "steady request volume; queue depth unchanged"
+            },
+            {
+              "id": "df64e68c4b96d4876d6c",
+              "service": "tracking",
+              "time": "2026-10-02T10:03:00Z",
+              "message": "certificate expired",
+              "event_time": "2026-10-02T09:50:00Z",
+              "excluded_from_scoring": "stale_source_time"
+            }
+          ],
+          "support": [],
+          "expected": null,
+          "family": "healthy",
+          "context": "healthy",
+          "rationale": "Healthy, opaque, or two equally supported causes.",
+          "expected_evidence": [],
+          "correct": true,
+          "citation_correct": null,
+          "group": "indeterminate-2",
+          "split": "test",
+          "cutoff": "2026-10-02T10:05:00Z"
+        },
+        {
+          "ranker": "candidate",
+          "incident_id": "incident-113",
+          "input_sha256": "a05a28a44ddc4b62a5e1028e238934e5bac83fafbbf405a3433134d1993867d4",
+          "prediction": null,
+          "decision": "no_matches",
+          "evidence": [
+            {
+              "id": "948229340aca25081509",
+              "service": "fulfillment",
+              "time": "2026-10-02T10:02:00Z",
+              "message": "one request failed with internal status"
+            }
+          ],
+          "support": [],
+          "expected": null,
+          "family": "opaque",
+          "context": "opaque",
+          "rationale": "Healthy, opaque, or two equally supported causes.",
+          "expected_evidence": [],
+          "correct": true,
+          "citation_correct": null,
+          "group": "indeterminate-2",
+          "split": "test",
+          "cutoff": "2026-10-02T10:05:00Z"
+        },
+        {
+          "ranker": "candidate",
+          "incident_id": "incident-114",
+          "input_sha256": "ce3f09c3a7efec4ae8ec801112ede38b5ccca386df01feb0187889eb80b23539",
+          "prediction": null,
+          "decision": "tie",
+          "evidence": [
+            {
+              "id": "edbfa2bae9bed667b79a",
+              "service": "fulfillment",
+              "time": "2026-10-02T10:02:00Z",
+              "message": "database wait and memory pressure were both present"
+            },
+            {
+              "id": "1b226d190ba90d1467ba",
+              "service": "fulfillment",
+              "time": "2026-10-02T10:03:00Z",
+              "message": "pool acquire timed out"
+            },
+            {
+              "id": "ea0b1043e1519773e2ad",
+              "service": "tracking",
+              "time": "2026-10-02T10:03:00Z",
+              "message": "OOMKilled"
+            }
+          ],
+          "support": [],
+          "expected": null,
+          "family": "ambiguous",
+          "context": "ambiguous",
+          "rationale": "Healthy, opaque, or two equally supported causes.",
+          "expected_evidence": [],
+          "correct": true,
+          "citation_correct": null,
+          "group": "indeterminate-2",
+          "split": "test",
+          "cutoff": "2026-10-02T10:05:00Z"
+        },
+        {
+          "ranker": "candidate",
+          "incident_id": "incident-121",
+          "input_sha256": "a50d70f1645b8b24c4137b960dde6de4ab10ddcd3ea74c393741fd2eaa0497a0",
+          "prediction": null,
+          "decision": "no_matches",
+          "evidence": [
+            {
+              "id": "268bf7e518dd0b53ab52",
+              "service": "allocator",
+              "time": "2026-10-02T10:02:00Z",
+              "message": "steady request volume; queue depth unchanged"
+            },
+            {
+              "id": "f9ded378ff118ff45a51",
+              "service": "scheduler",
+              "time": "2026-10-02T10:03:00Z",
+              "message": "certificate expired",
+              "event_time": "2026-10-02T09:50:00Z",
+              "excluded_from_scoring": "stale_source_time"
+            }
+          ],
+          "support": [],
+          "expected": null,
+          "family": "healthy",
+          "context": "healthy",
+          "rationale": "Healthy, opaque, or two equally supported causes.",
+          "expected_evidence": [],
+          "correct": true,
+          "citation_correct": null,
+          "group": "indeterminate-5",
+          "split": "test",
+          "cutoff": "2026-10-02T10:05:00Z"
+        },
+        {
+          "ranker": "candidate",
+          "incident_id": "incident-122",
+          "input_sha256": "9819df64c1201c09e9c50767ea84c3b235efad10e2d1cbed9799959322e5be5d",
+          "prediction": null,
+          "decision": "no_matches",
+          "evidence": [
+            {
+              "id": "8d1e7976931e38bc5d71",
+              "service": "allocator",
+              "time": "2026-10-02T10:02:00Z",
+              "message": "one request failed with internal status"
+            }
+          ],
+          "support": [],
+          "expected": null,
+          "family": "opaque",
+          "context": "opaque",
+          "rationale": "Healthy, opaque, or two equally supported causes.",
+          "expected_evidence": [],
+          "correct": true,
+          "citation_correct": null,
+          "group": "indeterminate-5",
+          "split": "test",
+          "cutoff": "2026-10-02T10:05:00Z"
+        },
+        {
+          "ranker": "candidate",
+          "incident_id": "incident-123",
+          "input_sha256": "28448f9144c7b6676fcb68ecb8bc53667d2448cee3073be977847f3fa04eb53b",
+          "prediction": null,
+          "decision": "tie",
+          "evidence": [
+            {
+              "id": "7243f08df8d9b235b391",
+              "service": "allocator",
+              "time": "2026-10-02T10:02:00Z",
+              "message": "database wait and memory pressure were both present"
+            },
+            {
+              "id": "d86e708d9bbfbff60263",
+              "service": "allocator",
+              "time": "2026-10-02T10:03:00Z",
+              "message": "pool acquire timed out"
+            },
+            {
+              "id": "3d10c6154d1afd8c6dbd",
+              "service": "scheduler",
+              "time": "2026-10-02T10:03:00Z",
+              "message": "OOMKilled"
+            }
+          ],
+          "support": [],
+          "expected": null,
+          "family": "ambiguous",
+          "context": "ambiguous",
+          "rationale": "Healthy, opaque, or two equally supported causes.",
+          "expected_evidence": [],
+          "correct": true,
+          "citation_correct": null,
+          "group": "indeterminate-5",
+          "split": "test",
+          "cutoff": "2026-10-02T10:05:00Z"
+        },
+        {
+          "ranker": "candidate",
+          "incident_id": "incident-130",
+          "input_sha256": "3b7cdaeb9e9fe86adba2074c10085d7985211b5587caf78ed6d4c5cc9f8dec67",
+          "prediction": null,
+          "decision": "no_matches",
+          "evidence": [
+            {
+              "id": "beb2d219129afe0ec991",
+              "service": "ledger",
+              "time": "2026-10-02T10:02:00Z",
+              "message": "steady request volume; queue depth unchanged"
+            },
+            {
+              "id": "c5e0ff562c3c8d915112",
+              "service": "reconciler",
+              "time": "2026-10-02T10:03:00Z",
+              "message": "certificate expired",
+              "event_time": "2026-10-02T09:50:00Z",
+              "excluded_from_scoring": "stale_source_time"
+            }
+          ],
+          "support": [],
+          "expected": null,
+          "family": "healthy",
+          "context": "healthy",
+          "rationale": "Healthy, opaque, or two equally supported causes.",
+          "expected_evidence": [],
+          "correct": true,
+          "citation_correct": null,
+          "group": "indeterminate-8",
+          "split": "test",
+          "cutoff": "2026-10-02T10:05:00Z"
+        },
+        {
+          "ranker": "candidate",
+          "incident_id": "incident-131",
+          "input_sha256": "b3f87e28b598a7b97c5f0e32b469c1bcc07a5e8f857dcadbb75e77ccedec54c9",
+          "prediction": null,
+          "decision": "no_matches",
+          "evidence": [
+            {
+              "id": "8e3e0075cbf39a96de6f",
+              "service": "ledger",
+              "time": "2026-10-02T10:02:00Z",
+              "message": "one request failed with internal status"
+            }
+          ],
+          "support": [],
+          "expected": null,
+          "family": "opaque",
+          "context": "opaque",
+          "rationale": "Healthy, opaque, or two equally supported causes.",
+          "expected_evidence": [],
+          "correct": true,
+          "citation_correct": null,
+          "group": "indeterminate-8",
+          "split": "test",
+          "cutoff": "2026-10-02T10:05:00Z"
+        },
+        {
+          "ranker": "candidate",
+          "incident_id": "incident-132",
+          "input_sha256": "8f3773528354ab70ca67cb49bbf5a8b60c55b7ffa2eac8e4435e9aab147a5402",
+          "prediction": null,
+          "decision": "tie",
+          "evidence": [
+            {
+              "id": "37ad042d5461cd23b09c",
+              "service": "ledger",
+              "time": "2026-10-02T10:02:00Z",
+              "message": "database wait and memory pressure were both present"
+            },
+            {
+              "id": "3136065b9774268c348b",
+              "service": "ledger",
+              "time": "2026-10-02T10:03:00Z",
+              "message": "pool acquire timed out"
+            },
+            {
+              "id": "f8e8b9b8effda756377a",
+              "service": "reconciler",
+              "time": "2026-10-02T10:03:00Z",
+              "message": "OOMKilled"
+            }
+          ],
+          "support": [],
+          "expected": null,
+          "family": "ambiguous",
+          "context": "ambiguous",
+          "rationale": "Healthy, opaque, or two equally supported causes.",
+          "expected_evidence": [],
+          "correct": true,
+          "citation_correct": null,
+          "group": "indeterminate-8",
+          "split": "test",
+          "cutoff": "2026-10-02T10:05:00Z"
+        }
+      ]
+    }
+  },
+  "paired_top1_lift_95_interval_pp": [
+    40.0,
+    76.67
+  ],
+  "ranker_sha256": {
+    "reference": "b2c35905ec41240dd1904cfebe32cd243a509e61c2230dd834e98bcb1f184420",
+    "candidate": "a093e0680fe61a32ef532204e966ebec247f660fb1da253ec80093145b701df0"
+  }
+}

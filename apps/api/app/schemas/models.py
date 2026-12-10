@@ -165,6 +165,7 @@ class SimulationResult(Model):
     failure_outcome: str
     simulation_seed: int
     estimate_label: str = "Synthetic digital-twin estimate; not a production guarantee."
+    evidence_revision: str | None = None
 
 
 class ApprovalRequest(Model):

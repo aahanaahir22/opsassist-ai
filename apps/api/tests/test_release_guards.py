@@ -49,3 +49,43 @@ def test_verification_rejects_stale_missing_and_unhealthy_windows():
                 db.commit()
             result = client.post(prefix+"/verify",params={"execution_id":execution["id"]}).json()
             assert result["state"] == "FAILED"
+
+
+def test_signed_approval_binds_simulation_and_evidence():
+    from fastapi.testclient import TestClient
+    from app.db.base import SessionLocal
+    from app.db.models import Incident, SimulationRun
+    from app.main import app
+
+    with TestClient(app) as client:
+        incident = client.post("/api/v1/incidents/simulate", json={"scenario_id": "fresh", "seed": 847})
+        incident_id = incident.raise_for_status().json()["id"]
+        prefix = f"/api/v1/incidents/{incident_id}"
+        client.post(prefix + "/investigate").raise_for_status()
+        simulation = client.post(prefix + "/simulate-action", json={
+            "action_type": "rollback_deployment", "target_service": "checkout",
+        }).raise_for_status().json()
+        assert len(simulation["evidence_revision"]) == 64
+        sim_id = simulation["id"]
+        approval_payload = {"simulation_id": sim_id, "actor_id": "test",
+                            "actor_role": "incident_commander", "acknowledgement": True}
+        approval = client.post(prefix + "/approve", json=approval_payload).raise_for_status().json()
+        execute = {"simulation_id": sim_id, "approval_id": approval["id"],
+                   "idempotency_key": f"revision-test-{incident_id}"}
+
+        with SessionLocal() as db:
+            record = db.get(SimulationRun, sim_id)
+            original = record.result
+            record.result = {**original, "action": {**original["action"], "parameters": {"version": "changed"}}}
+            db.commit()
+        assert client.post(prefix + "/execute", json=execute).json()["error"]["code"] == "POLICY_INVALID_SIGNATURE"
+
+        with SessionLocal() as db:
+            db.get(SimulationRun, sim_id).result = original
+            row = db.get(Incident, incident_id)
+            row.state = {**row.state, "diagnosis": {**row.state["diagnosis"], "next_observation": "New evidence."}}
+            db.commit()
+        assert client.post(prefix + "/execute", json=execute).json()["error"]["code"] == "EVIDENCE_CHANGED"
+        assert client.post(prefix + "/approve", json=approval_payload).status_code == 409
+        audit = client.get(prefix + "/audit").raise_for_status().json()
+        assert not any(row["event_type"] == "execution.completed" for row in audit)

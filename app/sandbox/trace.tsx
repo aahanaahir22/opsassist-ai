@@ -7,7 +7,7 @@ export function Trace({samples, recorded, index, setIndex}:{samples:Sample[]; re
   const x=(i:number)=>12+356*i/Math.max(1,samples.length-1);
   const y=(n:number)=>130-116*n/ceiling;
   const points=samples.map((s,i)=>[x(i),y(s.latency)].join(",")).join(" ");
-  return <section className="trace-panel" aria-label="Checkout latency chart">
+  return <section className="trace-panel" id="latency-observations" tabIndex={-1} aria-label="Checkout latency chart">
     <div className="trace-top"><span><i/>Checkout trace</span><small>{recorded?"RECORDED SAMPLE":"THIS RUN"}</small></div>
     <div className="trace-reading"><strong>{current.latency.toLocaleString("en-US")}</strong><span>ms</span></div>
     <div className="trace-sub">p95 latency <time dateTime={current.time}>{clock(current.time)} UTC</time></div>
