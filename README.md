@@ -12,6 +12,8 @@ OpsAssist AI investigates a synthetic service incident and shows which logs supp
 
 On ten held-out synthetic incidents, the release evaluator answered five correctly and abstained on five, including three cases with an answer in the fixture. The durable approval and recovery workflow was tested separately on local PostgreSQL with simulated remediation.
 
+The portfolio suite compares the public rules with an experimental ranker on 132 project-authored scenarios across 54 groups. On its 30 answerable test cases, the experimental ranker diagnosed 24 correctly versus 6 for the public rules. The result measures sensitivity to this synthetic corpus. [Reproduce the SQL dashboard and PostgreSQL recovery drill](docs/release/PORTFOLIO.md)
+
 [Diagnosis implementation](apps/api/app/services/diagnosis.py) · [Evaluation command](docs/release/RELEASE.md) · [Raw held-out results](docs/release/evidence/diagnosis-test.json) · [Release walkthrough](docs/release/WALKTHROUGH.md)
 
 ## What is real

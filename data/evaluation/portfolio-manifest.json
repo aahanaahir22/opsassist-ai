@@ -1,0 +1,17 @@
+{
+  "schema_version": 1,
+  "provenance": "Project-authored synthetic scenarios",
+  "independently_blind": false,
+  "source_revision": "e79bd1569f166776321642177306261836e753e4",
+  "cases": 132,
+  "groups": 54,
+  "split_sizes": {
+    "development": 54,
+    "validation": 39,
+    "test": 39
+  },
+  "healthy_or_indeterminate": 27,
+  "input_sha256": "ac242151d568b5f2134abec3fe89f2e21b1296069b60a5319f828eae9eabe722",
+  "label_sha256": "3e714b8668cd65b32d588eb48647d812570ec13693510fe08e82116b512395c7",
+  "promotion_gate": "Independent blind comparison plus at least 10 percentage points of top-1 lift on answerable cases and no additional healthy false diagnoses."
+}

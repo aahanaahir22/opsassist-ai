@@ -2,6 +2,7 @@ from __future__ import annotations
 
 import hashlib
 import hmac
+import json
 from datetime import UTC, datetime
 from uuid import uuid4
 
@@ -39,13 +40,14 @@ class PolicyEngine:
             raise PolicyError("POLICY_RESOURCE_DENIED", "The target is outside the simulator allow-list.", 403)
         return classification
 
-    def approve(self, simulation_id: str, actor_id: str, actor_role: str, acknowledgement: bool) -> ApprovalRecord:
+    def approve(self, simulation_id: str, actor_id: str, actor_role: str, acknowledgement: bool,
+                scope: str | None = None) -> ApprovalRecord:
         if not acknowledgement:
             raise PolicyError("POLICY_ACKNOWLEDGEMENT_REQUIRED", "Explicit acknowledgement is required.", 400)
         if "sensitive" not in ROLE_PERMISSIONS.get(actor_role, set()):
             raise PolicyError("POLICY_APPROVAL_REQUIRED", "Incident Commander approval is required.", 403)
         approved_at = datetime.now(UTC)
-        payload = self._approval_payload(simulation_id, actor_id, actor_role, approved_at)
+        payload = self._approval_payload(simulation_id, actor_id, actor_role, approved_at, scope)
         signature = hmac.new(self.signing_key, payload.encode(), hashlib.sha256).hexdigest()
         return ApprovalRecord(
             id=f"apr_{uuid4().hex[:12]}",
@@ -56,15 +58,20 @@ class PolicyEngine:
             signature=signature,
         )
 
-    def verify_approval(self, record: ApprovalRecord) -> bool:
-        payload = self._approval_payload(record.simulation_id, record.actor_id, record.actor_role, record.approved_at)
+    def verify_approval(self, record: ApprovalRecord, scope: str | None = None) -> bool:
+        payload = self._approval_payload(record.simulation_id, record.actor_id, record.actor_role,
+                                         record.approved_at, scope)
         expected = hmac.new(self.signing_key, payload.encode(), hashlib.sha256).hexdigest()
         issued = record.approved_at.replace(tzinfo=UTC) if record.approved_at.tzinfo is None else record.approved_at
         age = (datetime.now(UTC) - issued).total_seconds()
         return 0 <= age <= 900 and hmac.compare_digest(expected, record.signature)
 
     @staticmethod
-    def _approval_payload(simulation_id: str, actor_id: str, actor_role: str, approved_at: datetime) -> str:
+    def _approval_payload(simulation_id: str, actor_id: str, actor_role: str, approved_at: datetime,
+                          scope: str | None = None) -> str:
         canonical = approved_at.replace(tzinfo=UTC) if approved_at.tzinfo is None else approved_at.astimezone(UTC)
         timestamp = canonical.replace(tzinfo=None).isoformat(timespec="microseconds")
+        if scope is not None:
+            return json.dumps(["v2", simulation_id, actor_id, actor_role, timestamp, scope],
+                              separators=(",", ":"))
         return f"{simulation_id}:{actor_id}:{actor_role}:{timestamp}"

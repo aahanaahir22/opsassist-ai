@@ -22,3 +22,9 @@
 .drill-title{font:700 29px/1.15 Georgia,serif;margin:18px 0 8px}.drill-requests{margin:12px 0}.drill-requests li{display:grid;grid-template-columns:1fr 1fr 1fr;gap:5px;border-bottom:1px solid #655665;padding:7px 0}.drill-requests li span:last-child{text-align:right}
 @media(max-width:740px){.desk-proof-strip{grid-template-columns:1fr;gap:9px}.desk-proof-strip select{max-width:420px}}
 .desk-excluded{display:block;margin-top:4px;color:#71354e;font:600 12px/1.5 system-ui,sans-serif}
+
+.desk-guided{display:flex;flex-wrap:wrap;gap:8px 20px;margin:20px 0;font-size:.875rem}
+.desk-guided a{color:inherit;text-decoration:underline;text-underline-offset:4px}
+.desk-next code{overflow-wrap:anywhere}
+.desk-logs li:target{outline:2px solid currentColor;outline-offset:3px}
+.incident-desk :focus-visible{outline:2px solid currentColor;outline-offset:3px}

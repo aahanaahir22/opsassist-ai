@@ -1,0 +1,89 @@
+split,ranker,family,freshness,cases,answerable,answered,top1_hits,correct_answers,appropriate_abstentions,healthy,healthy_false_diagnoses,correct_citations,citation_opportunities
+development,candidate,ambiguous,source time unavailable,3,0,0,0,0,3,0,0,0,0
+development,candidate,cache miss burst,source time present,4,4,4,4,4,0,0,0,4,4
+development,candidate,cache miss burst,source time unavailable,2,2,2,2,2,0,0,0,2,2
+development,candidate,cache miss burst,stale excluded,3,3,3,3,3,0,0,0,3,3
+development,candidate,connection pool exhaustion,source time present,4,4,4,4,4,0,0,0,4,4
+development,candidate,connection pool exhaustion,source time unavailable,2,2,2,2,2,0,0,0,2,2
+development,candidate,connection pool exhaustion,stale excluded,3,3,3,3,3,0,0,0,3,3
+development,candidate,expired certificate,source time present,4,4,4,4,4,0,0,0,4,4
+development,candidate,expired certificate,source time unavailable,2,2,2,2,2,0,0,0,2,2
+development,candidate,expired certificate,stale excluded,3,3,3,3,3,0,0,0,3,3
+development,candidate,healthy,stale excluded,3,0,0,0,0,3,3,0,0,0
+development,candidate,memory exhaustion,source time present,4,4,4,4,4,0,0,0,4,4
+development,candidate,memory exhaustion,source time unavailable,2,2,2,2,2,0,0,0,2,2
+development,candidate,memory exhaustion,stale excluded,3,3,3,3,3,0,0,0,3,3
+development,candidate,opaque,source time unavailable,3,0,0,0,0,3,0,0,0,0
+development,candidate,provider throttling,source time present,4,4,4,4,4,0,0,0,4,4
+development,candidate,provider throttling,source time unavailable,2,2,2,2,2,0,0,0,2,2
+development,candidate,provider throttling,stale excluded,3,3,3,3,3,0,0,0,3,3
+development,reference,ambiguous,source time unavailable,3,0,0,0,0,3,0,0,0,0
+development,reference,cache miss burst,source time present,4,4,2,2,2,0,0,0,2,2
+development,reference,cache miss burst,source time unavailable,2,2,0,0,0,0,0,0,0,0
+development,reference,cache miss burst,stale excluded,3,3,2,2,2,0,0,0,2,2
+development,reference,connection pool exhaustion,source time present,4,4,1,1,1,0,0,0,1,1
+development,reference,connection pool exhaustion,source time unavailable,2,2,1,1,1,0,0,0,1,1
+development,reference,connection pool exhaustion,stale excluded,3,3,2,2,2,0,0,0,2,2
+development,reference,expired certificate,source time present,4,4,2,2,2,0,0,0,2,2
+development,reference,expired certificate,source time unavailable,2,2,0,0,0,0,0,0,0,0
+development,reference,expired certificate,stale excluded,3,3,2,2,2,0,0,0,2,2
+development,reference,healthy,stale excluded,3,0,0,0,0,3,3,0,0,0
+development,reference,memory exhaustion,source time present,4,4,1,1,1,0,0,0,1,1
+development,reference,memory exhaustion,source time unavailable,2,2,0,0,0,0,0,0,0,0
+development,reference,memory exhaustion,stale excluded,3,3,1,1,1,0,0,0,1,1
+development,reference,opaque,source time unavailable,3,0,0,0,0,3,0,0,0,0
+development,reference,provider throttling,source time present,4,4,1,1,1,0,0,0,1,1
+development,reference,provider throttling,source time unavailable,2,2,0,0,0,0,0,0,0,0
+development,reference,provider throttling,stale excluded,3,3,1,1,1,0,0,0,1,1
+test,candidate,ambiguous,source time unavailable,3,0,0,0,0,3,0,0,0,0
+test,candidate,cache miss burst,source time present,4,4,2,2,2,0,0,0,2,2
+test,candidate,cache miss burst,source time unavailable,2,2,2,2,2,0,0,0,2,2
+test,candidate,connection pool exhaustion,source time present,4,4,2,2,2,0,0,0,2,2
+test,candidate,connection pool exhaustion,source time unavailable,2,2,2,2,2,0,0,0,2,2
+test,candidate,expired certificate,source time present,4,4,4,4,4,0,0,0,4,4
+test,candidate,expired certificate,source time unavailable,2,2,2,2,2,0,0,0,2,2
+test,candidate,healthy,stale excluded,3,0,0,0,0,3,3,0,0,0
+test,candidate,memory exhaustion,source time present,4,4,2,2,2,0,0,0,2,2
+test,candidate,memory exhaustion,source time unavailable,2,2,2,2,2,0,0,0,2,2
+test,candidate,opaque,source time unavailable,3,0,0,0,0,3,0,0,0,0
+test,candidate,provider throttling,source time present,4,4,4,4,4,0,0,0,4,4
+test,candidate,provider throttling,source time unavailable,2,2,2,2,2,0,0,0,2,2
+test,reference,ambiguous,source time unavailable,3,0,0,0,0,3,0,0,0,0
+test,reference,cache miss burst,source time present,4,4,1,1,1,0,0,0,1,1
+test,reference,cache miss burst,source time unavailable,2,2,0,0,0,0,0,0,0,0
+test,reference,connection pool exhaustion,source time present,4,4,0,0,0,0,0,0,0,0
+test,reference,connection pool exhaustion,source time unavailable,2,2,1,1,1,0,0,0,1,1
+test,reference,expired certificate,source time present,4,4,1,1,1,0,0,0,1,1
+test,reference,expired certificate,source time unavailable,2,2,0,0,0,0,0,0,0,0
+test,reference,healthy,stale excluded,3,0,0,0,0,3,3,0,0,0
+test,reference,memory exhaustion,source time present,4,4,1,1,1,0,0,0,1,1
+test,reference,memory exhaustion,source time unavailable,2,2,0,0,0,0,0,0,0,0
+test,reference,opaque,source time unavailable,3,0,0,0,0,3,0,0,0,0
+test,reference,provider throttling,source time present,4,4,2,2,2,0,0,0,2,2
+test,reference,provider throttling,source time unavailable,2,2,0,0,0,0,0,0,0,0
+validation,candidate,ambiguous,source time unavailable,3,0,0,0,0,3,0,0,0,0
+validation,candidate,cache miss burst,source time present,2,2,2,2,2,0,0,0,2,2
+validation,candidate,cache miss burst,source time unavailable,4,4,4,4,4,0,0,0,4,4
+validation,candidate,connection pool exhaustion,source time present,2,2,2,2,2,0,0,0,2,2
+validation,candidate,connection pool exhaustion,source time unavailable,4,4,4,4,4,0,0,0,4,4
+validation,candidate,expired certificate,source time present,2,2,2,2,2,0,0,0,2,2
+validation,candidate,expired certificate,source time unavailable,4,4,4,4,4,0,0,0,4,4
+validation,candidate,healthy,stale excluded,3,0,0,0,0,3,3,0,0,0
+validation,candidate,memory exhaustion,source time present,2,2,2,2,2,0,0,0,2,2
+validation,candidate,memory exhaustion,source time unavailable,4,4,4,4,4,0,0,0,4,4
+validation,candidate,opaque,source time unavailable,3,0,0,0,0,3,0,0,0,0
+validation,candidate,provider throttling,source time present,2,2,0,0,0,0,0,0,0,0
+validation,candidate,provider throttling,source time unavailable,4,4,4,4,4,0,0,0,4,4
+validation,reference,ambiguous,source time unavailable,3,0,0,0,0,3,0,0,0,0
+validation,reference,cache miss burst,source time present,2,2,0,0,0,0,0,0,0,0
+validation,reference,cache miss burst,source time unavailable,4,4,0,0,0,0,0,0,0,0
+validation,reference,connection pool exhaustion,source time present,2,2,0,0,0,0,0,0,0,0
+validation,reference,connection pool exhaustion,source time unavailable,4,4,0,0,0,0,0,0,0,0
+validation,reference,expired certificate,source time present,2,2,1,1,1,0,0,0,1,1
+validation,reference,expired certificate,source time unavailable,4,4,0,0,0,0,0,0,0,0
+validation,reference,healthy,stale excluded,3,0,0,0,0,3,3,0,0,0
+validation,reference,memory exhaustion,source time present,2,2,1,1,1,0,0,0,1,1
+validation,reference,memory exhaustion,source time unavailable,4,4,0,0,0,0,0,0,0,0
+validation,reference,opaque,source time unavailable,3,0,0,0,0,3,0,0,0,0
+validation,reference,provider throttling,source time present,2,2,0,0,0,0,0,0,0,0
+validation,reference,provider throttling,source time unavailable,4,4,0,0,0,0,0,0,0,0

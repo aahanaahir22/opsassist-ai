@@ -1,1 +1,10 @@
 .review{background:#f6f3ec;color:#302631;min-height:100vh;font:17px/1.65 system-ui,sans-serif;padding:0 22px 70px}.review article{max-width:850px;margin:auto}.review nav,.review-links{display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap}.review nav{padding:19px 0;border-bottom:1px solid #c7bdbe}.review a{color:#73324f;text-decoration:underline;text-underline-offset:4px}.review header{padding:50px 0 25px}.review small,.review summary span{font:650 13px monospace;letter-spacing:.06em;color:#6f3b52}.review h1,.review h2{font-family:Georgia,serif;line-height:1.05;letter-spacing:-.045em}.review h1{font-size:clamp(48px,8vw,85px);max-width:13ch;margin:16px 0}.review h2{font-size:clamp(29px,5vw,42px);margin:0 0 16px}.review section{border-top:1px solid #bdb3b8;padding:27px 0}.review p{margin:12px 0;max-width:75ch}.review-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(155px,1fr));gap:2px}.review-grid div{background:#302631;color:#eee7e1;padding:19px;font-size:14px}.review-grid b{display:block;color:#e5f49d;font:600 40px Georgia,serif}.review details{border-bottom:1px solid #cec6c5;padding:10px 0}.review summary{cursor:pointer;font-weight:600}.review summary span{margin-left:12px}.review pre{white-space:pre-wrap;overflow-wrap:anywhere;background:#302631;color:#ebf3cb;padding:18px;margin:14px 0;border-radius:6px;font-size:14px}
+
+.review-filters{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,170px),1fr));gap:12px}
+.review-filters label{display:grid;gap:6px;font-size:14px;font-weight:650;min-width:0}
+.review-filters select{min-width:0;min-height:44px;border:1px solid #87737d;border-radius:4px;background:#fffdfa;color:#302631;padding:7px;font:inherit}
+.review :focus-visible{outline:3px solid #73324f;outline-offset:3px}
+.review-table table{width:100%;border-collapse:collapse;table-layout:fixed;font-size:clamp(13px,2.4vw,16px)}
+.review-table caption{text-align:left;margin-bottom:8px}
+.review-table th,.review-table td{text-align:left;vertical-align:top;border-bottom:1px solid #bdb3b8;padding:8px;overflow-wrap:anywhere}
+.review-table th:first-child{width:40%}

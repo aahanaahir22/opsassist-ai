@@ -170,8 +170,7 @@ async def simulate_action(incident_id: str, body: ActionRequest, service: Annota
 @router.post("/incidents/{incident_id}/approve", response_model=ApprovalRecord, tags=["actions"], dependencies=[Depends(require_permissions("actions:approve"))])
 async def approve_action(incident_id: str, body: ApprovalRequest, service: Annotated[WorkflowService, Depends(workflow)], principal: Annotated[Principal, Depends(current_principal)]) -> ApprovalRecord:
     actor_role = "incident_commander" if "incident_commander" in principal.roles else next(iter(principal.roles), "operator")
-    record = service.policy.approve(body.simulation_id, principal.subject, actor_role, body.acknowledgement)
-    service.approve(incident_id, record)
+    record = service.approve(incident_id, body.simulation_id, principal.subject, actor_role, body.acknowledgement)
     await events.publish("approval.recorded", incident_id, record.model_dump(mode="json"))
     return record
 
