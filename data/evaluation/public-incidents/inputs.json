@@ -1,0 +1,542 @@
+[
+  {
+    "id": "public-01",
+    "split": "development",
+    "cutoff": "2000-01-01T00:01:00Z",
+    "logs": [
+      {
+        "timestamp": "2000-01-01T00:00:01Z",
+        "service_id": "notification-workers",
+        "message": "Email and web notifications are taking several minutes longer to arrive"
+      },
+      {
+        "timestamp": "2000-01-01T00:00:02Z",
+        "service_id": "notification-workers",
+        "message": "workers are close to capacity during the busiest period."
+      }
+    ]
+  },
+  {
+    "id": "public-02",
+    "split": "development",
+    "cutoff": "2000-01-01T00:01:00Z",
+    "logs": [
+      {
+        "timestamp": "2000-01-01T00:00:01Z",
+        "service_id": "edge-network",
+        "message": "Traffic stops passing through a group of major edge sites after they receive a network configuration change"
+      },
+      {
+        "timestamp": "2000-01-01T00:00:02Z",
+        "service_id": "edge-network",
+        "message": "locations outside the rollout continue serving traffic."
+      }
+    ]
+  },
+  {
+    "id": "public-03",
+    "split": "development",
+    "cutoff": "2000-01-01T00:01:00Z",
+    "logs": [
+      {
+        "timestamp": "2000-01-01T00:00:01Z",
+        "service_id": "s3-control-plane",
+        "message": "Several S3 operations fail in Northern Virginia"
+      },
+      {
+        "timestamp": "2000-01-01T00:00:02Z",
+        "service_id": "s3-control-plane",
+        "message": "a maintenance operation has removed a larger set of servers than intended from two subsystems."
+      }
+    ]
+  },
+  {
+    "id": "public-04",
+    "split": "development",
+    "cutoff": "2000-01-01T00:01:00Z",
+    "logs": [
+      {
+        "timestamp": "2000-01-01T00:00:01Z",
+        "service_id": "codespaces",
+        "message": "New Codespaces fail to start for most affected users"
+      },
+      {
+        "timestamp": "2000-01-01T00:00:02Z",
+        "service_id": "codespaces",
+        "message": "creation attempts are also failing."
+      }
+    ]
+  },
+  {
+    "id": "public-05",
+    "split": "development",
+    "cutoff": "2000-01-01T00:01:00Z",
+    "logs": [
+      {
+        "timestamp": "2000-01-01T00:00:01Z",
+        "service_id": "client-login",
+        "message": "Users report being signed out and encountering failures when signing in again."
+      }
+    ]
+  },
+  {
+    "id": "public-06",
+    "split": "test",
+    "cutoff": "2000-01-01T00:01:00Z",
+    "logs": [
+      {
+        "timestamp": "2000-01-01T00:00:01Z",
+        "service_id": "database-proxy",
+        "message": "Actions jobs take longer than usual to start"
+      },
+      {
+        "timestamp": "2000-01-01T00:00:02Z",
+        "service_id": "database-proxy",
+        "message": "pods in the database proxy repeatedly restart with out of memory errors."
+      }
+    ]
+  },
+  {
+    "id": "public-07",
+    "split": "test",
+    "cutoff": "2000-01-01T00:01:00Z",
+    "logs": [
+      {
+        "timestamp": "2000-01-01T00:00:01Z",
+        "service_id": "git-service-tls",
+        "message": "Both SSH and HTTP Git requests are failing"
+      },
+      {
+        "timestamp": "2000-01-01T00:00:02Z",
+        "service_id": "git-service-tls",
+        "message": "the certificate used between internal Git services is past its validity window."
+      }
+    ]
+  },
+  {
+    "id": "public-08",
+    "split": "test",
+    "cutoff": "2000-01-01T00:01:00Z",
+    "logs": [
+      {
+        "timestamp": "2000-01-01T00:00:01Z",
+        "service_id": "container-registry",
+        "message": "Dependabot jobs miss their completion target"
+      },
+      {
+        "timestamp": "2000-01-01T00:00:02Z",
+        "service_id": "container-registry",
+        "message": "the upstream registry is enforcing its rate limit on Dependabot traffic."
+      }
+    ]
+  },
+  {
+    "id": "public-09",
+    "split": "test",
+    "cutoff": "2000-01-01T00:01:00Z",
+    "logs": [
+      {
+        "timestamp": "2000-01-01T00:00:01Z",
+        "service_id": "application-cache",
+        "message": "A significant share of the cache is unavailable"
+      },
+      {
+        "timestamp": "2000-01-01T00:00:02Z",
+        "service_id": "application-cache",
+        "message": "cache misses spiked and database read traffic rose sharply across shards."
+      }
+    ]
+  },
+  {
+    "id": "public-10",
+    "split": "test",
+    "cutoff": "2000-01-01T00:01:00Z",
+    "logs": [
+      {
+        "timestamp": "2000-01-01T00:00:01Z",
+        "service_id": "database",
+        "message": "Several services show intermittent errors during schema work"
+      },
+      {
+        "timestamp": "2000-01-01T00:00:02Z",
+        "service_id": "database",
+        "message": "database connection usage is saturated under simultaneous query load."
+      }
+    ]
+  },
+  {
+    "id": "public-11",
+    "split": "test",
+    "cutoff": "2000-01-01T00:01:00Z",
+    "logs": [
+      {
+        "timestamp": "2000-01-01T00:00:01Z",
+        "service_id": "rate-limit-cache",
+        "message": "GitHub web requests become slow or fail"
+      },
+      {
+        "timestamp": "2000-01-01T00:00:02Z",
+        "service_id": "rate-limit-cache",
+        "message": "the host backing the rate-limit cache has a hardware fault and failover does not occur automatically."
+      }
+    ]
+  },
+  {
+    "id": "public-12",
+    "split": "test",
+    "cutoff": "2000-01-01T00:01:00Z",
+    "logs": [
+      {
+        "timestamp": "2000-01-01T00:00:01Z",
+        "service_id": "notification-database",
+        "message": "Notifications are not delivered on time"
+      },
+      {
+        "timestamp": "2000-01-01T00:00:02Z",
+        "service_id": "notification-database",
+        "message": "after maintenance the backing database accepts reads but refuses writes."
+      }
+    ]
+  },
+  {
+    "id": "public-13",
+    "split": "test",
+    "cutoff": "2000-01-01T00:01:00Z",
+    "logs": [
+      {
+        "timestamp": "2000-01-01T00:00:01Z",
+        "service_id": "web-servers",
+        "message": "The live-update service becomes unavailable during maintenance"
+      },
+      {
+        "timestamp": "2000-01-01T00:00:02Z",
+        "service_id": "web-servers",
+        "message": "users must refresh manually and web servers begin timing out."
+      }
+    ]
+  },
+  {
+    "id": "public-14",
+    "split": "test",
+    "cutoff": "2000-01-01T00:01:00Z",
+    "logs": [
+      {
+        "timestamp": "2000-01-01T00:00:01Z",
+        "service_id": "database-routing",
+        "message": "GitHub.com becomes unreachable"
+      },
+      {
+        "timestamp": "2000-01-01T00:00:02Z",
+        "service_id": "database-routing",
+        "message": "database health probes fail after a configuration rollout and the read-only endpoint disappears."
+      }
+    ]
+  },
+  {
+    "id": "public-15",
+    "split": "test",
+    "cutoff": "2000-01-01T00:01:00Z",
+    "logs": [
+      {
+        "timestamp": "2000-01-01T00:00:01Z",
+        "service_id": "primary-database",
+        "message": "Update requests return HTTP 500 across services"
+      },
+      {
+        "timestamp": "2000-01-01T00:00:02Z",
+        "service_id": "primary-database",
+        "message": "a new query introduced by the rollout is consuming capacity on the primary database."
+      }
+    ]
+  },
+  {
+    "id": "public-16",
+    "split": "test",
+    "cutoff": "2000-01-01T00:01:00Z",
+    "logs": [
+      {
+        "timestamp": "2000-01-01T00:00:01Z",
+        "service_id": "internal-load-balancer",
+        "message": "Git operations fail after a routing configuration change"
+      },
+      {
+        "timestamp": "2000-01-01T00:00:02Z",
+        "service_id": "internal-load-balancer",
+        "message": "requests between the dependent services are dropped at the internal load balancer."
+      }
+    ]
+  },
+  {
+    "id": "public-17",
+    "split": "test",
+    "cutoff": "2000-01-01T00:01:00Z",
+    "logs": [
+      {
+        "timestamp": "2000-01-01T00:00:01Z",
+        "service_id": "app-token-database",
+        "message": "App installation token requests fail"
+      },
+      {
+        "timestamp": "2000-01-01T00:00:02Z",
+        "service_id": "app-token-database",
+        "message": "the shared table rejects new generated IDs when the counter reaches its integer-column ceiling."
+      }
+    ]
+  },
+  {
+    "id": "public-18",
+    "split": "test",
+    "cutoff": "2000-01-01T00:01:00Z",
+    "logs": [
+      {
+        "timestamp": "2000-01-01T00:00:01Z",
+        "service_id": "migration-worker-access",
+        "message": "Repository migrations fail after a configuration change"
+      },
+      {
+        "timestamp": "2000-01-01T00:00:02Z",
+        "service_id": "migration-worker-access",
+        "message": "workers attempting migrations no longer have the needed access."
+      }
+    ]
+  },
+  {
+    "id": "public-19",
+    "split": "test",
+    "cutoff": "2000-01-01T00:01:00Z",
+    "logs": [
+      {
+        "timestamp": "2000-01-01T00:00:01Z",
+        "service_id": "edge-waf",
+        "message": "Sites behind the edge receive 502 responses"
+      },
+      {
+        "timestamp": "2000-01-01T00:00:02Z",
+        "service_id": "edge-waf",
+        "message": "CPU reaches its ceiling across the affected edge fleet after a managed WAF rule rollout."
+      }
+    ]
+  },
+  {
+    "id": "public-20",
+    "split": "test",
+    "cutoff": "2000-01-01T00:01:00Z",
+    "logs": [
+      {
+        "timestamp": "2000-01-01T00:00:01Z",
+        "service_id": "log-forwarder",
+        "message": "The forwarder receives an empty configuration"
+      },
+      {
+        "timestamp": "2000-01-01T00:00:02Z",
+        "service_id": "log-forwarder",
+        "message": "the event stream expands far beyond configured customers and the number of log buffers rises sharply."
+      }
+    ]
+  },
+  {
+    "id": "public-21",
+    "split": "test",
+    "cutoff": "2000-01-01T00:01:00Z",
+    "logs": [
+      {
+        "timestamp": "2000-01-01T00:00:01Z",
+        "service_id": "network-routing",
+        "message": "Backbone congestion and packet loss appear alongside unexpected prefix announcements from a Miami router."
+      }
+    ]
+  },
+  {
+    "id": "public-22",
+    "split": "test",
+    "cutoff": "2000-01-01T00:01:00Z",
+    "logs": [
+      {
+        "timestamp": "2000-01-01T00:00:01Z",
+        "service_id": "internal-network",
+        "message": "Internal network devices see a surge in connections"
+      },
+      {
+        "timestamp": "2000-01-01T00:00:02Z",
+        "service_id": "internal-network",
+        "message": "network retries and delays rise, and monitoring becomes harder to access."
+      }
+    ]
+  },
+  {
+    "id": "public-23",
+    "split": "test",
+    "cutoff": "2000-01-01T00:01:00Z",
+    "logs": [
+      {
+        "timestamp": "2000-01-01T00:00:01Z",
+        "service_id": "backbone-network",
+        "message": "Public services and internal tooling lose connectivity"
+      },
+      {
+        "timestamp": "2000-01-01T00:00:02Z",
+        "service_id": "backbone-network",
+        "message": "backbone links go down around a maintenance operation and DNS reachability drops."
+      }
+    ]
+  },
+  {
+    "id": "public-24",
+    "split": "test",
+    "cutoff": "2000-01-01T00:01:00Z",
+    "logs": [
+      {
+        "timestamp": "2000-01-01T00:00:01Z",
+        "service_id": "edge-runtime",
+        "message": "Edge errors rise sharply across the network"
+      },
+      {
+        "timestamp": "2000-01-01T00:00:02Z",
+        "service_id": "edge-runtime",
+        "message": "engineers identify a recently changed customer configuration associated with the failures."
+      }
+    ]
+  },
+  {
+    "id": "public-25",
+    "split": "test",
+    "cutoff": "2000-01-01T00:01:00Z",
+    "logs": [
+      {
+        "timestamp": "2000-01-01T00:00:01Z",
+        "service_id": "service-discovery",
+        "message": "Core service discovery performance degrades"
+      },
+      {
+        "timestamp": "2000-01-01T00:00:02Z",
+        "service_id": "service-discovery",
+        "message": "Consul read and write contention rises and the backing BoltDB workload behaves poorly under load."
+      }
+    ]
+  },
+  {
+    "id": "public-26",
+    "split": "test",
+    "cutoff": "2000-01-01T00:01:00Z",
+    "logs": [
+      {
+        "timestamp": "2000-01-01T00:00:01Z",
+        "service_id": "slack-web",
+        "message": "Messages and channels load unreliably"
+      },
+      {
+        "timestamp": "2000-01-01T00:00:02Z",
+        "service_id": "slack-web",
+        "message": "responder dashboards are also unavailable."
+      }
+    ]
+  },
+  {
+    "id": "public-27",
+    "split": "test",
+    "cutoff": "2000-01-01T00:01:00Z",
+    "logs": [
+      {
+        "timestamp": "2000-01-01T00:00:01Z",
+        "service_id": "cloud-sites",
+        "message": "A subset of Cloud customers loses access across multiple Atlassian products."
+      }
+    ]
+  },
+  {
+    "id": "public-28",
+    "split": "test",
+    "cutoff": "2000-01-01T00:01:00Z",
+    "logs": [
+      {
+        "timestamp": "2000-01-01T00:00:01Z",
+        "service_id": "apigee",
+        "message": "Users of several Apigee deployment options report service disruption."
+      }
+    ]
+  },
+  {
+    "id": "public-29",
+    "split": "test",
+    "cutoff": "2000-01-01T00:01:00Z",
+    "logs": [
+      {
+        "timestamp": "2000-01-01T00:00:01Z",
+        "service_id": "r2",
+        "message": "R2 returns more errors and dependent products also become degraded."
+      }
+    ]
+  },
+  {
+    "id": "public-30",
+    "split": "test",
+    "cutoff": "2000-01-01T00:01:00Z",
+    "logs": [
+      {
+        "timestamp": "2000-01-01T00:00:01Z",
+        "service_id": "edge-proxy",
+        "message": "A subset of HTTP traffic receives errors during a short disruption."
+      }
+    ]
+  },
+  {
+    "id": "public-31",
+    "split": "test",
+    "cutoff": "2000-01-01T00:01:00Z",
+    "logs": [
+      {
+        "timestamp": "2000-01-01T00:00:01Z",
+        "service_id": "migration-tools",
+        "message": "Repository migration attempts fail across the service."
+      }
+    ]
+  },
+  {
+    "id": "public-32",
+    "split": "test",
+    "cutoff": "2000-01-01T00:01:00Z",
+    "logs": [
+      {
+        "timestamp": "2000-01-01T00:00:01Z",
+        "service_id": "mobile-push",
+        "message": "Mobile push notifications stop arriving across regions."
+      }
+    ]
+  },
+  {
+    "id": "public-33",
+    "split": "test",
+    "cutoff": "2000-01-01T00:01:00Z",
+    "logs": [
+      {
+        "timestamp": "2000-01-01T00:00:01Z",
+        "service_id": "codespaces",
+        "message": "Both creating and resuming a Codespace produce elevated failure rates."
+      }
+    ]
+  },
+  {
+    "id": "public-34",
+    "split": "test",
+    "cutoff": "2000-01-01T00:01:00Z",
+    "logs": [
+      {
+        "timestamp": "2000-01-01T00:00:01Z",
+        "service_id": "cloud-edge",
+        "message": "Several Google services experience increased errors and worse availability at the same time."
+      }
+    ]
+  },
+  {
+    "id": "public-35",
+    "split": "test",
+    "cutoff": "2000-01-01T00:01:00Z",
+    "logs": [
+      {
+        "timestamp": "2000-01-01T00:00:01Z",
+        "service_id": "api-gateway",
+        "message": "Some API users receive HTTP 429 with a quota message."
+      }
+    ]
+  }
+]

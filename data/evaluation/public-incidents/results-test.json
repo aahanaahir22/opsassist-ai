@@ -1,0 +1,630 @@
+{
+  "split": "test",
+  "input_sha256": {
+    "inputs.json": "c2256a5aa2a41a3c5e7d5344cf6d0cabd749684b15f260f725bbc22244a53d04",
+    "labels.json": "e6d2451f905310e8dd46b50d60e3ac905aa2d74ad6852e64053c8c98845c93e3",
+    "sources.json": "a0bf1013ac64d3cf501f2ef6e71bf776216e76696fd07034e88e514f284b9f08"
+  },
+  "ranker_sha256": {
+    "apps/api/app/services/diagnosis.py": "243a123b3c049c62c62550e19afbb6b719eee7235b3ee77396c756aa9e39910c",
+    "scripts/portfolio_ranker.py": "4aaca2c00a3a976b6a6a37270d27c5889ba00e1fdf8df9e52d9427d956ff9fef"
+  },
+  "runs": {
+    "production_rules": {
+      "metrics": {
+        "cases": 30,
+        "answered": 2,
+        "abstained": 28,
+        "answerable": 20,
+        "top1_hits": 1,
+        "top3_hits": 1,
+        "answerable_abstentions": 19,
+        "taxonomy_supported": 4,
+        "taxonomy_supported_top1_hits": 1,
+        "insufficient": 10,
+        "insufficient_abstentions": 9,
+        "insufficient_diagnoses": 1
+      },
+      "cases": [
+        {
+          "id": "public-06",
+          "decision": "ranked",
+          "prediction": [
+            "database-proxy",
+            "memory exhaustion"
+          ],
+          "ranked": [
+            [
+              "database-proxy",
+              "memory exhaustion"
+            ]
+          ],
+          "expected": [
+            "database-proxy",
+            "memory exhaustion"
+          ]
+        },
+        {
+          "id": "public-07",
+          "decision": "no_matches",
+          "prediction": null,
+          "ranked": [],
+          "expected": [
+            "git-service-tls",
+            "expired certificate"
+          ]
+        },
+        {
+          "id": "public-08",
+          "decision": "no_matches",
+          "prediction": null,
+          "ranked": [],
+          "expected": [
+            "container-registry",
+            "provider throttling"
+          ]
+        },
+        {
+          "id": "public-09",
+          "decision": "no_matches",
+          "prediction": null,
+          "ranked": [],
+          "expected": [
+            "application-cache",
+            "cache miss burst"
+          ]
+        },
+        {
+          "id": "public-10",
+          "decision": "no_matches",
+          "prediction": null,
+          "ranked": [],
+          "expected": [
+            "database",
+            "database connection saturation"
+          ]
+        },
+        {
+          "id": "public-11",
+          "decision": "no_matches",
+          "prediction": null,
+          "ranked": [],
+          "expected": [
+            "rate-limit-cache",
+            "cache hardware failure"
+          ]
+        },
+        {
+          "id": "public-12",
+          "decision": "no_matches",
+          "prediction": null,
+          "ranked": [],
+          "expected": [
+            "notification-database",
+            "database entered read-only mode"
+          ]
+        },
+        {
+          "id": "public-13",
+          "decision": "no_matches",
+          "prediction": null,
+          "ranked": [],
+          "expected": [
+            "web-servers",
+            "web overload after live-update failure"
+          ]
+        },
+        {
+          "id": "public-14",
+          "decision": "no_matches",
+          "prediction": null,
+          "ranked": [],
+          "expected": [
+            "database-routing",
+            "database health-check rejection"
+          ]
+        },
+        {
+          "id": "public-15",
+          "decision": "no_matches",
+          "prediction": null,
+          "ranked": [],
+          "expected": [
+            "primary-database",
+            "query-driven database saturation"
+          ]
+        },
+        {
+          "id": "public-16",
+          "decision": "no_matches",
+          "prediction": null,
+          "ranked": [],
+          "expected": [
+            "internal-load-balancer",
+            "load-balancer routing regression"
+          ]
+        },
+        {
+          "id": "public-17",
+          "decision": "no_matches",
+          "prediction": null,
+          "ranked": [],
+          "expected": [
+            "app-token-database",
+            "database integer overflow"
+          ]
+        },
+        {
+          "id": "public-18",
+          "decision": "no_matches",
+          "prediction": null,
+          "ranked": [],
+          "expected": [
+            "migration-worker-access",
+            "worker access removed by configuration"
+          ]
+        },
+        {
+          "id": "public-19",
+          "decision": "no_matches",
+          "prediction": null,
+          "ranked": [],
+          "expected": [
+            "edge-waf",
+            "CPU exhaustion"
+          ]
+        },
+        {
+          "id": "public-20",
+          "decision": "no_matches",
+          "prediction": null,
+          "ranked": [],
+          "expected": [
+            "log-forwarder",
+            "configuration-triggered buffer overload"
+          ]
+        },
+        {
+          "id": "public-21",
+          "decision": "no_matches",
+          "prediction": null,
+          "ranked": [],
+          "expected": [
+            "network-routing",
+            "automated routing policy leak"
+          ]
+        },
+        {
+          "id": "public-22",
+          "decision": "no_matches",
+          "prediction": null,
+          "ranked": [],
+          "expected": [
+            "internal-network",
+            "inter-network device congestion"
+          ]
+        },
+        {
+          "id": "public-23",
+          "decision": "no_matches",
+          "prediction": null,
+          "ranked": [],
+          "expected": [
+            "backbone-network",
+            "backbone disconnect after maintenance operation"
+          ]
+        },
+        {
+          "id": "public-24",
+          "decision": "no_matches",
+          "prediction": null,
+          "ranked": [],
+          "expected": [
+            "edge-runtime",
+            "configuration-triggered software defect"
+          ]
+        },
+        {
+          "id": "public-25",
+          "decision": "no_matches",
+          "prediction": null,
+          "ranked": [],
+          "expected": [
+            "service-discovery",
+            "Consul and BoltDB contention"
+          ]
+        },
+        {
+          "id": "public-26",
+          "decision": "no_matches",
+          "prediction": null,
+          "ranked": [],
+          "expected": null
+        },
+        {
+          "id": "public-27",
+          "decision": "no_matches",
+          "prediction": null,
+          "ranked": [],
+          "expected": null
+        },
+        {
+          "id": "public-28",
+          "decision": "no_matches",
+          "prediction": null,
+          "ranked": [],
+          "expected": null
+        },
+        {
+          "id": "public-29",
+          "decision": "no_matches",
+          "prediction": null,
+          "ranked": [],
+          "expected": null
+        },
+        {
+          "id": "public-30",
+          "decision": "no_matches",
+          "prediction": null,
+          "ranked": [],
+          "expected": null
+        },
+        {
+          "id": "public-31",
+          "decision": "no_matches",
+          "prediction": null,
+          "ranked": [],
+          "expected": null
+        },
+        {
+          "id": "public-32",
+          "decision": "no_matches",
+          "prediction": null,
+          "ranked": [],
+          "expected": null
+        },
+        {
+          "id": "public-33",
+          "decision": "no_matches",
+          "prediction": null,
+          "ranked": [],
+          "expected": null
+        },
+        {
+          "id": "public-34",
+          "decision": "no_matches",
+          "prediction": null,
+          "ranked": [],
+          "expected": null
+        },
+        {
+          "id": "public-35",
+          "decision": "ranked",
+          "prediction": [
+            "api-gateway",
+            "provider throttling"
+          ],
+          "ranked": [
+            [
+              "api-gateway",
+              "provider throttling"
+            ]
+          ],
+          "expected": null
+        }
+      ]
+    },
+    "evaluation_candidate": {
+      "metrics": {
+        "cases": 30,
+        "answered": 3,
+        "abstained": 27,
+        "answerable": 20,
+        "top1_hits": 2,
+        "top3_hits": 2,
+        "answerable_abstentions": 18,
+        "taxonomy_supported": 4,
+        "taxonomy_supported_top1_hits": 2,
+        "insufficient": 10,
+        "insufficient_abstentions": 9,
+        "insufficient_diagnoses": 1
+      },
+      "cases": [
+        {
+          "id": "public-06",
+          "decision": "ranked",
+          "prediction": [
+            "database-proxy",
+            "memory exhaustion"
+          ],
+          "ranked": [
+            [
+              "database-proxy",
+              "memory exhaustion"
+            ]
+          ],
+          "expected": [
+            "database-proxy",
+            "memory exhaustion"
+          ]
+        },
+        {
+          "id": "public-07",
+          "decision": "no_matches",
+          "prediction": null,
+          "ranked": [],
+          "expected": [
+            "git-service-tls",
+            "expired certificate"
+          ]
+        },
+        {
+          "id": "public-08",
+          "decision": "no_matches",
+          "prediction": null,
+          "ranked": [],
+          "expected": [
+            "container-registry",
+            "provider throttling"
+          ]
+        },
+        {
+          "id": "public-09",
+          "decision": "ranked",
+          "prediction": [
+            "application-cache",
+            "cache miss burst"
+          ],
+          "ranked": [
+            [
+              "application-cache",
+              "cache miss burst"
+            ]
+          ],
+          "expected": [
+            "application-cache",
+            "cache miss burst"
+          ]
+        },
+        {
+          "id": "public-10",
+          "decision": "no_matches",
+          "prediction": null,
+          "ranked": [],
+          "expected": [
+            "database",
+            "database connection saturation"
+          ]
+        },
+        {
+          "id": "public-11",
+          "decision": "no_matches",
+          "prediction": null,
+          "ranked": [],
+          "expected": [
+            "rate-limit-cache",
+            "cache hardware failure"
+          ]
+        },
+        {
+          "id": "public-12",
+          "decision": "no_matches",
+          "prediction": null,
+          "ranked": [],
+          "expected": [
+            "notification-database",
+            "database entered read-only mode"
+          ]
+        },
+        {
+          "id": "public-13",
+          "decision": "no_matches",
+          "prediction": null,
+          "ranked": [],
+          "expected": [
+            "web-servers",
+            "web overload after live-update failure"
+          ]
+        },
+        {
+          "id": "public-14",
+          "decision": "no_matches",
+          "prediction": null,
+          "ranked": [],
+          "expected": [
+            "database-routing",
+            "database health-check rejection"
+          ]
+        },
+        {
+          "id": "public-15",
+          "decision": "no_matches",
+          "prediction": null,
+          "ranked": [],
+          "expected": [
+            "primary-database",
+            "query-driven database saturation"
+          ]
+        },
+        {
+          "id": "public-16",
+          "decision": "no_matches",
+          "prediction": null,
+          "ranked": [],
+          "expected": [
+            "internal-load-balancer",
+            "load-balancer routing regression"
+          ]
+        },
+        {
+          "id": "public-17",
+          "decision": "no_matches",
+          "prediction": null,
+          "ranked": [],
+          "expected": [
+            "app-token-database",
+            "database integer overflow"
+          ]
+        },
+        {
+          "id": "public-18",
+          "decision": "no_matches",
+          "prediction": null,
+          "ranked": [],
+          "expected": [
+            "migration-worker-access",
+            "worker access removed by configuration"
+          ]
+        },
+        {
+          "id": "public-19",
+          "decision": "no_matches",
+          "prediction": null,
+          "ranked": [],
+          "expected": [
+            "edge-waf",
+            "CPU exhaustion"
+          ]
+        },
+        {
+          "id": "public-20",
+          "decision": "no_matches",
+          "prediction": null,
+          "ranked": [],
+          "expected": [
+            "log-forwarder",
+            "configuration-triggered buffer overload"
+          ]
+        },
+        {
+          "id": "public-21",
+          "decision": "no_matches",
+          "prediction": null,
+          "ranked": [],
+          "expected": [
+            "network-routing",
+            "automated routing policy leak"
+          ]
+        },
+        {
+          "id": "public-22",
+          "decision": "no_matches",
+          "prediction": null,
+          "ranked": [],
+          "expected": [
+            "internal-network",
+            "inter-network device congestion"
+          ]
+        },
+        {
+          "id": "public-23",
+          "decision": "no_matches",
+          "prediction": null,
+          "ranked": [],
+          "expected": [
+            "backbone-network",
+            "backbone disconnect after maintenance operation"
+          ]
+        },
+        {
+          "id": "public-24",
+          "decision": "no_matches",
+          "prediction": null,
+          "ranked": [],
+          "expected": [
+            "edge-runtime",
+            "configuration-triggered software defect"
+          ]
+        },
+        {
+          "id": "public-25",
+          "decision": "no_matches",
+          "prediction": null,
+          "ranked": [],
+          "expected": [
+            "service-discovery",
+            "Consul and BoltDB contention"
+          ]
+        },
+        {
+          "id": "public-26",
+          "decision": "no_matches",
+          "prediction": null,
+          "ranked": [],
+          "expected": null
+        },
+        {
+          "id": "public-27",
+          "decision": "no_matches",
+          "prediction": null,
+          "ranked": [],
+          "expected": null
+        },
+        {
+          "id": "public-28",
+          "decision": "no_matches",
+          "prediction": null,
+          "ranked": [],
+          "expected": null
+        },
+        {
+          "id": "public-29",
+          "decision": "no_matches",
+          "prediction": null,
+          "ranked": [],
+          "expected": null
+        },
+        {
+          "id": "public-30",
+          "decision": "no_matches",
+          "prediction": null,
+          "ranked": [],
+          "expected": null
+        },
+        {
+          "id": "public-31",
+          "decision": "no_matches",
+          "prediction": null,
+          "ranked": [],
+          "expected": null
+        },
+        {
+          "id": "public-32",
+          "decision": "no_matches",
+          "prediction": null,
+          "ranked": [],
+          "expected": null
+        },
+        {
+          "id": "public-33",
+          "decision": "no_matches",
+          "prediction": null,
+          "ranked": [],
+          "expected": null
+        },
+        {
+          "id": "public-34",
+          "decision": "no_matches",
+          "prediction": null,
+          "ranked": [],
+          "expected": null
+        },
+        {
+          "id": "public-35",
+          "decision": "ranked",
+          "prediction": [
+            "api-gateway",
+            "provider throttling"
+          ],
+          "ranked": [
+            [
+              "api-gateway",
+              "provider throttling"
+            ]
+          ],
+          "expected": null
+        }
+      ]
+    }
+  }
+}
