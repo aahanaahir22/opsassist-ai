@@ -473,11 +473,7 @@ body {
 .core-rings>i{border-color:rgba(123,49,238,.42)}.core-rings>i:nth-child(2){border-color:rgba(255,61,114,.6)}.core-rings>span{color:#2a103e;border-color:#2a103e;background:#d8ff4f;box-shadow:7px 7px 0 #ff3d72}.agent-list article{border-color:rgba(77,29,105,.15);background:#fff}.agent-list article.active{border-color:#7b31ee;background:#f0e3ff;transform:translateX(4px)}.agent-icon{color:#7b31ee;border-color:#7b31ee;background:#eadbff}.agent-list article strong{color:#2a103e}.hypothesis-list article.leading{border:2px solid #2a103e;background:#d8ff4f;box-shadow:5px 5px 0 #ff3d72}.score-track{background:rgba(71,30,91,.16)}
 .recommendation-strip { border:2px solid #2a103e;background:linear-gradient(100deg,#d8ff4f,#fff0b8,#ffbad0);box-shadow:8px 8px 0 #7b31ee }.recommendation-icon{color:#2a103e;border-color:#2a103e;background:#fff}
 
-/* Generated evidence sculpture physically erupts behind the causal graph. */
 .constellation { overflow:hidden; min-height:680px; border:3px solid #2a103e; background:radial-gradient(circle at 50% 52%,#fff 0 10%,#e9dbff 36%,#ffcfe0 72%,#fff3b5 100%);box-shadow:12px 14px 0 #7b31ee }
-.constellation::after { content:"";position:absolute;z-index:1;inset:5% 27%;pointer-events:none;background:var(--evidence-art) center/contain no-repeat;filter:drop-shadow(0 30px 30px rgba(63,20,84,.25));opacity:.56;animation:prism-pop 1s .2s cubic-bezier(.12,1.5,.25,1) both,prism-orbit 14s 1.2s ease-in-out infinite }
-@keyframes prism-pop{from{opacity:0;transform:scale(.1) rotate(-90deg)}to{opacity:.56;transform:scale(1) rotate(0)}}
-@keyframes prism-orbit{0%,100%{transform:rotate(-3deg) scale(1)}50%{transform:rotate(4deg) scale(1.07)}}
 .constellation-lines{z-index:2}.hypothesis-core{z-index:4;border:3px solid #2a103e;background:#d8ff4f;box-shadow:8px 9px 0 #ff3d72}.hypothesis-core>span{color:#5f276e}.hypothesis-core>svg,.hypothesis-core b{color:#7b31ee}.evidence-node{z-index:5;color:#2a103e;border:2px solid #2a103e;background:rgba(255,255,255,.9);box-shadow:5px 6px 0 #2a103e}.evidence-node:hover{border-color:#2a103e;box-shadow:9px 11px 0 #ff3d72;transform:translateY(-8px) rotate(-1deg)}.evidence-node.contradict{border-color:#2a103e;background:#ffc5d6}.evidence-node>span,.evidence-node>i{color:#693d76}.constellation-note{z-index:6;color:#573169}
 
 /* Remaining screens inherit the same tangible paper-and-plastic language. */
@@ -496,7 +492,7 @@ body {
 .glass-panel:hover:not(.universe-panel):not(.incident-rail):not(.constellation) { translate:0 -2px; }
 
 @media (max-width:860px){
-  .entry-copy::before,.entry-copy::after{display:none}.entry-vignette{background:linear-gradient(0deg,#fff9fb 0 47%,rgba(244,228,255,.82) 72%,rgba(255,214,230,.2))}.incident-rail{transform:none}.constellation::after{inset:12% 7%;opacity:.38}
+  .entry-copy::before,.entry-copy::after{display:none}.entry-vignette{background:linear-gradient(0deg,#fff9fb 0 47%,rgba(244,228,255,.82) 72%,rgba(255,214,230,.2))}.incident-rail{transform:none}
 }
 @media (max-width:620px){
   .entry-copy h1{font-size:54px;line-height:.84}.entry-canvas{inset:0 0 42% 20%;opacity:.2}.entry-copy{padding-bottom:74px}.metric-strip article{transform:none!important}.workspace-nav button[data-state="active"]{transform:none}.universe-panel{box-shadow:6px 7px 0 #ff8ab0}.incident-rail{box-shadow:6px 7px 0 #7b31ee}.constellation{box-shadow:6px 7px 0 #7b31ee}
