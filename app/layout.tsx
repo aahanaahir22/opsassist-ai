@@ -16,5 +16,5 @@ export const metadata: Metadata = {
 };
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
-  return <html lang="en"><body style={{"--evidence-art": `url('${base}/art/evidence-prism.webp')`} as React.CSSProperties}><OpsAssistAuthProvider>{children}</OpsAssistAuthProvider></body></html>;
+  return <html lang="en"><body><OpsAssistAuthProvider>{children}</OpsAssistAuthProvider></body></html>;
 }
