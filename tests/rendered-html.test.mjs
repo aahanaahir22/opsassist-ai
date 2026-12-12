@@ -2,7 +2,7 @@ import assert from "node:assert/strict";
 import test from "node:test";
 
 const developmentPreviewMeta =
-  /<meta(?=[^>]*\bname=["']codex-preview["'])[^>]*>/i;
+  /<meta(?=[^>]*\bname=["'](?:[a-z0-9-]+-)?preview["'])[^>]*>/i;
 
 test("omits preview metadata from the production build", async () => {
   const workerUrl = new URL("../dist/server/index.js", import.meta.url);
