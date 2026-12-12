@@ -7,7 +7,7 @@ from typing import Annotated, Any
 from uuid import UUID
 
 import httpx
-from fastapi import APIRouter, Depends, Header, WebSocket, WebSocketDisconnect
+from fastapi import APIRouter, Depends, Header, Path as RoutePath, Response, WebSocket, WebSocketDisconnect
 from sqlalchemy import select, text
 from sqlalchemy.orm import Session
 
@@ -50,6 +50,15 @@ from app.schemas.models import (
     SimulationResult,
     TelemetryEventIn,
     VerificationResult,
+)
+from app.services.evidence_archive import (
+    ArchivedReport,
+    EvidenceArchive,
+    get_archive,
+    logger as archive_logger,
+    revision,
+    scope_for,
+    snapshot_for,
 )
 from app.services.events import EventBroker
 from app.services.retrieval import RetrievalService, load_markdown_documents
@@ -143,6 +152,70 @@ async def investigate(incident_id: str, service: Annotated[WorkflowService, Depe
 
     incident = await service.investigate(incident_id, publish, cutoff.isoformat() if cutoff else None)
     return InvestigateResponse(incident=incident, stream_url=f"/api/v1/events?incident_id={incident_id}")
+
+
+def archive_reviewer(
+    settings: Annotated[Settings, Depends(get_settings)],
+    principal: Annotated[Principal, Depends(require_permissions("incidents:read"))],
+) -> Principal:
+    if not settings.auth_required or not principal.token:
+        raise OpsAssistError("ARCHIVE_AUTH_REQUIRED", "The archive requires authenticated access.", 401)
+    return principal
+
+
+def archive_writer(principal: Annotated[Principal, Depends(archive_reviewer)]) -> Principal:
+    if "incidents:write" not in principal.permissions:
+        raise OpsAssistError("FORBIDDEN", "Archive writes require incidents:write.", 403)
+    return principal
+
+
+@router.post("/incidents/{incident_id}/archives", response_model=ArchivedReport, tags=["archive"])
+def archive_investigation(
+    incident_id: str,
+    response: Response,
+    principal: Annotated[Principal, Depends(archive_writer)],
+    service: Annotated[WorkflowService, Depends(workflow)],
+    archive: Annotated[EvidenceArchive, Depends(get_archive)],
+) -> ArchivedReport:
+    snapshot = snapshot_for(service.detail(incident_id), scope_for(principal.tenant_id))
+    result = "stored"
+    try:
+        report = archive.save(snapshot)
+    except OpsAssistError as exc:
+        result = exc.code
+        raise
+    finally:
+        archive_logger.info("Evidence archive write", extra={
+            "report_id": revision(snapshot), "incident_id": incident_id,
+            "event_type": "archive.write", "archive_outcome": result,
+        })
+    response.headers["Cache-Control"] = "no-store"
+    return report
+
+
+@router.get("/incidents/{incident_id}/archives/{report_id}", response_model=ArchivedReport, tags=["archive"])
+def retrieve_investigation_archive(
+    incident_id: str,
+    report_id: Annotated[str, RoutePath(pattern=r"^[a-f0-9]{64}$")],
+    response: Response,
+    principal: Annotated[Principal, Depends(archive_reviewer)],
+    service: Annotated[WorkflowService, Depends(workflow)],
+    archive: Annotated[EvidenceArchive, Depends(get_archive)],
+) -> ArchivedReport:
+    service.detail(incident_id)
+    result = "retrieved"
+    try:
+        report = archive.read(scope_for(principal.tenant_id), incident_id, report_id)
+    except OpsAssistError as exc:
+        result = exc.code
+        raise
+    finally:
+        archive_logger.info("Evidence archive read", extra={
+            "report_id": report_id, "incident_id": incident_id,
+            "event_type": "archive.read", "archive_outcome": result,
+        })
+    response.headers["Cache-Control"] = "no-store"
+    return report
 
 
 @router.get("/incidents/{incident_id}/evidence", tags=["incidents"], dependencies=[Depends(require_permissions("incidents:read"))])
