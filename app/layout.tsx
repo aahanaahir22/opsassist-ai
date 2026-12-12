@@ -10,9 +10,6 @@ export const metadata: Metadata = {
     icon: base + "/opsassist-pulse.svg",
     shortcut: base + "/opsassist-pulse.svg",
   },
-  other: process.env.NODE_ENV === "development"
-    ? { "codex-preview": "development" }
-    : undefined,
 };
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
