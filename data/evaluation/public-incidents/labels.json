@@ -1,0 +1,211 @@
+{
+  "public-01": {
+    "expected": [
+      "notification-workers",
+      "worker capacity saturation"
+    ],
+    "rationale": "The documented queue pressure is attributable to notification-worker capacity."
+  },
+  "public-02": {
+    "expected": [
+      "edge-network",
+      "network configuration regression"
+    ],
+    "rationale": "The rollout cohort and the timing support the network-change diagnosis."
+  },
+  "public-03": {
+    "expected": [
+      "s3-control-plane",
+      "unintended capacity removal"
+    ],
+    "rationale": "The provider traces the regional disruption to the removal of too many servers during maintenance."
+  },
+  "public-04": {
+    "expected": null,
+    "rationale": "The symptoms alone do not distinguish bad configuration from dependency or capacity failures."
+  },
+  "public-05": {
+    "expected": null,
+    "rationale": "Sign-in symptoms alone do not identify the failing dependency."
+  },
+  "public-06": {
+    "expected": [
+      "database-proxy",
+      "memory exhaustion"
+    ],
+    "rationale": "The observed memory errors localize the immediate failure to the database-proxy pods."
+  },
+  "public-07": {
+    "expected": [
+      "git-service-tls",
+      "expired certificate"
+    ],
+    "rationale": "The internal certificate was beyond its validity period during the Git failures."
+  },
+  "public-08": {
+    "expected": [
+      "container-registry",
+      "provider throttling"
+    ],
+    "rationale": "The registry quota constrained the requesting workload according to the report."
+  },
+  "public-09": {
+    "expected": [
+      "application-cache",
+      "cache miss burst"
+    ],
+    "rationale": "The scored mechanism is the cache-miss amplification that overloaded the datastore. Consul rollout behavior was the deeper trigger."
+  },
+  "public-10": {
+    "expected": [
+      "database",
+      "database connection saturation"
+    ],
+    "rationale": "The report identifies database-host connection saturation during a schema change, without a specific application connection-pool failure."
+  },
+  "public-11": {
+    "expected": [
+      "rate-limit-cache",
+      "cache hardware failure"
+    ],
+    "rationale": "The cache host failure is the cause reported by GitHub; rate limiting is the cache's role."
+  },
+  "public-12": {
+    "expected": [
+      "notification-database",
+      "database entered read-only mode"
+    ],
+    "rationale": "The notification database emerged from maintenance in read-only mode."
+  },
+  "public-13": {
+    "expected": [
+      "web-servers",
+      "web overload after live-update failure"
+    ],
+    "rationale": "Loss of automatic updates increased refresh load on web servers."
+  },
+  "public-14": {
+    "expected": [
+      "database-routing",
+      "database health-check rejection"
+    ],
+    "rationale": "The configuration affects database health-check traffic, so the routing service marks the hosts unhealthy."
+  },
+  "public-15": {
+    "expected": [
+      "primary-database",
+      "query-driven database saturation"
+    ],
+    "rationale": "The deployment introduced a query that saturated the primary."
+  },
+  "public-16": {
+    "expected": [
+      "internal-load-balancer",
+      "load-balancer routing regression"
+    ],
+    "rationale": "The observed dropped path and configuration change identify the load-balancer regression."
+  },
+  "public-17": {
+    "expected": [
+      "app-token-database",
+      "database integer overflow"
+    ],
+    "rationale": "The database could no longer store another generated integer ID."
+  },
+  "public-18": {
+    "expected": [
+      "migration-worker-access",
+      "worker access removed by configuration"
+    ],
+    "rationale": "Removal of worker access explains the failures according to the migration incident report."
+  },
+  "public-19": {
+    "expected": [
+      "edge-waf",
+      "CPU exhaustion"
+    ],
+    "rationale": "The immediate failure was CPU exhaustion. The rule's evaluation behavior triggered it."
+  },
+  "public-20": {
+    "expected": [
+      "log-forwarder",
+      "configuration-triggered buffer overload"
+    ],
+    "rationale": "The postmortem attributes overload to a blank configuration triggering fail-open forwarding."
+  },
+  "public-21": {
+    "expected": [
+      "network-routing",
+      "automated routing policy leak"
+    ],
+    "rationale": "An automated policy error unintentionally exported those prefixes."
+  },
+  "public-22": {
+    "expected": [
+      "internal-network",
+      "inter-network device congestion"
+    ],
+    "rationale": "Connection fan-out overwhelmed devices linking the internal and main networks."
+  },
+  "public-23": {
+    "expected": [
+      "backbone-network",
+      "backbone disconnect after maintenance operation"
+    ],
+    "rationale": "Meta describes the maintenance operation disconnecting its backbone, with externally visible DNS effects."
+  },
+  "public-24": {
+    "expected": [
+      "edge-runtime",
+      "configuration-triggered software defect"
+    ],
+    "rationale": "A valid customer configuration activated a latent runtime bug."
+  },
+  "public-25": {
+    "expected": [
+      "service-discovery",
+      "Consul and BoltDB contention"
+    ],
+    "rationale": "The provider reports interacting Consul and BoltDB performance failures."
+  },
+  "public-26": {
+    "expected": null,
+    "rationale": "These symptoms cannot isolate the shared networking component."
+  },
+  "public-27": {
+    "expected": null,
+    "rationale": "Product availability alone cannot establish what happened to the affected sites."
+  },
+  "public-28": {
+    "expected": null,
+    "rationale": "This symptom-only view leaves out certificate and handshake observations."
+  },
+  "public-29": {
+    "expected": null,
+    "rationale": "Cross-product errors do not identify the failing operation or cause."
+  },
+  "public-30": {
+    "expected": null,
+    "rationale": "Impact scope alone cannot determine the software path at fault."
+  },
+  "public-31": {
+    "expected": null,
+    "rationale": "Generic failures do not establish which dependency is unavailable."
+  },
+  "public-32": {
+    "expected": null,
+    "rationale": "Delivery symptoms alone cannot distinguish configuration, upstream failure, or queues."
+  },
+  "public-33": {
+    "expected": null,
+    "rationale": "This view lacks evidence identifying the image-build dependency."
+  },
+  "public-34": {
+    "expected": null,
+    "rationale": "A shared impact pattern does not establish a specific network control-plane failure."
+  },
+  "public-35": {
+    "expected": null,
+    "rationale": "The response code alone cannot distinguish expected quota enforcement from a billing configuration fault."
+  }
+}
