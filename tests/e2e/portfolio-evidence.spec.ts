@@ -22,12 +22,18 @@ test("benchmark filters and downloads work on a phone-width viewport", async ({p
 });
 
 test("a recorded citation and an abstention can be inspected without login", async ({page}) => {
-  await page.goto("/sandbox");
+  await page.goto("/");
+  const entry = page.getByRole("link", {name: "Start a live investigation"});
+  await expect(entry).toBeVisible();
+  await entry.click();
+  await expect(page).toHaveURL(/\/sandbox$/);
   const citation = page.getByRole("link", {name: /Open supporting log/}).first();
   await citation.focus();
   await citation.press("Enter");
   await expect(page).toHaveURL(/#log-/);
-  await expect(page.locator("li:target")).toContainText("QueuePool limit");
+  const selectedLog = page.locator("li:target");
+  await expect(selectedLog).toContainText("QueuePool limit");
+  await expect(selectedLog.locator("code")).toHaveCSS("color", "rgb(57, 38, 51)");
   await page.getByLabel("Inspect captured evidence").selectOption({label: "Generic error · abstention"});
   await expect(page.getByRole("heading", {name: "Evidence is inconclusive"})).toBeVisible();
 });

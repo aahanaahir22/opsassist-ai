@@ -891,11 +891,15 @@ function OpsAssistApp() {
               <h1>
                 Investigate a<br /><em>checkout outage.</em>
               </h1>
-              <p>Replay the latency spike, follow the service logs, then open the guided incident to investigate the cause and verify recovery.</p>
+              <p>Run a fresh synthetic checkout incident, follow the latency spike to the service logs, and inspect how the diagnosis was ranked.</p>
               <div className="entry-actions">
+                <Button asChild size="lg" className="primary-action w-full sm:w-auto">
+                  <Link href="/sandbox">Start a live investigation <ArrowRight aria-hidden="true" /></Link>
+                </Button>
                 <Button
                   size="lg"
-                  className="primary-action"
+                  variant="outline"
+                  className="ghost-action"
                   onClick={launchGuided}
                 >
                   <Play /> Explore a sample incident
@@ -909,7 +913,6 @@ function OpsAssistApp() {
                   Open recorded workspace <ArrowRight />
                 </Button>
               </div>
-              <Link className="sandbox-link" href="/sandbox">Investigate a fresh incident</Link>
               <div className="entry-preferences">
                 <label>
                   <Switch checked={sound} onCheckedChange={setSound} />
