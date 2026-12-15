@@ -893,7 +893,7 @@ function OpsAssistApp() {
               </h1>
               <p>Run a fresh synthetic checkout incident, follow the latency spike to the service logs, and inspect how the diagnosis was ranked.</p>
               <div className="entry-actions">
-                <Button asChild size="lg" className="primary-action">
+                <Button asChild size="lg" className="primary-action w-full sm:w-auto">
                   <Link href="/sandbox">Start a live investigation <ArrowRight aria-hidden="true" /></Link>
                 </Button>
                 <Button
