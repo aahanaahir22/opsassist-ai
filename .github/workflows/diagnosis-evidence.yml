@@ -34,6 +34,28 @@ jobs:
               else:
                   print(path.name, {k: v for k, v in report.items() if k != "cases"})
           PY
+      - name: Run v2 regression controls
+        run: |
+          set -euo pipefail
+          PYTHONPATH=apps/api python -m unittest discover -s apps/api/tests -p test_diagnosis_v2.py -v 2>&1 | tee diagnosis-evidence/regression-tests.txt
+      - name: Paired comparison
+        run: |
+          set -euo pipefail
+          for split in development validation test; do
+            python scripts/evaluate_diagnosis_v2.py "$split" > "diagnosis-evidence/paired-$split.json"
+          done
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          for path in sorted(Path("diagnosis-evidence").glob("paired-*.json")):
+              report = json.loads(path.read_text())
+              print(path.name, json.dumps({
+                  "portfolio": {k: v["comparison"] for k, v in report["runs"].items()},
+                  "challenge": {k: v["comparison"] for k, v in report["challenge"].items()},
+                  "v2_vs_prior_grouped_lift_95_interval_pp": report["v2_vs_prior_grouped_lift_95_interval_pp"],
+                  "file_sha256": report["file_sha256"],
+              }, sort_keys=True))
+          PY
       - uses: actions/upload-artifact@v4
         if: always()
         with:
