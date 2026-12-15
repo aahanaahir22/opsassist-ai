@@ -1,0 +1,41 @@
+name: Diagnosis evidence
+on:
+  push:
+    branches: [diagnosis-evidence-improvement]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  paired:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Reproduce existing evaluators
+        run: |
+          set -euo pipefail
+          mkdir -p diagnosis-evidence
+          python --version
+          git rev-parse HEAD
+          sha256sum apps/api/app/services/diagnosis.py data/evaluation/incident-*.json data/evaluation/portfolio-*.json | tee diagnosis-evidence/hashes.txt
+          for split in development validation test; do
+            python scripts/evaluate_diagnosis.py "$split" > "diagnosis-evidence/challenge-$split.json"
+            python scripts/evaluate_portfolio.py "$split" > "diagnosis-evidence/portfolio-$split.json"
+          done
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          for path in sorted(Path("diagnosis-evidence").glob("*.json")):
+              report = json.loads(path.read_text())
+              if "runs" in report:
+                  print(path.name, {name: run["metrics"] for name, run in report["runs"].items()})
+              else:
+                  print(path.name, {k: v for k, v in report.items() if k != "cases"})
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: diagnosis-evidence
+          path: diagnosis-evidence/
