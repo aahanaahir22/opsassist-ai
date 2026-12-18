@@ -1,0 +1,212 @@
+{
+  "public-01": {
+    "publisher": "GitHub",
+    "date": "2025-02-25",
+    "incident": "Notification delivery",
+    "url": "https://github.blog/news-insights/company-news/github-availability-report-february-2025/"
+  },
+  "public-02": {
+    "publisher": "Cloudflare",
+    "date": "2022-06-21",
+    "incident": "Multi-site edge outage",
+    "url": "https://blog.cloudflare.com/cloudflare-outage-on-june-21-2022/"
+  },
+  "public-03": {
+    "publisher": "AWS",
+    "date": "2017-02-28",
+    "incident": "S3 regional outage",
+    "url": "https://aws.amazon.com/message/41926/"
+  },
+  "public-04": {
+    "publisher": "GitHub",
+    "date": "2025-04-11",
+    "incident": "Codespaces startup incident",
+    "url": "https://github.blog/news-insights/company-news/github-availability-report-april-2025/"
+  },
+  "public-05": {
+    "publisher": "Spotify",
+    "date": "2022-03-08",
+    "incident": "Application sign-in disruption",
+    "url": "https://engineering.atspotify.com/2022/03/incident-report-spotify-outage-on-march-8"
+  },
+  "public-06": {
+    "publisher": "GitHub",
+    "date": "2022-06-01",
+    "incident": "Actions start delays",
+    "url": "https://github.blog/news-insights/company-news/github-availability-report-june-2022/"
+  },
+  "public-07": {
+    "publisher": "GitHub",
+    "date": "2025-11-18",
+    "incident": "Git operation failure",
+    "url": "https://github.blog/news-insights/company-news/github-availability-report-november-2025/"
+  },
+  "public-08": {
+    "publisher": "GitHub",
+    "date": "2025-11-17",
+    "incident": "Dependabot job delays",
+    "url": "https://github.blog/news-insights/company-news/github-availability-report-november-2025/"
+  },
+  "public-09": {
+    "publisher": "Slack",
+    "date": "2022-02-22",
+    "incident": "Cache and datastore incident",
+    "url": "https://slack.engineering/slacks-incident-on-2-22-22/"
+  },
+  "public-10": {
+    "publisher": "GitHub",
+    "date": "2025-04-23",
+    "incident": "Database contention in the morning",
+    "url": "https://github.blog/news-insights/company-news/github-availability-report-april-2025/"
+  },
+  "public-11": {
+    "publisher": "GitHub",
+    "date": "2025-01-30",
+    "incident": "Slow and failed web requests",
+    "url": "https://github.blog/news-insights/company-news/github-availability-report-january-2025/"
+  },
+  "public-12": {
+    "publisher": "GitHub",
+    "date": "2024-11-19",
+    "incident": "Delayed notifications",
+    "url": "https://github.blog/news-insights/company-news/github-availability-report-november-2024/"
+  },
+  "public-13": {
+    "publisher": "GitHub",
+    "date": "2024-12-17",
+    "incident": "Intermittent web errors",
+    "url": "https://github.blog/news-insights/company-news/github-availability-report-december-2024/"
+  },
+  "public-14": {
+    "publisher": "GitHub",
+    "date": "2024-08-14",
+    "incident": "GitHub.com availability loss",
+    "url": "https://github.blog/news-insights/company-news/github-availability-report-august-2024/"
+  },
+  "public-15": {
+    "publisher": "GitHub",
+    "date": "2025-01-09",
+    "incident": "Widespread update failures",
+    "url": "https://github.blog/news-insights/company-news/github-availability-report-january-2025/"
+  },
+  "public-16": {
+    "publisher": "GitHub",
+    "date": "2025-01-13",
+    "incident": "Unavailable Git operations",
+    "url": "https://github.blog/news-insights/company-news/github-availability-report-january-2025/"
+  },
+  "public-17": {
+    "publisher": "GitHub",
+    "date": "2020-05-05",
+    "incident": "App token issuance failure",
+    "url": "https://github.blog/news-insights/company-news/introducing-the-github-availability-report/"
+  },
+  "public-18": {
+    "publisher": "GitHub",
+    "date": "2025-04-23",
+    "incident": "Migration failures in the evening",
+    "url": "https://github.blog/news-insights/company-news/github-availability-report-april-2025/"
+  },
+  "public-19": {
+    "publisher": "Cloudflare",
+    "date": "2019-07-02",
+    "incident": "Edge 502 incident",
+    "url": "https://blog.cloudflare.com/cloudflare-outage/"
+  },
+  "public-20": {
+    "publisher": "Cloudflare",
+    "date": "2024-11-14",
+    "incident": "Customer log delivery loss",
+    "url": "https://blog.cloudflare.com/cloudflare-incident-on-november-14-2024-resulting-in-lost-logs/"
+  },
+  "public-21": {
+    "publisher": "Cloudflare",
+    "date": "2026-01-22",
+    "incident": "Backbone congestion and packet loss",
+    "url": "https://blog.cloudflare.com/route-leak-incident-january-22-2026/"
+  },
+  "public-22": {
+    "publisher": "AWS",
+    "date": "2021-12-07",
+    "incident": "Regional service control-plane degradation",
+    "url": "https://aws.amazon.com/message/12721/"
+  },
+  "public-23": {
+    "publisher": "Meta",
+    "date": "2021-10-04",
+    "incident": "Platform and internal tooling outage",
+    "url": "https://engineering.fb.com/2021/10/05/networking-traffic/outage-details/"
+  },
+  "public-24": {
+    "publisher": "Fastly",
+    "date": "2021-06-08",
+    "incident": "Global CDN error spike",
+    "url": "https://www.fastly.com/blog/summary-of-june-8-outage"
+  },
+  "public-25": {
+    "publisher": "Roblox",
+    "date": "2021-10-28",
+    "incident": "Service discovery degradation",
+    "url": "https://about.roblox.com/newsroom/2022/01/roblox-return-to-service-10-28-10-31-2021"
+  },
+  "public-26": {
+    "publisher": "Slack",
+    "date": "2021-01-04",
+    "incident": "Degraded messaging and tooling",
+    "url": "https://slack.engineering/slacks-outage-on-january-4th-2021/"
+  },
+  "public-27": {
+    "publisher": "Atlassian",
+    "date": "2022-04-04",
+    "incident": "Subset of sites unavailable",
+    "url": "https://www.atlassian.com/blog/how-we-build/post-incident-review-april-2022-outage"
+  },
+  "public-28": {
+    "publisher": "Google Cloud",
+    "date": "2025-03-04",
+    "incident": "Apigee disruption",
+    "url": "https://status.cloud.google.com/incidents/hdknJ5aWh8KCAimNhTHe"
+  },
+  "public-29": {
+    "publisher": "Cloudflare",
+    "date": "2025-03-21",
+    "incident": "Object storage errors",
+    "url": "https://blog.cloudflare.com/cloudflare-incident-march-21-2025/"
+  },
+  "public-30": {
+    "publisher": "Cloudflare",
+    "date": "2025-12-05",
+    "incident": "Subset of edge traffic fails",
+    "url": "https://blog.cloudflare.com/5-december-2025-outage/"
+  },
+  "public-31": {
+    "publisher": "GitHub",
+    "date": "2025-02-03",
+    "incident": "Migration tools unavailable",
+    "url": "https://github.blog/news-insights/company-news/github-availability-report-february-2025/"
+  },
+  "public-32": {
+    "publisher": "GitHub",
+    "date": "2025-10-17",
+    "incident": "Mobile push notifications fail",
+    "url": "https://github.blog/news-insights/company-news/github-availability-report-october-2025/"
+  },
+  "public-33": {
+    "publisher": "GitHub",
+    "date": "2025-10-20",
+    "incident": "Codespaces create and resume failures",
+    "url": "https://github.blog/news-insights/company-news/github-availability-report-october-2025/"
+  },
+  "public-34": {
+    "publisher": "Google Cloud",
+    "date": "2019-06-02",
+    "incident": "Multiple product availability degradation",
+    "url": "https://status.cloud.google.com/incidents/Nm7HSYZu9RqCY2HXRQQf"
+  },
+  "public-35": {
+    "publisher": "OpenAI",
+    "date": "2025-02-26",
+    "incident": "Unexpected API quota errors",
+    "url": "https://status.openai.com/incidents/01JN2BQN4N618RG49BPMBDQGWZ/write-up"
+  }
+}

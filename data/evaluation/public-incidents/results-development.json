@@ -1,0 +1,138 @@
+{
+  "split": "development",
+  "input_sha256": {
+    "inputs.json": "c2256a5aa2a41a3c5e7d5344cf6d0cabd749684b15f260f725bbc22244a53d04",
+    "labels.json": "e6d2451f905310e8dd46b50d60e3ac905aa2d74ad6852e64053c8c98845c93e3",
+    "sources.json": "a0bf1013ac64d3cf501f2ef6e71bf776216e76696fd07034e88e514f284b9f08"
+  },
+  "ranker_sha256": {
+    "apps/api/app/services/diagnosis.py": "243a123b3c049c62c62550e19afbb6b719eee7235b3ee77396c756aa9e39910c",
+    "scripts/portfolio_ranker.py": "4aaca2c00a3a976b6a6a37270d27c5889ba00e1fdf8df9e52d9427d956ff9fef"
+  },
+  "runs": {
+    "production_rules": {
+      "metrics": {
+        "cases": 5,
+        "answered": 0,
+        "abstained": 5,
+        "answerable": 3,
+        "top1_hits": 0,
+        "top3_hits": 0,
+        "answerable_abstentions": 3,
+        "taxonomy_supported": 0,
+        "taxonomy_supported_top1_hits": 0,
+        "insufficient": 2,
+        "insufficient_abstentions": 2,
+        "insufficient_diagnoses": 0
+      },
+      "cases": [
+        {
+          "id": "public-01",
+          "decision": "no_matches",
+          "prediction": null,
+          "ranked": [],
+          "expected": [
+            "notification-workers",
+            "worker capacity saturation"
+          ]
+        },
+        {
+          "id": "public-02",
+          "decision": "no_matches",
+          "prediction": null,
+          "ranked": [],
+          "expected": [
+            "edge-network",
+            "network configuration regression"
+          ]
+        },
+        {
+          "id": "public-03",
+          "decision": "no_matches",
+          "prediction": null,
+          "ranked": [],
+          "expected": [
+            "s3-control-plane",
+            "unintended capacity removal"
+          ]
+        },
+        {
+          "id": "public-04",
+          "decision": "no_matches",
+          "prediction": null,
+          "ranked": [],
+          "expected": null
+        },
+        {
+          "id": "public-05",
+          "decision": "no_matches",
+          "prediction": null,
+          "ranked": [],
+          "expected": null
+        }
+      ]
+    },
+    "evaluation_candidate": {
+      "metrics": {
+        "cases": 5,
+        "answered": 0,
+        "abstained": 5,
+        "answerable": 3,
+        "top1_hits": 0,
+        "top3_hits": 0,
+        "answerable_abstentions": 3,
+        "taxonomy_supported": 0,
+        "taxonomy_supported_top1_hits": 0,
+        "insufficient": 2,
+        "insufficient_abstentions": 2,
+        "insufficient_diagnoses": 0
+      },
+      "cases": [
+        {
+          "id": "public-01",
+          "decision": "no_matches",
+          "prediction": null,
+          "ranked": [],
+          "expected": [
+            "notification-workers",
+            "worker capacity saturation"
+          ]
+        },
+        {
+          "id": "public-02",
+          "decision": "no_matches",
+          "prediction": null,
+          "ranked": [],
+          "expected": [
+            "edge-network",
+            "network configuration regression"
+          ]
+        },
+        {
+          "id": "public-03",
+          "decision": "no_matches",
+          "prediction": null,
+          "ranked": [],
+          "expected": [
+            "s3-control-plane",
+            "unintended capacity removal"
+          ]
+        },
+        {
+          "id": "public-04",
+          "decision": "no_matches",
+          "prediction": null,
+          "ranked": [],
+          "expected": null
+        },
+        {
+          "id": "public-05",
+          "decision": "no_matches",
+          "prediction": null,
+          "ranked": [],
+          "expected": null
+        }
+      ]
+    }
+  }
+}
