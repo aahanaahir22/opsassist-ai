@@ -264,3 +264,7 @@ The public sandbox can display three captured drill reports alongside the record
 The file adapter accepts optional `event_id` and `event_time` fields. `timestamp` is arrival time. The ranker deduplicates IDs within a service and marks source events older than five minutes at the selected cutoff as excluded. Source timestamps later than arrival time are discarded as inconsistent. Without source metadata, explicit previous-pod and previous-container OOM messages stay visible as context with zero points. A generic historical message without trustworthy metadata can still be mistaken for a current event.
 
 Run `python scripts/benchmark_service_drills.py --logs-dir fresh-capture > paired-results.json` to exercise both implementations on the same newly emitted logs. The frozen baseline is copied from `f03c05b`. Each JSON result includes both predictions. The [paired report](https://opsassist-ai-fawn.vercel.app/engineering/freshness-drills.json) is separate from the original archived report.
+
+## AWS incident evidence archive
+
+Optional authenticated FastAPI routes save a reviewed synthetic diagnosis or abstention as versioned JSON in a private S3 bucket. The [AWS walkthrough](docs/aws-evidence-archive.md) covers provisioning, archiving, restarting, verifying report equality and cleanup. The [verification record](docs/aws-archive-verification.md) distinguishes local evidence and the pending live AWS drill.
