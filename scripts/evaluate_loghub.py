@@ -9,10 +9,8 @@ import datetime as dt
 import hashlib
 import json
 import pathlib
-import sys
 
-ROOT = pathlib.Path(__file__).resolve().parents[1]
-sys.path.insert(0, str(ROOT / "apps/api"))
+from _bootstrap import ROOT
 from app.services.diagnosis import diagnose
 from portfolio_ranker import candidate
 
@@ -25,7 +23,7 @@ UTC = dt.timezone.utc
 
 def parse(name, path):
     raw = path.read_bytes()
-    blob = hashlib.sha1(b"blob " + str(len(raw)).encode() + b"\0" + raw).hexdigest()
+    blob = hashlib.sha1(b"blob " + str(len(raw)).encode() + b"\0" + raw, usedforsecurity=False).hexdigest()
     if blob != SOURCES[name]:
         raise ValueError(f"Unexpected {name} source blob: {blob}")
     groups = collections.defaultdict(list)
