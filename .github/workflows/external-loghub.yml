@@ -1,0 +1,29 @@
+name: External Loghub replay
+on:
+  workflow_dispatch:
+  pull_request:
+    paths:
+      - 'scripts/evaluate_loghub.py'
+      - '.github/workflows/external-loghub.yml'
+      - 'apps/api/app/services/diagnosis.py'
+      - 'scripts/portfolio_ranker.py'
+permissions:
+  contents: read
+jobs:
+  replay:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: |
+          curl --fail --location --retry 2 -o /tmp/HDFS_2k.log https://raw.githubusercontent.com/logpai/loghub/master/HDFS/HDFS_2k.log
+          curl --fail --location --retry 2 -o /tmp/BGL_2k.log https://raw.githubusercontent.com/logpai/loghub/master/BGL/BGL_2k.log
+          python scripts/evaluate_loghub.py --hdfs /tmp/HDFS_2k.log --bgl /tmp/BGL_2k.log --output /tmp/loghub-replay.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: external-loghub-replay
+          path: /tmp/loghub-replay.json
+          retention-days: 14
