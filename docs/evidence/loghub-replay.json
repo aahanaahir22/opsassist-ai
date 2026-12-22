@@ -1,0 +1,89 @@
+{
+  "datasets": {
+    "BGL": {
+      "lines": 2000,
+      "nonempty_five_minute_windows": 831,
+      "rankers": {
+        "current": {
+          "answered": 0,
+          "bgl_anomaly_strata": {
+            "contains_anomaly_tag": {
+              "answered": 0,
+              "windows": 95
+            },
+            "no_anomaly_tag": {
+              "answered": 0,
+              "windows": 736
+            }
+          },
+          "decisions": {
+            "no_matches": 831
+          },
+          "invalid_support_citations": 0,
+          "top_mechanism_counts": {}
+        },
+        "experimental": {
+          "answered": 0,
+          "bgl_anomaly_strata": {
+            "contains_anomaly_tag": {
+              "answered": 0,
+              "windows": 95
+            },
+            "no_anomaly_tag": {
+              "answered": 0,
+              "windows": 736
+            }
+          },
+          "decisions": {
+            "no_matches": 831
+          },
+          "invalid_support_citations": 0,
+          "top_mechanism_counts": {}
+        }
+      },
+      "severity_only_triage": {
+        "confusion": {
+          "fn": 0,
+          "fp": 95,
+          "tn": 641,
+          "tp": 95
+        },
+        "precision": 0.5,
+        "recall": 1.0,
+        "scope": "BGL window-level anomaly tag prediction, not root cause"
+      },
+      "source_git_blob": "d1020fd7c08fd50f184f60ae3dfe8e81ee069623"
+    },
+    "HDFS": {
+      "lines": 2000,
+      "nonempty_five_minute_windows": 305,
+      "rankers": {
+        "current": {
+          "answered": 0,
+          "bgl_anomaly_strata": {},
+          "decisions": {
+            "no_matches": 305
+          },
+          "invalid_support_citations": 0,
+          "top_mechanism_counts": {}
+        },
+        "experimental": {
+          "answered": 0,
+          "bgl_anomaly_strata": {},
+          "decisions": {
+            "no_matches": 305
+          },
+          "invalid_support_citations": 0,
+          "top_mechanism_counts": {}
+        }
+      },
+      "source_git_blob": "08f7fd73e8cc48ad3fa6a6a7ae97a726a6e66634"
+    }
+  },
+  "method": "fixed 5-minute windows; HDFS timestamps anchored to UTC; BGL unix seconds",
+  "ranker_sha256": {
+    "current": "243a123b3c049c62c62550e19afbb6b719eee7235b3ee77396c756aa9e39910c",
+    "experimental": "4aaca2c00a3a976b6a6a37270d27c5889ba00e1fdf8df9e52d9427d956ff9fef"
+  },
+  "scope": "historical external log replay; no production traffic or causal labels"
+}
