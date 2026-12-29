@@ -16,6 +16,8 @@ Investigate a service incident, compare ranked root-cause hypotheses against tim
 
 These results characterize the recorded test corpus and controlled workflow, not real incident response accuracy or production automation.
 
+**Archived versus current diagnosis results.** The linked held-out report is an archived run (engine SHA-256 `ebec88aad9392930f2457f4c1088a345f5c4e78f31fb33e5746da300d119b064`). A December 29, 2026 rerun of the current engine (`243a123b3c049c62c62550e19afbb6b719eee7235b3ee77396c756aa9e39910c`) reproduced five correct answers and five abstentions, with six of eight answerable cases appearing in the top three rather than seven in the archive. Check the engine hash when comparing results. Run `python scripts/evaluate_diagnosis.py test` and `python -m unittest discover -s scripts -p test_evaluate_diagnosis.py` from the repository root to reproduce the current result and dataset-validation checks.
+
 ## Walk through one incident
 
 1. In the recorded replay, follow the checkout latency spike to a connection-pool warning, then to the log that says the pool reached its limit.
