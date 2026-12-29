@@ -21,6 +21,8 @@ jobs:
           (cd apps/api && alembic -c alembic.ini upgrade head)
       - run: python scripts/build_index.py
       - run: python scripts/evaluate_retrieval.py
+      - name: Validate diagnosis evaluation dataset and reproduce headline results
+        run: python -m unittest discover -s scripts -p test_evaluate_diagnosis.py
       - run: pytest apps/api/tests -q
 
   frontend:
