@@ -1,8 +1,20 @@
 # OpsAssist AI
 
-OpsAssist AI investigates a synthetic service incident and shows which logs support each possible cause. I built the Python diagnosis service and the React investigation interface to make it possible to check why a cause ranked first or why the system abstained.
+**Evidence-driven incident investigation and safe remediation simulation** · Python, FastAPI, React, PostgreSQL and FAISS.
+
+Investigate a service incident, compare ranked root-cause hypotheses against timestamped evidence, and see why a diagnosis is returned or withheld. Remediation is restricted to a synthetic simulator; the project does not control production infrastructure.
 
 [Recorded checkout replay](https://opsassist-ai-fawn.vercel.app/) · [Fresh investigation sandbox](https://opsassist-ai-fawn.vercel.app/sandbox) · [Engineering review](https://opsassist-ai-fawn.vercel.app/engineering) · [CI](https://github.com/aahanaahir22/opsassist-ai/actions/workflows/ci.yml)
+
+## Results a reviewer can reproduce
+
+| Evaluation | Observed result |
+|---|---|
+| Held-out synthetic incident diagnosis | 5 correct, 5 abstentions across 10 incidents. Three abstentions were answerable. [Raw results](docs/release/evidence/diagnosis-test.json) |
+| Experimental ranker | 24/30 answerable cases correct versus 6/30 for public rules, on a project-authored synthetic test split. [Method and evidence](docs/release/PORTFOLIO.md) |
+| Durable investigation workflow | PostgreSQL-backed approvals, recovery and verification against simulated remediation. [Reproduction guide](docs/release/PORTFOLIO.md) |
+
+These results characterize the recorded test corpus and controlled workflow, not real incident response accuracy or production automation.
 
 ## Walk through one incident
 
