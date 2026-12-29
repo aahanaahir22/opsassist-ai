@@ -7,16 +7,44 @@ from _bootstrap import ROOT
 from app.services.diagnosis import diagnose
 
 
+SPLITS = ('development', 'validation', 'test')
+
+
+def validate_corpus(corpus, labels):
+    """Reject malformed coverage before scoring any split."""
+    ids = set()
+    patterns = set()
+    splits = set()
+    for case in corpus:
+        case_id = case['id']
+        if case_id in ids:
+            raise ValueError(f'Duplicate incident ID: {case_id}')
+        ids.add(case_id)
+        split = case['split']
+        if split not in SPLITS:
+            raise ValueError(f'Unknown split for {case_id}: {split}')
+        splits.add(split)
+        pattern = tuple(log['message'].lower() for log in case['logs'])
+        if pattern in patterns:
+            raise ValueError(f'Duplicate observation template: {case_id}')
+        patterns.add(pattern)
+    missing = ids - labels.keys()
+    orphaned = labels.keys() - ids
+    if missing or orphaned:
+        raise ValueError(f'Label/corpus mismatch: missing={sorted(missing)}, orphaned={sorted(orphaned)}')
+    absent = set(SPLITS) - splits
+    if absent:
+        raise ValueError(f'Empty evaluation splits: {sorted(absent)}')
+
+
 def evaluate(split):
     corpus = json.loads((ROOT / "data/evaluation/incident-challenge.json").read_text())
     labels = json.loads((ROOT / "data/evaluation/incident-labels.json").read_text())
-    seen = set()
+    validate_corpus(corpus, labels)
+    if split not in SPLITS:
+        raise ValueError(f'Unknown evaluation split: {split}')
     rows = []
     for case in corpus:
-        pattern = tuple(log["message"].lower() for log in case["logs"])
-        if pattern in seen:
-            raise ValueError("Duplicate observation template")
-        seen.add(pattern)
         if case["split"] != split:
             continue
         report = diagnose(case["id"], case["logs"], case["cutoff"])
@@ -39,5 +67,5 @@ def evaluate(split):
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser()
-    parser.add_argument("split", choices=["development","validation","test"])
+    parser.add_argument("split", choices=SPLITS)
     print(json.dumps(evaluate(parser.parse_args().split), indent=2))
